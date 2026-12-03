@@ -1,0 +1,232 @@
+{
+ "v0": 3.2,
+ "outro": 6.0,
+ "total": 43.04,
+ "sr": 48000,
+ "bpm": {
+  "night": 104.7,
+  "chase_end": 150.0,
+  "morning": 121.3
+ },
+ "times": {
+  "sneg": 11.556,
+  "ridge": 14.2,
+  "land": 15.29,
+  "prosn": 15.961,
+  "fin": 37.729,
+  "fade_from": 40.44
+ },
+ "voice_mean_dbfs": -20.2,
+ "phrases": [
+  {
+   "line": 1,
+   "start": 3.28,
+   "end": 5.48,
+   "music_db": -19.0
+  },
+  {
+   "line": 2,
+   "start": 6.049,
+   "end": 7.63,
+   "music_db": -19.0
+  },
+  {
+   "line": 3,
+   "start": 8.114,
+   "end": 10.783,
+   "music_db": -19.0
+  },
+  {
+   "line": 4,
+   "start": 11.556,
+   "end": 13.776,
+   "music_db": -19.0
+  },
+  {
+   "line": 5,
+   "start": 14.21,
+   "end": 15.477,
+   "music_db": -19.0
+  },
+  {
+   "line": 5,
+   "start": 15.961,
+   "end": 17.004,
+   "music_db": -19.0
+  },
+  {
+   "line": 6,
+   "start": 17.478,
+   "end": 19.039,
+   "music_db": -19.0
+  },
+  {
+   "line": 7,
+   "start": 19.453,
+   "end": 21.039,
+   "music_db": -19.0
+  },
+  {
+   "line": 8,
+   "start": 21.503,
+   "end": 23.629,
+   "music_db": -19.0
+  },
+  {
+   "line": 9,
+   "start": 24.043,
+   "end": 25.804,
+   "music_db": -19.0
+  },
+  {
+   "line": 10,
+   "start": 26.168,
+   "end": 27.674,
+   "music_db": -19.0
+  },
+  {
+   "line": 11,
+   "start": 28.019,
+   "end": 29.6,
+   "music_db": -19.0
+  },
+  {
+   "line": 12,
+   "start": 30.034,
+   "end": 31.645,
+   "music_db": -19.0
+  },
+  {
+   "line": 13,
+   "start": 31.96,
+   "end": 33.96,
+   "music_db": -19.0
+  },
+  {
+   "line": 14,
+   "start": 34.274,
+   "end": 36.829,
+   "music_db": -19.0
+  }
+ ],
+ "intro_db": -8.0,
+ "pause3_db": -10.0,
+ "fin_db": -8.0,
+ "windows": {
+  "intro": [
+   0.15,
+   2.93
+  ],
+  "pause3": [
+   10.903,
+   11.396
+  ],
+  "fin": [
+   37.829,
+   40.44
+  ]
+ },
+ "peak_dbfs": -12.9,
+ "sfx": [
+  {
+   "name": "scratch_title",
+   "what": "игла процарапывает название",
+   "event": 0.0,
+   "start": 0.033,
+   "peak": 0.718,
+   "end": 2.633,
+   "db_to_voice": -22.0,
+   "voice_ref": "средний"
+  },
+  {
+   "name": "sheet",
+   "what": "листок календаря 1/3 отрывается",
+   "event": 6.455,
+   "start": 6.436,
+   "peak": 6.488,
+   "end": 7.286,
+   "db_to_voice": -21.0,
+   "voice_ref": "фраза"
+  },
+  {
+   "name": "sheet",
+   "what": "листок календаря 2/3 отрывается",
+   "event": 6.855,
+   "start": 6.838,
+   "peak": 6.888,
+   "end": 7.688,
+   "db_to_voice": -21.0,
+   "voice_ref": "фраза"
+  },
+  {
+   "name": "sheet",
+   "what": "листок календаря 3/3 отрывается",
+   "event": 7.33,
+   "start": 7.231,
+   "peak": 7.363,
+   "end": 8.081,
+   "db_to_voice": -21.0,
+   "voice_ref": "фраза"
+  },
+  {
+   "name": "scratch_run",
+   "what": "игла Зимы чертит снег на бегу",
+   "event": 11.656,
+   "start": 11.689,
+   "peak": 13.524,
+   "end": 14.333,
+   "db_to_voice": -27.0,
+   "voice_ref": "фраза"
+  },
+  {
+   "name": "whoosh",
+   "what": "Зима прыгает через луну: вжух",
+   "event": 14.35,
+   "start": 14.168,
+   "peak": 14.383,
+   "end": 15.168,
+   "db_to_voice": -21.0,
+   "voice_ref": "фраза"
+  },
+  {
+   "name": "magpie",
+   "what": "сороки трещат",
+   "event": 28.019,
+   "start": 28.027,
+   "peak": 28.052,
+   "end": 28.827,
+   "db_to_voice": -20.0,
+   "voice_ref": "фраза"
+  },
+  {
+   "name": "magpie",
+   "what": "вторая сорока отвечает",
+   "event": 28.485,
+   "start": 28.493,
+   "peak": 28.518,
+   "end": 29.133,
+   "db_to_voice": -20.0,
+   "voice_ref": "фраза"
+  },
+  {
+   "name": "carpet",
+   "what": "Зима раскатывает снежный ковёр по горам",
+   "event": 29.984,
+   "start": 30.017,
+   "peak": 31.839,
+   "end": 33.973,
+   "db_to_voice": -27.0,
+   "voice_ref": "фраза"
+  },
+  {
+   "name": "glint",
+   "what": "по ковру пробегает сияние: звон-блеск",
+   "event": 32.48,
+   "start": 32.347,
+   "peak": 32.513,
+   "end": 33.947,
+   "db_to_voice": -21.0,
+   "voice_ref": "фраза"
+  }
+ ]
+}

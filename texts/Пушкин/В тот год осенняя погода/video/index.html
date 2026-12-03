@@ -1,0 +1,1648 @@
+<!doctype html>
+<!-- Собрано build.py из template.tpl и src/*.js — правьте их, не этот файл. -->
+<html lang="ru" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/motion.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0c0c0f; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0c0c0f; }
+      #scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #fontwarm { position: absolute; left: -9999px; top: 0; }
+      @font-face { font-family: "STitle"; src: local("Copperplate-Bold"), local("Copperplate Bold"); }
+      @font-face { font-family: "SLine"; src: local("Baskerville"), local("Baskerville-Regular"); }
+      @font-face { font-family: "SSub"; src: local("Baskerville-Italic"), local("Baskerville Italic"); }
+      .f1 { font-family: "STitle"; }
+      .f2 { font-family: "SLine"; }
+      .f3 { font-family: "SSub"; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="43.040" data-width="1920" data-height="1080">
+      <canvas id="scene" width="1920" height="1080" data-layout-allow-overflow></canvas>
+      <div id="fontwarm" data-layout-allow-overflow><span class="f1">В ТОТ ГОД ОСЕННЯЯ ПОГОДА… ОКТЯБРЬ НОЯБРЬ ДЕКАБРЬ ЯНВАРЯ 3 А. С. Пушкин</span><span class="f2">В тот год осенняя погода Стояла долго на дворе, Зимы ждала, ждала природа. Снег выпал только в январе На третье в ночь. Проснувшись рано, В окно увидела Татьяна Поутру побелевший двор, Куртины, кровли и забор, На стёклах лёгкие узоры, Деревья в зимнем серебре, Сорок весёлых на дворе И мягко устланные горы Зимы блистательным ковром. Всё ярко, всё бело кругом.</span><span class="f3">А. С. Пушкин · из романа «Евгений Онегин»</span></div>
+      <audio id="voice" class="clip" src="assets/voice.mp3" data-start="3.200" data-duration="33.840" data-track-index="10" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="43.040" data-track-index="11" data-volume="1"></audio>
+    </div>
+    <script>const CFG = {"v0":3.2,"total":43.04,"ev":{"V0":3.2,"total":43.04,"L1":3.28,"L2":6.049,"L3":8.114,"L4":11.556,"L5":14.21,"L6":17.478,"L7":19.453,"L8":21.503,"L9":24.043,"L10":26.168,"L11":28.019,"L12":30.034,"L13":31.96,"L14":34.274,"E1":5.48,"E2":7.63,"E3":10.783,"E4":13.776,"E5":17.004,"E6":19.039,"E7":21.039,"E8":23.629,"E9":25.804,"E10":27.674,"E11":29.6,"E12":31.645,"E13":33.96,"E14":36.829,"pogoda":4.83,"dolgo":6.555,"dvore":7.18,"zhdala1":8.8,"zhdala2":9.62,"priroda":10.16,"sneg":11.556,"yanvare":13.26,"trete":14.35,"noch":14.99,"prosn":15.961,"rano":16.58,"okno":17.54,"tatiana":18.4,"pobel":19.95,"dvor":20.79,"kurtiny":21.503,"krovli":22.28,"zabor":23.07,"uzory":25.24,"derevya":26.168,"serebre":27.13,"sorok":28.019,"veselykh":28.485,"myagko":30.12,"gory":31.22,"blist":32.48,"kovrom":33.44,"yarko":34.67,"belo":35.72,"fin":37.729},"lines":[{"n":1,"text":"В тот год осенняя погода","s":3.28,"e":5.48,"words":[{"w":"В","s":3.28,"e":3.36},{"w":"тот","s":3.36,"e":3.6},{"w":"год","s":3.6,"e":4.068},{"w":"осенняя","s":4.213,"e":4.83},{"w":"погода","s":4.83,"e":5.48}]},{"n":2,"text":"Стояла долго на дворе,","s":6.049,"e":7.63,"words":[{"w":"Стояла","s":6.049,"e":6.555},{"w":"долго","s":6.555,"e":7.065},{"w":"на","s":7.065,"e":7.18},{"w":"дворе,","s":7.18,"e":7.63}]},{"n":3,"text":"Зимы ждала, ждала природа.","s":8.114,"e":10.783,"words":[{"w":"Зимы","s":8.114,"e":8.8},{"w":"ждала,","s":8.8,"e":9.62},{"w":"ждала","s":9.62,"e":10.16},{"w":"природа.","s":10.16,"e":10.783}]},{"n":4,"text":"Снег выпал только в январе","s":11.556,"e":13.776,"words":[{"w":"Снег","s":11.556,"e":12.07},{"w":"выпал","s":12.07,"e":12.484},{"w":"только","s":12.738,"e":13.15},{"w":"в","s":13.15,"e":13.26},{"w":"январе","s":13.26,"e":13.776}]},{"n":5,"text":"На третье в ночь. Проснувшись рано,","s":14.21,"e":17.004,"words":[{"w":"На","s":14.21,"e":14.35},{"w":"третье","s":14.35,"e":14.94},{"w":"в","s":14.94,"e":14.99},{"w":"ночь.","s":14.99,"e":15.477},{"w":"Проснувшись","s":15.961,"e":16.58},{"w":"рано,","s":16.58,"e":17.004}]},{"n":6,"text":"В окно увидела Татьяна","s":17.478,"e":19.039,"words":[{"w":"В","s":17.478,"e":17.54},{"w":"окно","s":17.54,"e":17.94},{"w":"увидела","s":17.94,"e":18.4},{"w":"Татьяна","s":18.4,"e":19.039}]},{"n":7,"text":"Поутру побелевший двор,","s":19.453,"e":21.039,"words":[{"w":"Поутру","s":19.453,"e":19.95},{"w":"побелевший","s":19.95,"e":20.79},{"w":"двор,","s":20.79,"e":21.039}]},{"n":8,"text":"Куртины, кровли и забор,","s":21.503,"e":23.629,"words":[{"w":"Куртины,","s":21.503,"e":22.28},{"w":"кровли","s":22.28,"e":22.94},{"w":"и","s":22.94,"e":23.07},{"w":"забор,","s":23.07,"e":23.629}]},{"n":9,"text":"На стёклах лёгкие узоры,","s":24.043,"e":25.804,"words":[{"w":"На","s":24.043,"e":24.17},{"w":"стёклах","s":24.17,"e":24.74},{"w":"лёгкие","s":24.74,"e":25.24},{"w":"узоры,","s":25.24,"e":25.804}]},{"n":10,"text":"Деревья в зимнем серебре,","s":26.168,"e":27.674,"words":[{"w":"Деревья","s":26.168,"e":26.715},{"w":"в","s":26.715,"e":26.75},{"w":"зимнем","s":26.75,"e":27.13},{"w":"серебре,","s":27.13,"e":27.674}]},{"n":11,"text":"Сорок весёлых на дворе","s":28.019,"e":29.6,"words":[{"w":"Сорок","s":28.019,"e":28.485},{"w":"весёлых","s":28.485,"e":29.07},{"w":"на","s":29.07,"e":29.19},{"w":"дворе","s":29.19,"e":29.6}]},{"n":12,"text":"И мягко устланные горы","s":30.034,"e":31.645,"words":[{"w":"И","s":30.034,"e":30.12},{"w":"мягко","s":30.12,"e":30.6},{"w":"устланные","s":30.66,"e":31.22},{"w":"горы","s":31.22,"e":31.645}]},{"n":13,"text":"Зимы блистательным ковром.","s":31.96,"e":33.96,"words":[{"w":"Зимы","s":31.96,"e":32.48},{"w":"блистательным","s":32.48,"e":33.44},{"w":"ковром.","s":33.44,"e":33.96}]},{"n":14,"text":"Всё ярко, всё бело кругом.","s":34.274,"e":36.829,"words":[{"w":"Всё","s":34.274,"e":34.67},{"w":"ярко,","s":34.67,"e":35.252},{"w":"всё","s":35.397,"e":35.72},{"w":"бело","s":35.72,"e":36.24},{"w":"кругом.","s":36.24,"e":36.829}]}],"probe":"","probePage":0};</script>
+    <script>
+// ---------- Общие функции: время, пружины, случайность по зерну ----------
+const W = 1920, H = 1080, TAU = Math.PI * 2;
+const EV = CFG.ev;
+const TOTAL = CFG.total;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const inv = (a, b, v) => clamp((v - a) / (b - a));
+const ease = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeOut = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const easeIn = (u) => Math.pow(clamp(u), 3);
+const easeIO = (u) => { u = clamp(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const hash2 = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7 + 17.13) * 43758.5453; return s - Math.floor(s); };
+function rng(seed) { let s = (Math.floor(seed * 9301 + 49297) % 233280) || 1; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+// пружина Motion → u(0…1) с перелётом; кадр детерминирован
+function makeSpring(stiffness, damping) {
+  try {
+    const gen = Motion.spring({ keyframes: [0, 1], stiffness, damping, mass: 1 });
+    const N = 160, arr = [];
+    for (let i = 0; i <= N; i++) arr.push(gen.next(i * 1400 / N).value);
+    return (u) => { u = clamp(u); const f = u * N, i = Math.floor(f); return i >= N ? arr[N] : lerp(arr[i], arr[i + 1], f - i); };
+  } catch (e) { return (u) => { u = clamp(u); return 1 - Math.cos(u * 9) * Math.exp(-u * 6); }; }
+}
+const SPRING = makeSpring(260, 14);
+const SOFT = makeSpring(140, 18);
+const spr = (t, t0, k = 1) => (t <= t0 ? 0 : SPRING((t - t0) / (1.4 * k)));
+const sprS = (t, t0, k = 1) => (t <= t0 ? 0 : SOFT((t - t0) / (1.4 * k)));
+const win = (t, a, b, fi = 0.3, fo = 0.3) => Math.min(ease(inv(a, a + fi, t)), 1 - ease(inv(b - fo, b, t)));
+const wob = (t, f, ph = 0) => Math.sin(t * f * TAU + ph);
+function reset(g) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.filter = "none"; g.shadowBlur = 0; g.shadowColor = "transparent"; g.lineCap = "round"; g.lineJoin = "round"; }
+function mk(w, h) { const c = document.createElement("canvas"); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; }
+// кусочно-линейная интерпольация по ключам [[t, v], …] со сглаживанием
+function keys(t, ks, fn = easeIO) {
+  if (t <= ks[0][0]) return ks[0][1];
+  for (let i = 1; i < ks.length; i++) if (t <= ks[i][0]) return lerp(ks[i - 1][1], ks[i][1], fn(inv(ks[i - 1][0], ks[i][0], t)));
+  return ks[ks.length - 1][1];
+}
+
+// ---------- Скретч-доска: чёрный лак, серебряная и золотая фольга, штриховка иглой ----------
+// Всё процарапанное рисуется белым в маску: MASK — серебро, GMASK — золото. Где маска пуста, виден чёрный лак.
+// Тёмные детали поверх процарапанного (глаза, тени) — стирание маски (destination-out): там снова лак.
+const MASK = mk(W, H), M = MASK.getContext("2d");
+const GMASK = mk(W, H), GM = GMASK.getContext("2d");
+const TMP = mk(W, H), TG = TMP.getContext("2d");
+let FOIL = null, GOLD = null, LACQ = null;
+let LWK = 1, SIL = false, GMERASE = false; // GMERASE — герой перед золотым светом: стирать и золото // LWK — множитель толщины штриха при зуме камеры; SIL — герой силуэтом (только лак)
+const FW = W + 900, FH = H + 600;
+
+function bakeFoil(gold) {
+  const c = mk(FW, FH), x = c.getContext("2d"), R = rng(gold ? 77 : 31);
+  const gr = x.createLinearGradient(0, 0, FW * 0.75, FH);
+  const st = gold
+    ? ["#7a5520", "#e8c066", "#a47528", "#fff0bd", "#8d6524", "#f3d37f", "#966c2b", "#e9bd59", "#b98a35"]
+    : ["#7f8794", "#dfe5ec", "#a2abb8", "#fbfcfe", "#88919e", "#d5dce4", "#97a1ae", "#f0f3f7", "#a7b0bb"];
+  st.forEach((col, i) => gr.addColorStop(i / (st.length - 1), col));
+  x.fillStyle = gr; x.fillRect(0, 0, FW, FH);
+  // перелив голографической фольги: бледные голубые, розовые и мятные пятна
+  x.globalCompositeOperation = "soft-light";
+  for (let i = 0; i < 18; i++) {
+    const cx = R() * FW, cy = R() * FH, r = 180 + R() * 520;
+    const col = gold ? ["rgba(255,210,120,", "rgba(255,160,90,", "rgba(255,240,200,"][i % 3] : ["rgba(120,180,255,", "rgba(255,160,205,", "rgba(150,255,215,"][i % 3];
+    const rg = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+    rg.addColorStop(0, col + "0.6)"); rg.addColorStop(1, col + "0)");
+    x.fillStyle = rg; x.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+  }
+  x.globalCompositeOperation = "source-over";
+  // шлифовка: тонкие светлые и тёмные риски почти горизонтально
+  for (let i = 0; i < 3200; i++) {
+    const y = R() * FH, x0 = R() * FW - 200, len = 60 + R() * 420, a = (R() - 0.5) * 0.04;
+    x.strokeStyle = R() < 0.55 ? `rgba(255,255,255,${0.05 + R() * 0.13})` : `rgba(30,35,45,${0.04 + R() * 0.1})`;
+    x.lineWidth = 0.5 + R() * 1.1;
+    x.beginPath(); x.moveTo(x0, y); x.lineTo(x0 + len, y + len * a); x.stroke();
+  }
+  // зерно металла
+  const id = x.getImageData(0, 0, FW, FH), d = id.data;
+  let s = 12345;
+  for (let i = 0; i < d.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const n = ((s >> 16) / 32768 - 0.5) * 16; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  x.putImageData(id, 0, 0);
+  return c;
+}
+function bakeLacq() {
+  const c = mk(W, H), x = c.getContext("2d");
+  x.fillStyle = "#0c0c0f"; x.fillRect(0, 0, W, H);
+  // глянец лака: широкий слабый блик по диагонали
+  const gr = x.createLinearGradient(0, 0, W, H * 1.2);
+  gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(0.38, "rgba(200,210,230,0.02)");
+  gr.addColorStop(0.5, "rgba(210,220,240,0.055)"); gr.addColorStop(0.6, "rgba(200,210,230,0.02)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = gr; x.fillRect(0, 0, W, H);
+  const id = x.getImageData(0, 0, W, H), d = id.data;
+  let s = 999;
+  for (let i = 0; i < d.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const n = ((s >> 16) / 32768 - 0.5) * 7; d[i] += n; d[i + 1] += n; d[i + 2] += n + 1; }
+  x.putImageData(id, 0, 0);
+  const vg = x.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 1.05);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,0.5)");
+  x.fillStyle = vg; x.fillRect(0, 0, W, H);
+  return c;
+}
+// маска → фольга; блик (band) бежит по диагонали: pos 0…1, amp — сила
+function composeFoil(g, ox, oy, band) {
+  TG.globalCompositeOperation = "copy"; TG.drawImage(MASK, 0, 0);
+  TG.globalCompositeOperation = "source-in"; TG.drawImage(FOIL, -ox, -oy);
+  if (band && band.amp > 0.01) {
+    TG.globalCompositeOperation = "source-atop";
+    const p = lerp(-0.3, 1.3, band.pos), cx = p * W, cy = p * H;
+    const gr = TG.createLinearGradient(cx - 260, cy - 260 * 0.5, cx + 260, cy + 260 * 0.5);
+    gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(0.5, `rgba(255,255,255,${band.amp})`); gr.addColorStop(1, "rgba(255,255,255,0)");
+    TG.fillStyle = gr; TG.fillRect(0, 0, W, H);
+  }
+  g.drawImage(TMP, 0, 0);
+  TG.globalCompositeOperation = "copy"; TG.drawImage(GMASK, 0, 0);
+  TG.globalCompositeOperation = "source-in"; TG.drawImage(GOLD, -ox * 0.6, -oy * 0.6);
+  g.drawImage(TMP, 0, 0);
+  TG.globalCompositeOperation = "source-over";
+}
+
+// ---------- Штриховка иглой: форма → параллельные штрихи внутри неё ----------
+// shapeFn(ctx) строит путь в локальных координатах; bbox [x0,y0,x1,y1]
+// o: ang — угол штриха, gap — шаг, w — толщина, jit — неровность концов, brk — доля разрывов, seed
+function hatch(shapeFn, bbox, o) {
+  const [x0, y0, x1, y1] = bbox, bw = Math.ceil(x1 - x0) + 4, bh = Math.ceil(y1 - y0) + 4;
+  const c = mk(bw, bh), x = c.getContext("2d");
+  x.translate(-x0 + 2, -y0 + 2); x.fillStyle = "#fff"; x.beginPath(); shapeFn(x); x.fill();
+  const A = x.getImageData(0, 0, bw, bh).data;
+  const inside = (px, py) => { const ix = Math.round(px - x0 + 2), iy = Math.round(py - y0 + 2); return ix >= 0 && iy >= 0 && ix < bw && iy < bh && A[(iy * bw + ix) * 4 + 3] > 127; };
+  const R = rng(o.seed || 7), jit = o.jit ?? 1.5, brk = o.brk ?? 0.12, gap = o.gap, wd = o.w ?? 2;
+  const ca = Math.cos(o.ang || 0), sa = Math.sin(o.ang || 0), nx = -sa, ny = ca;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, half = Math.hypot(x1 - x0, y1 - y0) / 2 + 3;
+  const P = [], Wd = [];
+  let line = 0;
+  const emit = (k, a, b) => {
+    if (b - a < 2.5) return;
+    const wob = (R() - 0.5) * jit * 0.8, m = (a + b) / 2;
+    let A1 = [cx + nx * k + ca * a, cy + ny * k + sa * a], B1 = [cx + nx * k + ca * b, cy + ny * k + sa * b];
+    const Mx = cx + nx * (k + wob) + ca * m, My = cy + ny * (k + wob) + sa * m;
+    if (line % 2) [A1, B1] = [B1, A1]; // игла ходит туда-обратно
+    P.push(A1[0], A1[1], Mx, My, B1[0], B1[1]); Wd.push(wd * (0.7 + R() * 0.6));
+  };
+  for (let k = -half; k <= half; k += gap * (0.8 + R() * 0.4)) {
+    let run = null; const step = 1.4;
+    for (let s = -half; s <= half + step; s += step) {
+      const ins = s <= half && inside(cx + nx * k + ca * s, cy + ny * k + sa * s);
+      if (ins && run === null) run = s;
+      if (!ins && run !== null) {
+        const a = run + R() * jit * 1.6, b = s - step - R() * jit * 1.6;
+        if (b - a > 34 && R() < brk) { const m = a + (b - a) * (0.25 + R() * 0.5), gp = 2 + R() * 6; emit(k, a, m - gp / 2); emit(k, m + gp / 2, b); }
+        else emit(k, a, b);
+        run = null;
+      }
+    }
+    line++;
+  }
+  const n = Wd.length, B = new Uint8Array(n), bw3 = [wd * 0.75, wd, wd * 1.25];
+  for (let i = 0; i < n; i++) B[i] = Wd[i] < wd * 0.9 ? 0 : Wd[i] < wd * 1.1 ? 1 : 2;
+  return { n, P: new Float32Array(P), B, bw: bw3 };
+}
+// нарисовать первые p·n штрихов; возвращает кончик иглы (локально) у недорисованного штриха
+function drawHatch(c, Hh, p = 1, alpha = 1) {
+  if (!Hh || p <= 0) return null;
+  const n = Hh.n, P = Hh.P, f = clamp(p) * n, k = Math.floor(f);
+  c.strokeStyle = alpha >= 1 ? "#fff" : `rgba(255,255,255,${alpha})`;
+  for (let b = 0; b < 3; b++) {
+    c.lineWidth = Hh.bw[b] * LWK; c.beginPath();
+    for (let i = 0; i < k; i++) if (Hh.B[i] === b) { const j = i * 6; c.moveTo(P[j], P[j + 1]); c.quadraticCurveTo(P[j + 2], P[j + 3], P[j + 4], P[j + 5]); }
+    c.stroke();
+  }
+  if (k < n) {
+    const j = k * 6, u = f - k, ex = lerp(P[j], P[j + 4], u), ey = lerp(P[j + 1], P[j + 5], u);
+    c.lineWidth = Hh.bw[Hh.B[k]] * LWK; c.beginPath(); c.moveTo(P[j], P[j + 1]); c.lineTo(ex, ey); c.stroke();
+    return [ex, ey];
+  }
+  return null;
+}
+// стереть штрихами (чёрные линии по процарапанному полю)
+function eraseHatch(c, Hh, p = 1) { const op = c.globalCompositeOperation; c.globalCompositeOperation = "destination-out"; drawHatch(c, Hh, p, 1); c.globalCompositeOperation = op; }
+function fillShape(c, shapeFn, alpha = 1) { if (SIL) return; c.fillStyle = alpha >= 1 ? "#fff" : `rgba(255,255,255,${alpha})`; c.beginPath(); shapeFn(c); c.fill(); }
+function eraseShape(c, shapeFn) {
+  const op = c.globalCompositeOperation; c.globalCompositeOperation = "destination-out"; c.fillStyle = "#000"; c.beginPath(); shapeFn(c); c.fill(); c.globalCompositeOperation = op;
+  if (GMERASE && c !== GM) { GM.save(); GM.setTransform(c.getTransform()); GM.globalCompositeOperation = "destination-out"; GM.fillStyle = "#000"; GM.beginPath(); shapeFn(GM); GM.fill(); GM.restore(); }
+}
+function strokeShape(c, shapeFn, w = 2, alpha = 1) { if (SIL) return; c.strokeStyle = alpha >= 1 ? "#fff" : `rgba(255,255,255,${alpha})`; c.lineWidth = w * LWK; c.beginPath(); shapeFn(c); c.stroke(); }
+function eraseStroke(c, shapeFn, w = 2) { const op = c.globalCompositeOperation; c.globalCompositeOperation = "destination-out"; c.strokeStyle = "#000"; c.lineWidth = w; c.beginPath(); shapeFn(c); c.stroke(); c.globalCompositeOperation = op; }
+// процарапать сплошное поле волной слева направо (или по dir), с рваным краем; возвращает кончик иглы
+function wipeShape(c, shapeFn, bbox, p, dir = 1, seed = 3) {
+  if (p <= 0) return null;
+  const [x0, y0, x1, y1] = bbox;
+  if (p >= 1) { fillShape(c, shapeFn); return null; }
+  const ex = dir > 0 ? lerp(x0, x1, p) : lerp(x1, x0, p);
+  c.save(); c.beginPath(); shapeFn(c); c.clip();
+  c.fillStyle = "#fff"; c.beginPath();
+  const n = 14;
+  if (dir > 0) { c.moveTo(x0 - 5, y0 - 5); for (let i = 0; i <= n; i++) c.lineTo(ex + (hash2(i, seed) - 0.5) * 14, lerp(y0 - 5, y1 + 5, i / n)); c.lineTo(x0 - 5, y1 + 5); }
+  else { c.moveTo(x1 + 5, y0 - 5); for (let i = 0; i <= n; i++) c.lineTo(ex + (hash2(i, seed) - 0.5) * 14, lerp(y0 - 5, y1 + 5, i / n)); c.lineTo(x1 + 5, y1 + 5); }
+  c.closePath(); c.fill(); c.restore();
+  return [ex, (y0 + y1) / 2];
+}
+// искра на кончике иглы: звёздочка и серебряная пыль
+function spark(c, x, y, s, t, seed = 1) {
+  c.save(); c.translate(x, y);
+  const r = s * (0.8 + 0.3 * wob(t, 7, seed));
+  c.fillStyle = "#fff"; c.beginPath();
+  for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + t * 2, rr = i % 2 ? r * 0.22 : r; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+  c.closePath(); c.fill();
+  for (let i = 0; i < 7; i++) {
+    const a = hash2(i, seed + Math.floor(t * 12)) * TAU, d = s * (0.6 + 1.6 * hash2(i + 9, seed + Math.floor(t * 12)));
+    c.beginPath(); c.arc(Math.cos(a) * d, Math.sin(a) * d, s * 0.08 + 0.8, 0, TAU); c.fill();
+  }
+  c.restore();
+}
+
+// ---------- Персонажи: общие помощники ----------
+// штриховка «вживую» внутри формы (в локальных координатах героя — штрих едет вместе с ним)
+function hatchLive(c, shapeFn, bb, ang, gap, w, seed = 1, alpha = 1) {
+  if (SIL) return;
+  c.save(); c.beginPath(); shapeFn(c); c.clip();
+  const [x0, y0, x1, y1] = bb, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, half = Math.hypot(x1 - x0, y1 - y0) / 2 + 2;
+  const ca = Math.cos(ang), sa = Math.sin(ang), nx = -sa, ny = ca;
+  c.strokeStyle = alpha >= 1 ? "#fff" : `rgba(255,255,255,${alpha})`; c.lineWidth = w * LWK; c.beginPath();
+  let i = 0;
+  for (let k = -half; k <= half; k += gap) {
+    const j = (hash2(i, seed) - 0.5) * gap * 0.35, e1 = hash2(i, seed + 1) * 5, e2 = hash2(i, seed + 2) * 5;
+    c.moveTo(cx + nx * (k + j) - ca * (half - e1), cy + ny * (k + j) - sa * (half - e1));
+    c.lineTo(cx + nx * (k - j) + ca * (half - e2), cy + ny * (k - j) + sa * (half - e2));
+    i++;
+  }
+  c.stroke(); c.restore();
+}
+// двухзвенная IK: от плеча (или бедра) a к цели t, звенья l1, l2; bend = +1/-1 — сторона сгиба
+function ik2(ax, ay, tx, ty, l1, l2, bend) {
+  let dx = tx - ax, dy = ty - ay, d = Math.hypot(dx, dy);
+  const dm = Math.min(d, l1 + l2 - 0.01); if (d > dm) { tx = ax + dx / d * dm; ty = ay + dy / d * dm; d = dm; }
+  const a = Math.atan2(ty - ay, tx - ax), cosA = clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1), A = Math.acos(cosA);
+  const ang = a + bend * A;
+  return [ax + Math.cos(ang) * l1, ay + Math.sin(ang) * l1, tx, ty];
+}
+function capsule(c, x1, y1, x2, y2, r) {
+  const a = Math.atan2(y2 - y1, x2 - x1), nx = -Math.sin(a) * r, ny = Math.cos(a) * r;
+  c.moveTo(x1 + nx, y1 + ny); c.lineTo(x2 + nx, y2 + ny); c.arc(x2, y2, r, a + Math.PI / 2, a - Math.PI / 2, true);
+  c.lineTo(x1 - nx, y1 - ny); c.arc(x1, y1, r, a - Math.PI / 2, a + Math.PI / 2, true); c.closePath();
+}
+// часть тела: стереть под ней лак, заштриховать, обвести
+function part(c, shapeFn, bb, o = {}) {
+  eraseShape(c, shapeFn);
+  if (o.solid) fillShape(c, shapeFn, o.solid);
+  else if (o.gap) hatchLive(c, shapeFn, bb, o.ang ?? 0.9, o.gap, o.w ?? 1.8, o.seed ?? 1, o.alpha ?? 1);
+  if (o.line !== 0) strokeShape(c, shapeFn, o.line ?? 2.4, 1);
+}
+
+// ---------- Зима-невидимка: плащ с капюшоном, сосулька-игла ----------
+// st: x, y (точка между ступнями на земле), s — масштаб, dir — куда смотрит (+1 вправо),
+// mode: stand | sit | run | crouch | jump | push, ph — фаза бега, lean — наклон корпуса (рад),
+// hand: цель ближней руки (с иглой), hand2: цель дальней руки (локально, вперёд = +x),
+// flare — плащ развевается, eyes: open | closed | wink, mouth: smile | o | shh, tap — постукивание ногой, look — наклон головы
+function winterLegs(st) {
+  const m = st.mode, ph = (st.ph || 0) * TAU;
+  let hip = [0, -108], fN = [12, 0], fF = [-12, 0];
+  if (m === "sit") { hip = [-6, -66]; fN = [44, -(st.tap || 0) * 10]; fF = [30, 0]; }
+  else if (m === "run" || m === "push") {
+    const sw = m === "run" ? 46 : 30, lift = m === "run" ? 34 : 18;
+    hip = [0, -104 + Math.abs(Math.sin(ph)) * -6];
+    fN = [Math.sin(ph) * sw, -Math.max(0, Math.cos(ph)) * lift]; fF = [Math.sin(ph + Math.PI) * sw, -Math.max(0, Math.cos(ph + Math.PI)) * lift];
+  } else if (m === "crouch") { hip = [-10, -62]; fN = [18, 0]; fF = [-16, 0]; }
+  else if (m === "jump") { hip = [0, -112]; fN = [26, -44]; fF = [-18, -30]; }
+  return { hip, fN, fF };
+}
+function drawWinter(c, st) {
+  const s = st.s ?? 1, dir = st.dir ?? 1, lean = st.lean ?? 0, t = st.t ?? 0;
+  c.save(); c.translate(st.x, st.y); c.scale(s * dir, s);
+  const L = winterLegs(st), [hx, hy] = L.hip;
+  const rot = (x, y) => [hx + x * Math.cos(lean) - y * Math.sin(lean), hy + x * Math.sin(lean) + y * Math.cos(lean)];
+  const sh = rot(0, -96), head = rot(4, -134);
+  const shN = rot(8, -92), shF = rot(-6, -94);
+  // ноги: бедро 60, голень 58; колено вперёд (+x)
+  const leg = (f, near) => {
+    const hipP = [hx + (near ? 6 : -6), hy];
+    const k = ik2(hipP[0], hipP[1], f[0] - 6, f[1] - 14, 60, 58, -1);
+    const shin = (cc) => { capsule(cc, k[0], k[1], k[2], k[3], 9); };
+    const thigh = (cc) => { capsule(cc, hipP[0], hipP[1], k[0], k[1], 11); };
+    part(c, thigh, [-80, -200, 80, 10], { gap: 5, ang: 0.3, w: 1.4, seed: near ? 3 : 4, alpha: near ? 1 : 0.7 });
+    part(c, shin, [-80, -200, 80, 10], { gap: 5, ang: 0.3, w: 1.4, seed: near ? 5 : 6, alpha: near ? 1 : 0.7 });
+    // сапожок: подошва ровно на опоре, носок вперёд
+    const boot = (cc) => { const bx = f[0], by = f[1]; cc.moveTo(bx - 14, by - 26); cc.lineTo(bx - 12, by); cc.lineTo(bx + 20, by); cc.quadraticCurveTo(bx + 22, by - 10, bx + 8, by - 13); cc.lineTo(bx + 6, by - 28); cc.closePath(); };
+    part(c, boot, [-100, -100, 100, 10], { solid: near ? 0.95 : 0.75, line: 2.2 });
+    eraseStroke(c, (cc) => { cc.moveTo(f[0] - 12, f[1] - 3); cc.lineTo(f[0] + 19, f[1] - 3); }, 2.2);
+  };
+  // рука: плечо → локоть → кисть; локоть вниз и назад
+  const arm = (shp, tgt, near) => {
+    let k = ik2(shp[0], shp[1], shp[0] + tgt[0], shp[1] + tgt[1], 46, 44, 1);
+    const alt = ik2(shp[0], shp[1], shp[0] + tgt[0], shp[1] + tgt[1], 46, 44, -1);
+    // профиль вправо: локоть сгибается только вперёд (предплечье к груди) — решение bend = +1;
+    // «нижний» локоть для кисти за спиной давал переразогнутую, выгнутую назад руку
+    const up = (cc) => capsule(cc, shp[0], shp[1], k[0], k[1], 12), fo = (cc) => capsule(cc, k[0], k[1], k[2], k[3], 10.5);
+    part(c, up, [-120, -300, 120, 0], { gap: 5.5, ang: 1.0, w: 1.6, seed: near ? 11 : 12, alpha: near ? 1 : 0.75 });
+    part(c, fo, [-120, -300, 120, 0], { gap: 5.5, ang: 1.0, w: 1.6, seed: near ? 13 : 14, alpha: near ? 1 : 0.75 });
+    // опушка рукава
+    part(c, (cc) => { cc.arc(k[2] - (k[2] - k[0]) * 0.18, k[3] - (k[3] - k[1]) * 0.18, 11.5, 0, TAU); }, [-200, -300, 200, 0], { solid: 0.9, line: 1.6 });
+    return k;
+  };
+  const hand = (k, pose) => {
+    const [x, y] = [k[2], k[3]];
+    // тёмный контур, чтобы кисть читалась и на светлом лице
+    eraseShape(c, (cc) => cc.arc(x, y, 12, 0, TAU));
+    part(c, (cc) => cc.arc(x, y, 9.5, 0, TAU), [-200, -300, 200, 0], { solid: 1, line: 0 });
+    if (pose === "point") { eraseShape(c, (cc) => capsule(cc, x, y - 4, x + 2, y - 26, 6.2)); part(c, (cc) => capsule(cc, x, y - 4, x + 2, y - 25, 3.8), [-200, -300, 200, 0], { solid: 1, line: 0 }); eraseShape(c, (cc) => cc.arc(x, y, 7.2, -2.2, -0.9)); }
+    else eraseStroke(c, (cc) => { cc.moveTo(x - 4, y - 3); cc.lineTo(x + 5, y - 3); cc.moveTo(x - 4, y + 2); cc.lineTo(x + 5, y + 2); }, 1.4);
+  };
+  const icicle = (k) => {
+    if (!st.icicle) return;
+    const a = st.icA ?? -0.9, x = k[2], y = k[3], ca = Math.cos(a), sa = Math.sin(a), Lc = 74;
+    const sh2 = (cc) => { cc.moveTo(x - ca * 18 - sa * 5, y - sa * 18 + ca * 5); cc.lineTo(x + ca * Lc, y + sa * Lc); cc.lineTo(x - ca * 18 + sa * 5, y - sa * 18 - ca * 5); cc.closePath(); };
+    part(c, sh2, [-300, -400, 300, 100], { solid: 1, line: 1.6 });
+    eraseStroke(c, (cc) => { for (let i = 0; i < 4; i++) { const u = 0.15 + i * 0.18; cc.moveTo(x + ca * Lc * u - sa * 3, y + sa * Lc * u + ca * 3); cc.lineTo(x + ca * Lc * (u + 0.1), y + sa * Lc * (u + 0.1)); } }, 1.1);
+    st._tip = [x + ca * Lc, y + sa * Lc];
+  };
+  // дальняя рука — за туловищем: кисть выглядывает за спиной (бег — отмах назад, стоя — у поясницы);
+  // обе руки вперёд только там, где обе заняты (держит листок, толкает рулон): st.both
+  const ph2 = (st.ph || 0) * TAU;
+  // цели вытянуты почти на длину руки: локоть смотрит назад-вниз, предплечье чуть вперёд (без «крылышка» и переразгиба)
+  const BEHIND = { run: [-62 + 10 * Math.sin(ph2), 40], stand: [-46, 68], sit: [-52, 58], crouch: [-50, 56], jump: [-46, 62] };
+  const bk = st.bothK ?? (st.both ? 1 : 0), hb = BEHIND[st.mode] || [-46, 66], hf = st.hand2 || [26, 30];
+  // переход между «за спиной» и «спереди» идёт по дуге понизу (кисть у бедра), а не через горизонталь
+  const lowY = Math.max(hb[1], hf[1]) + 28, q = 1 - bk;
+  const hand2 = [q * q * hb[0] * 0 + lerp(hb[0], hf[0], bk), q * q * hb[1] + 2 * q * bk * lowY + bk * bk * hf[1]], hand1 = st.hand || [30, 24];
+  // 1) ноги (бёдра под плащом, видны голени и сапожки) и дальняя рука за туловищем
+  leg(L.fF, false);
+  leg(L.fN, true);
+  const kF = arm(shF, hand2, false); hand(kF, st.pose2 || "fist");
+  // 2) плащ: колокол от плеч до подола, при беге отлетает назад
+  const fl = st.flare ?? 0, wv = wob(t, 2.3) * 6 * (0.3 + fl);
+  const hemY = hy + (st.mode === "sit" ? 46 : st.mode === "crouch" ? 40 : 74), hemB = [hx - 62 - fl * 70, hemY - fl * 46 + wv], hemF = [hx + 52 - fl * 10, hemY - fl * 8];
+  const cloak = (cc) => {
+    cc.moveTo(sh[0] - 22, sh[1] - 8);
+    cc.quadraticCurveTo(hx - 40 - fl * 30, hy - 20, hemB[0], hemB[1]);
+    for (let i = 1; i <= 6; i++) { const u = i / 6; cc.quadraticCurveTo(lerp(hemB[0], hemF[0], u - 0.08), lerp(hemB[1], hemF[1], u - 0.08) + 9, lerp(hemB[0], hemF[0], u), lerp(hemB[1], hemF[1], u)); }
+    cc.quadraticCurveTo(hx + 34, hy - 30, sh[0] + 20, sh[1] - 4);
+    cc.closePath();
+  };
+  part(c, cloak, [-200, -320, 200, 60], { gap: 6, ang: 1.15, w: 2, seed: 21 });
+  // кайма подола со снежинками
+  c.save(); c.beginPath(); cloak(c); c.clip();
+  c.strokeStyle = "#fff"; c.lineWidth = 9; c.beginPath(); c.moveTo(hemB[0], hemB[1]);
+  for (let i = 1; i <= 6; i++) { const u = i / 6; c.quadraticCurveTo(lerp(hemB[0], hemF[0], u - 0.08), lerp(hemB[1], hemF[1], u - 0.08) + 9, lerp(hemB[0], hemF[0], u), lerp(hemB[1], hemF[1], u)); }
+  c.stroke(); c.restore();
+  for (let i = 1; i < 6; i++) { const u = i / 6, px = lerp(hemB[0], hemF[0], u), py = lerp(hemB[1], hemF[1], u) - 12; eraseShape(c, (cc) => { for (let j = 0; j < 6; j++) { const a = j * TAU / 6; cc.moveTo(px, py); cc.lineTo(px + Math.cos(a) * 4.5, py + Math.sin(a) * 4.5); } }); eraseStroke(c, (cc) => { for (let j = 0; j < 3; j++) { const a = j * Math.PI / 3; cc.moveTo(px - Math.cos(a) * 5, py - Math.sin(a) * 5); cc.lineTo(px + Math.cos(a) * 5, py + Math.sin(a) * 5); } }, 1.5); }
+  // 4) голова в капюшоне
+  const [px, py] = head, tilt = st.look ?? 0;
+  c.save(); c.translate(px, py); c.rotate(tilt + lean * 0.5);
+  const pl = st.pull || 0, tipX = -44 - fl * 18 - pl * 30, tipY = -66 - fl * 6 - pl * 8;
+  const hood = (cc) => { cc.moveTo(-34, 22); cc.quadraticCurveTo(-46, -20, -30, -40); cc.quadraticCurveTo(-18 - pl * 10, -62, tipX, tipY); cc.quadraticCurveTo(10, -56, 30, -24); cc.quadraticCurveTo(40, 4, 28, 26); cc.closePath(); };
+  { const m = c.getTransform(), q = m.transformPoint(new DOMPoint(tipX, tipY)); st.hoodTip = [q.x, q.y]; }
+  part(c, hood, [-80, -80, 60, 40], { gap: 5, ang: 0.6, w: 1.8, seed: 31 });
+  const face = (cc) => cc.ellipse(8, -2, 21, 25, 0.08, 0, TAU);
+  eraseShape(c, (cc) => cc.ellipse(7, -2, 25, 29, 0.08, 0, TAU));
+  fillShape(c, face, 1); strokeShape(c, face, 2);
+  // чёлка-иней из-под капюшона
+  eraseStroke(c, (cc) => { cc.moveTo(-10, -22); cc.quadraticCurveTo(6, -30, 26, -16); }, 3);
+  const eyes = st.eyes || "open", bl = st.blink ? 1 : 0;
+  const eye = (ex, ey, w) => {
+    if (eyes === "closed" || bl || (eyes === "wink" && w)) eraseStroke(c, (cc) => { cc.moveTo(ex - 5, ey); cc.quadraticCurveTo(ex, ey + 4, ex + 5, ey); }, 2.4);
+    else { eraseShape(c, (cc) => cc.ellipse(ex, ey, 3.6, 4.8, 0, 0, TAU)); fillShape(c, (cc) => cc.arc(ex + 1.2, ey - 1.6, 1.2, 0, TAU)); }
+  };
+  eye(17, -4, true); eye(3, -4, false);
+  eraseStroke(c, (cc) => { cc.moveTo(12, -13); cc.lineTo(21, -12); cc.moveTo(-1, -13); cc.lineTo(6, -13); }, 1.8);
+  const mo = st.mouth || "smile";
+  if (mo === "o") eraseShape(c, (cc) => cc.ellipse(12, 12, 3.5, 4.5, 0, 0, TAU));
+  else if (mo === "shh") eraseShape(c, (cc) => cc.ellipse(12, 12, 4.5, 2.5, 0, 0, TAU));
+  else eraseStroke(c, (cc) => { cc.moveTo(6, 10); cc.quadraticCurveTo(12, 16, 19, 9); }, 2.2);
+  // нос
+  eraseStroke(c, (cc) => { cc.moveTo(22, 0); cc.lineTo(25, 6); cc.lineTo(21, 7); }, 1.6);
+  c.restore();
+  // 5) ближняя рука с иглой
+  const kN = arm(shN, hand1, true);
+  icicle(kN); hand(kN, st.pose1 || "fist");
+  { const m = c.getTransform(), q2 = m.transformPoint(new DOMPoint(kN[2], kN[3])); st.handPt = [q2.x, q2.y]; }
+  c.restore();
+  if (st._tip) { const tx = st.x + st._tip[0] * s * dir, ty = st.y + st._tip[1] * s; st.tip = [tx, ty]; }
+  return st;
+}
+
+// ---------- Татьяна: тёмные волосы с серебряными прядями, коса, ночная рубашка ----------
+// st: x, y, s, mode: sleep | sit | stretch | walk | sill | front | front-touch | front-wave, ph — фаза шага/взмаха
+// sleep/sit/stretch: (x, y) — середина постели на уровне матраса; walk/sill: точка между ступнями на полу;
+// front*: середина подоконника, видна по пояс за стеклом.
+function tFace(c, x, y, r, o = {}) {
+  // волосы: прямой пробор, гладко на виски, объём на макушке; пряди серебром от пробора
+  const sd = o.side || 0;
+  const hair = (cc) => { cc.moveTo(x - r * 1.02 - sd * r * 0.1, y + r * 0.55); cc.quadraticCurveTo(x - r * 1.25 - sd * r * 0.2, y - r * 0.7, x - r * 0.1 - sd * r * 0.15, y - r * 1.22); cc.quadraticCurveTo(x + r * 1.15, y - r * 1.15, x + r * 1.02 + sd * r * 0.05, y + r * 0.2); cc.quadraticCurveTo(x + r * 0.7, y + r * 0.7, x - r * 1.02 - sd * r * 0.1, y + r * 0.55); cc.closePath(); };
+  eraseShape(c, hair);
+  c.save(); c.beginPath(); hair(c); c.clip();
+  c.strokeStyle = "rgba(255,255,255,0.6)"; c.lineWidth = 1.4; c.beginPath();
+  const px0 = x + sd * r * 0.2, py0 = y - r * 1.1;
+  for (let i = 1; i <= 6; i++) {
+    c.moveTo(px0 - 2, py0); c.quadraticCurveTo(x - r * (0.3 + i * 0.13), y - r * (1.05 - i * 0.02), x - r * (0.55 + i * 0.08), y + r * 0.5);
+    c.moveTo(px0 + 2, py0); c.quadraticCurveTo(x + r * (0.3 + i * 0.13), y - r * (1.05 - i * 0.02), x + r * (0.55 + i * 0.08), y + r * 0.4);
+  }
+  c.stroke(); c.restore();
+  strokeShape(c, hair, 2);
+  const face = (cc) => cc.ellipse(x + sd * r * 0.28, y + r * 0.12, r * 0.82, r * 0.95, 0, 0, TAU);
+  eraseShape(c, face); fillShape(c, face); strokeShape(c, face, 1.8);
+  // чёлка — тёмная полоса с пробором
+  eraseShape(c, (cc) => { cc.moveTo(x - r * 0.86 + sd * r * 0.3, y - r * 0.2); cc.quadraticCurveTo(x + sd * r * 0.2, y - r * 0.9, x + r * 0.86 + sd * r * 0.3, y - r * 0.25); cc.quadraticCurveTo(x + r * 0.3 + sd * r * 0.3, y - r * 0.62, x + sd * r * 0.25, y - r * 0.5); cc.quadraticCurveTo(x - r * 0.3, y - r * 0.6, x - r * 0.86 + sd * r * 0.3, y - r * 0.2); cc.closePath(); });
+  const ex1 = x - r * 0.33 + sd * r * 0.45, ex2 = x + r * 0.33 + sd * r * 0.45, ey = y + r * 0.08;
+  const eye = (ex) => {
+    if (o.closed) eraseStroke(c, (cc) => { cc.moveTo(ex - r * 0.16, ey); cc.quadraticCurveTo(ex, ey + r * 0.13, ex + r * 0.16, ey); }, 2.2);
+    else { eraseShape(c, (cc) => cc.ellipse(ex, ey, r * 0.11, r * 0.15, 0, 0, TAU)); fillShape(c, (cc) => cc.arc(ex + r * 0.04, ey - r * 0.05, r * 0.04 + 0.5, 0, TAU)); }
+    eraseStroke(c, (cc) => { cc.moveTo(ex - r * 0.17, ey - r * 0.26); cc.quadraticCurveTo(ex, ey - r * 0.33, ex + r * 0.17, ey - r * 0.25); }, 1.6);
+  };
+  if (sd < 0.7) eye(ex1);
+  eye(ex2);
+  const mx = x + sd * r * 0.55, my = y + r * 0.58;
+  if (o.mouth === "o") eraseShape(c, (cc) => cc.ellipse(mx, my, r * 0.12, r * 0.16, 0, 0, TAU));
+  else eraseStroke(c, (cc) => { cc.moveTo(mx - r * 0.18, my - r * 0.03); cc.quadraticCurveTo(mx, my + r * 0.12, mx + r * 0.18, my - r * 0.04); }, 1.9);
+  if (sd > 0.5) eraseStroke(c, (cc) => { cc.moveTo(x + r * 0.98, y + r * 0.1); cc.lineTo(x + r * 1.08, y + r * 0.36); cc.lineTo(x + r * 0.95, y + r * 0.4); }, 1.6);
+}
+// коса: звенья-плетёнки вдоль кривой, тёмные с серебряным контуром
+function tBraid(c, pts) {
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], r = lerp(9, 5.5, i / (pts.length - 1));
+    const seg = (cc) => cc.ellipse((x1 + x2) / 2, (y1 + y2) / 2, r, Math.hypot(x2 - x1, y2 - y1) * 0.62, Math.atan2(y2 - y1, x2 - x1) - Math.PI / 2, 0, TAU);
+    eraseShape(c, seg); strokeShape(c, seg, 1.6);
+  }
+  const [lx, ly] = pts[pts.length - 1];
+  part(c, (cc) => cc.ellipse(lx, ly + 6, 5, 7, 0, 0, TAU), [-500, -500, 500, 500], { solid: 0.85, line: 1.4 });
+}
+// рука: плечо → цель, рукав рубашки, кисть
+function tArm(c, sx, sy, tx, ty, near, pose, profile = false, out = 0) {
+  let k = ik2(sx, sy, tx, ty, 44, 42, 1); const alt = ik2(sx, sy, tx, ty, 44, 42, -1);
+  if (out) { if ((alt[0] - k[0]) * out > 0) k = alt; } // анфас: локоть наружу со своей стороны (руки не перекрещиваются)
+  else if (!profile && alt[1] > k[1] + 2) k = alt; // анфас — локоть вниз; в профиль — сгиб только вперёд (bend = +1)
+  const up = (cc) => capsule(cc, sx, sy, k[0], k[1], 10.5), fo = (cc) => capsule(cc, k[0], k[1], k[2], k[3], 8.5);
+  part(c, up, [-600, -600, 600, 600], { gap: 4.5, ang: 0.2, w: 1.3, seed: near ? 41 : 42, alpha: near ? 1 : 0.75 });
+  part(c, fo, [-600, -600, 600, 600], { gap: 4.5, ang: 0.2, w: 1.3, seed: near ? 43 : 44, alpha: near ? 1 : 0.75 });
+  const hx = k[2], hy = k[3];
+  part(c, (cc) => cc.ellipse(hx, hy, 8, 9, 0, 0, TAU), [-600, -600, 600, 600], { solid: near ? 1 : 0.85, line: 1.6 });
+  if (pose === "point") part(c, (cc) => capsule(cc, hx, hy - 3, hx + 1, hy - 21, 3), [-600, -600, 600, 600], { solid: 1, line: 1.4 });
+  if (pose === "open") for (let i = -1; i <= 2; i++) part(c, (cc) => capsule(cc, hx + i * 4.2, hy - 4, hx + i * 6, hy - 19, 2.4), [-600, -600, 600, 600], { solid: 1, line: 1.2 });
+  return k;
+}
+function drawTatiana(c, st) {
+  const s = st.s ?? 1, m = st.mode, t = st.t ?? 0, ph = st.ph || 0;
+  c.save(); c.translate(st.x, st.y); c.scale(s * (st.dir ?? 1), s);
+  if (m === "sleep" || m === "sit" || m === "stretch") {
+    // одеяло на постели закрывает ноги; руки поверх одеяла
+    const up = m === "sleep" ? 0 : 1, br = m === "sleep" ? Math.sin(t * 2.2) * 2 : 0;
+    const blanket = (cc) => { cc.moveTo(-70, -6); cc.quadraticCurveTo(-60, -44 - br - up * 4, 10, -40 - br); cc.quadraticCurveTo(70, -30, 110, -46); cc.quadraticCurveTo(150, -40, 160, -6); cc.lineTo(170, 26); cc.lineTo(-80, 26); cc.closePath(); };
+    if (up) {
+      // сидит: корпус над одеялом, рубашка; rise 0…1 — поднимается с подушки (поворот у бедра)
+      const rise = st.rise ?? 1; c.save(); c.translate(-78, -30); c.rotate(-(1 - rise) * 1.25); c.translate(78, 30);
+      const torso = (cc) => { cc.moveTo(-108, -30); cc.lineTo(-104, -128); cc.quadraticCurveTo(-80, -146, -56, -128); cc.lineTo(-48, -30); cc.closePath(); };
+      part(c, torso, [-160, -180, 0, 0], { gap: 5, ang: 1.45, w: 1.4, seed: 51 });
+      tBraid(c, [[-62, -150], [-56, -128], [-52, -108], [-50, -88], [-50, -70]]);
+      tFace(c, -80, -170, 30, { side: 0.3, closed: m === "stretch" && st.yawn !== false, mouth: m === "stretch" ? "o" : "smile" });
+      // руки: сидя — кисти на одеяле по обе стороны; потягиваясь — вверх (armUp 0…1 плавно)
+      const k = m === "stretch" ? (st.armUp ?? 1) : 0, w = Math.sin(t * 6) * 4 * k;
+      // кисти идут вверх по дуге снаружи плеч — локти наружу, руки не перекрещиваются
+      const ax = Math.sin(k * Math.PI) * 34;
+      tArm(c, -100, -122, lerp(-128, -126 + w, k) - ax, lerp(-46, -214, k), false, k > 0.6 ? "open" : undefined, false, -1);
+      tArm(c, -60, -122, lerp(-30, -34 - w, k) + ax, lerp(-42, -216, k), true, k > 0.6 ? "open" : undefined, false, 1);
+      c.restore();
+    } else {
+      // лежит: голова на подушке
+      tFace(c, -98, -34, 28, { side: 0.15, closed: true });
+    }
+    part(c, blanket, [-100, -80, 180, 30], { gap: 7, ang: 0.15, w: 2, seed: 52 });
+    // узор одеяла: ромбы
+    for (let i = 0; i < 4; i++) eraseStroke(c, (cc) => { const x = 10 + i * 36, y = -10; cc.moveTo(x, y - 10); cc.lineTo(x + 10, y); cc.lineTo(x, y + 10); cc.lineTo(x - 10, y); cc.closePath(); }, 2);
+    if (m === "sleep") { tArm(c, -60, -30, -10, -36, false); tArm(c, -50, -22, 4, -26, true); }
+
+    c.restore(); return;
+  }
+  if (m === "walk" || m === "sill") {
+    // профиль вправо; рубашка до пола, из-под подола видны ступни
+    const step = m === "walk" ? ph * TAU : 0, bob = m === "walk" ? Math.abs(Math.sin(step)) * 3 : 0;
+    const fN = m === "walk" ? Math.sin(step) * 22 : 10, fF = m === "walk" ? -Math.sin(step) * 22 : -8;
+    const liftN = m === "walk" ? Math.max(0, Math.cos(step)) * 16 : 0, liftF = m === "walk" ? Math.max(0, -Math.cos(step)) * 16 : 0;
+    const foot = (fx, lift, near) => part(c, (cc) => { cc.moveTo(fx - 10, -lift - 10); cc.quadraticCurveTo(fx + 20, -lift - 12, fx + 22, -lift - 2); cc.lineTo(fx + 22, -lift); cc.lineTo(fx - 12, -lift); cc.closePath(); }, [-200, -100, 200, 10], { solid: near ? 1 : 0.8, line: 1.6 });
+    foot(fF, liftF, false); foot(fN, liftN, true);
+    const lean = m === "sill" ? 0.12 : 0.04;
+    c.save(); c.translate(0, -bob); c.rotate(lean);
+    const hem = m === "walk" ? -26 : -14; const gown = (cc) => { cc.moveTo(-18, -228); cc.quadraticCurveTo(-34, -120, -46, hem); cc.quadraticCurveTo(0, hem + 10, 46, hem); cc.quadraticCurveTo(30, -120, 22, -228); cc.closePath(); };
+    // коса сзади по спине
+    tBraid(c, [[-14, -262], [-24, -236], [-28, -210], [-30, -186], [-30, -164]]);
+    // дальняя рука — за туловищем: на ходу отмах в противофазе ближней, у окна кисть на подоконнике впереди
+    const hF = m === "sill" ? [86, -152] : [4 - Math.sin(step) * 40, -136];
+    tArm(c, -4, -222, hF[0], hF[1], false, undefined, true);
+    part(c, gown, [-60, -240, 60, 0], { gap: 5, ang: 1.5, w: 1.4, seed: 53 });
+    // оборка подола
+    c.strokeStyle = "#fff"; c.lineWidth = 2; c.beginPath(); for (let i = 0; i <= 10; i++) { const x = lerp(-46, 46, i / 10); c.moveTo(x, hem - 2); c.arc(x + 4.6, hem - 2, 4.6, Math.PI, 0, true); } c.stroke();
+    tFace(c, 4, -262, 30, { side: 1 });
+    const hN = m === "sill" ? [58, -144] : [10 + Math.sin(step) * 30, -138];
+    tArm(c, 8, -220, hN[0], hN[1], true, undefined, true);
+    c.restore(); c.restore(); return;
+  }
+  // анфас по пояс за окном
+  const wv = m === "front-wave" ? Math.sin((t + ph) * 9) : 0;
+  const torso = (cc) => { cc.moveTo(-70, 10); cc.quadraticCurveTo(-74, -80, -48, -104); cc.quadraticCurveTo(0, -116, 48, -104); cc.quadraticCurveTo(74, -80, 70, 10); cc.closePath(); };
+  part(c, torso, [-80, -120, 80, 20], { gap: 5, ang: 1.5, w: 1.4, seed: 54 });
+  // воротник-оборка
+  c.strokeStyle = "#fff"; c.lineWidth = 2; c.beginPath(); for (let i = 0; i <= 6; i++) { const x = lerp(-30, 30, i / 6); c.moveTo(x - 5, -104); c.arc(x, -104, 5, Math.PI, 0, true); } c.stroke();
+  tFace(c, 0, -150, 36, { side: 0 });
+  tBraid(c, [[26, -150], [34, -122], [36, -96], [34, -72], [30, -50]]);
+  // левая рука (дальняя от зрителя нет — обе видны): на подоконнике
+  if (m === "front-touch") { tArm(c, -50, -96, -86, -4, false); tArm(c, 48, -96, 70, -118, true, "point"); }
+  else if (m === "front-wave") { tArm(c, -50, -96, -86, -4, false); tArm(c, 48, -96, 96 + wv * 14, -176, true, "open"); }
+  else { tArm(c, -50, -96, -86, -4, false); tArm(c, 48, -96, 86, -4, true); }
+  c.restore();
+}
+
+// ---------- Сорока: чёрная голова и хвост с отливом, белые бока и плечи ----------
+// st: x, y (точка между лапами на опоре), s, dir, mode: stand | hop | chatter | peck | fly | tug, ph — фаза
+function drawMagpie(c, st) {
+  const s = st.s ?? 1, dir = st.dir ?? 1, m = st.mode, ph = st.ph || 0, t = st.t ?? 0;
+  const hop = m === "hop" ? Math.sin(ph * Math.PI) * 26 : 0;
+  c.save(); c.translate(st.x, st.y - hop * s); c.scale(s * dir, s);
+  const fly = m === "fly", pk = m === "peck" ? 0.7 : m === "tug" ? 0.35 : 0;
+  const tail = (m === "chatter" ? Math.sin(t * 14) * 0.12 : 0) + (m === "hop" ? -Math.sin(ph * Math.PI) * 0.2 : 0);
+  // лапы (кроме полёта): две тонкие ноги, пальцы на опоре
+  if (!fly) {
+    for (const [lx, near] of [[-3, false], [5, true]]) {
+      const top = [lx, -16], foot = [lx + (m === "hop" ? 4 : 0), m === "hop" ? -Math.sin(ph * Math.PI) * 6 : 0];
+      strokeShape(c, (cc) => { cc.moveTo(top[0], top[1]); cc.lineTo(foot[0], foot[1]); cc.moveTo(foot[0] - 5, foot[1]); cc.lineTo(foot[0] + 7, foot[1]); cc.moveTo(foot[0], foot[1]); cc.lineTo(foot[0] - 2, foot[1] + 0.1); }, near ? 2.2 : 1.8, near ? 1 : 0.8);
+    }
+  }
+  c.save(); c.translate(0, -20); c.rotate(fly ? -0.1 : pk * 0.6);
+  // хвост: длинный клин назад
+  c.save(); c.rotate(tail - 0.18);
+  const tl = (cc) => { cc.moveTo(-14, -8); cc.lineTo(-70, -24); cc.quadraticCurveTo(-92, -22, -90, -12); cc.quadraticCurveTo(-84, -4, -66, -6); cc.lineTo(-12, 5); cc.closePath(); };
+  eraseShape(c, tl); hatchLive(c, tl, [-95, -30, 0, 10], 0.22, 3.5, 1.1, 61, 0.7); strokeShape(c, tl, 1.8);
+  c.restore();
+  // тело
+  const body = (cc) => cc.ellipse(0, -6, 22, 14, -0.15, 0, TAU);
+  eraseShape(c, body); hatchLive(c, body, [-30, -30, 30, 20], 0.6, 5, 1, 62, 0.45); strokeShape(c, body, 2);
+  // белое брюхо и плечо
+  fillShape(c, (cc) => cc.ellipse(4, 0, 15, 8, -0.2, 0, TAU));
+  fillShape(c, (cc) => cc.ellipse(-6, -10, 10, 4.5, -0.25, 0, TAU));
+  // крыло: в полёте раскрыто и машет
+  if (fly) {
+    const fl = Math.sin((t + ph) * 16);
+    const wing = (cc) => { cc.moveTo(-10, -12); cc.quadraticCurveTo(-26, -34 - fl * 22, -40, -50 - fl * 34); cc.quadraticCurveTo(-14, -48 - fl * 30, 4, -34 - fl * 16); cc.quadraticCurveTo(10, -20, 8, -10); cc.closePath(); };
+    eraseShape(c, wing); hatchLive(c, wing, [-50, -90, 20, 0], 1.2, 4, 1, 63, 0.6); strokeShape(c, wing, 1.8);
+    fillShape(c, (cc) => cc.ellipse(-16, -30 - fl * 18, 6, 3, -0.8, 0, TAU));
+  }
+  // голова
+  c.save(); c.translate(20, -16); c.rotate(m === "chatter" ? Math.sin(t * 9) * 0.15 : 0);
+  const head = (cc) => cc.arc(0, 0, 10.5, 0, TAU);
+  eraseShape(c, head); strokeShape(c, head, 1.8);
+  // клюв (открыт, когда трещит)
+  const open = m === "chatter" ? (Math.sin(t * 22) > 0 ? 5 : 1) : m === "tug" ? 3 : 0;
+  strokeShape(c, (cc) => { cc.moveTo(8, -3); cc.lineTo(22, -1 - open * 0.2); cc.lineTo(9, 1); if (open) { cc.moveTo(9, 2); cc.lineTo(20, 2 + open); } }, 2);
+  // глаз с бликом
+  strokeShape(c, (cc) => cc.arc(3, -3, 3.2, 0, TAU), 1.4); fillShape(c, (cc) => cc.arc(4, -4, 1.2, 0, TAU));
+  c.restore();
+  c.restore();
+  c.restore();
+  return [st.x + 42 * s * dir, st.y - 36 * s - hop * s]; // кончик клюва (для «тянет капюшон»)
+}
+
+// ---------- Усадьба Лариных: мир (x вправо, земля на GY), всё — процарапанная фольга ----------
+// Слева направо: берёзы и пенёк Зимы, дом с портиком (окно Татьяны), куртины, флигель с календарём и амбар,
+// забор, липовая аллея, горы. R — что уже «процарапала» Зима (0…1) и свет (ночь, утро).
+const GY = 820;
+const HOUSE = { x0: 1000, x1: 2000, top: 470, roofTop: 350 };
+const TWIN = { x: 1150, y: 500, w: 54, h: 90 }; // окно Татьяны (второй этаж)
+const WIN_X = [1050, 1150, 1250, 1700, 1800, 1900];
+const KURT = [2120, 2225, 2330];
+const FENCE = { x0: 3060, x1: 3500 };
+const LIMES = [3640, 3790, 3940, 4090, 4240];
+const BIRCH = [330, 470, 820];
+const STUMP = { x: 620 };
+let WB = null;
+function setCam(c, cam, par = 1) {
+  const z = cam.z;
+  c.setTransform(z, 0, 0, z, W / 2 - cam.x * par * z, H / 2 - cam.y * z);
+}
+// ветки дерева: отрезки [x1,y1,x2,y2,ширина,глубина]
+function growTree(x, y, h, seed, birch) {
+  const R = rng(seed), segs = [];
+  const rec = (x1, y1, a, len, w, d) => {
+    const x2 = x1 + Math.cos(a) * len, y2 = y1 + Math.sin(a) * len;
+    segs.push([x1, y1, x2, y2, w, d]);
+    if (d >= (birch ? 5 : 6) || len < 10) return;
+    const n = d < 2 ? 3 : 2;
+    for (let i = 0; i < n; i++) {
+      const spread = birch ? 0.5 : 0.75, na = a + (i - (n - 1) / 2) * spread + (R() - 0.5) * 0.4 + (birch && d > 2 ? 0.35 : 0);
+      rec(x2, y2, na, len * (0.68 + R() * 0.12), w * 0.66, d + 1);
+    }
+  };
+  segs.push([x, y, x, y - h * 0.45, birch ? 11 : 16, 0]);
+  rec(x, y - h * 0.45, -Math.PI / 2 + (R() - 0.5) * 0.2, h * 0.3, birch ? 8 : 12, 1);
+  return segs;
+}
+function bakeWorld() {
+  if (WB) return WB;
+  const H0 = HOUSE;
+  const rect = (x, y, w, h) => (c) => c.rect(x, y, w, h);
+  const walls = rect(H0.x0, H0.top, H0.x1 - H0.x0, GY - H0.top);
+  const roof = (c) => { c.moveTo(H0.x0 - 22, H0.top); c.lineTo(H0.x1 + 22, H0.top); c.lineTo(H0.x1 - 110, H0.roofTop); c.lineTo(H0.x0 + 110, H0.roofTop); c.closePath(); };
+  const ped = (c) => { c.moveTo(1360, 520); c.lineTo(1640, 520); c.lineTo(1500, 432); c.closePath(); };
+  const roofSnow = (c) => { c.moveTo(H0.x0 - 28, H0.top + 4); for (let i = 0; i <= 20; i++) { const x = lerp(H0.x0 - 28, H0.x1 + 28, i / 20); c.lineTo(x, H0.top + 4 + (i % 2 ? 9 : 2)); } c.lineTo(H0.x1 - 104, H0.roofTop - 16); c.quadraticCurveTo(1500, H0.roofTop - 30, H0.x0 + 104, H0.roofTop - 16); c.closePath(); };
+  const fl = { x: 2500, y: 610, w: 260 }, ba = { x: 2820, y: 640, w: 200 };
+  const flWall = rect(fl.x, fl.y, fl.w, GY - fl.y), baWall = rect(ba.x, ba.y, ba.w, GY - ba.y);
+  const flRoof = (c) => { c.moveTo(fl.x - 20, fl.y); c.lineTo(fl.x + fl.w + 20, fl.y); c.lineTo(fl.x + fl.w / 2, fl.y - 96); c.closePath(); };
+  const baRoof = (c) => { c.moveTo(ba.x - 18, ba.y); c.lineTo(ba.x + ba.w + 18, ba.y); c.lineTo(ba.x + ba.w / 2, ba.y - 80); c.closePath(); };
+  const snowCap = (x0, x1, y0, apex, ax) => (c) => { c.moveTo(x0 - 6, y0 + 6); for (let i = 0; i <= 10; i++) { const x = lerp(x0 - 6, x1 + 6, i / 10); c.lineTo(x, y0 + 6 + (i % 2 ? 8 : 0)); } c.lineTo(ax + 8, apex - 10); c.quadraticCurveTo(ax, apex - 18, ax - 8, apex - 10); c.closePath(); };
+  const hill = (c) => { c.moveTo(4250, GY + 2); c.bezierCurveTo(4450, GY - 40, 4550, 640, 4750, 600); c.bezierCurveTo(4950, 560, 5100, 520, 5300, 560); c.bezierCurveTo(5500, 600, 5650, 700, 5900, GY + 2); c.closePath(); };
+  const farHills = (c) => { c.moveTo(-1200, GY); for (let i = 0; i <= 40; i++) { const x = lerp(-1200, 7200, i / 40); c.lineTo(x, GY - 90 - 70 * Math.sin(i * 0.9) * Math.sin(i * 0.37 + 1) - 30 * hash(i)); } c.lineTo(7200, GY); c.closePath(); };
+  WB = {
+    walls, roof, ped, roofSnow, flWall, baWall, flRoof, baRoof, hill, farHills, fl, ba,
+    wallsH: hatch(walls, [H0.x0, H0.top, H0.x1, GY], { ang: Math.PI / 2, gap: 9, w: 1.4, seed: 101 }),
+    roofH: hatch(roof, [H0.x0 - 22, H0.roofTop, H0.x1 + 22, H0.top], { ang: 0.32, gap: 7, w: 1.6, seed: 102 }),
+    pedH: hatch(ped, [1360, 432, 1640, 520], { ang: Math.PI / 2, gap: 6, w: 1.3, seed: 103 }),
+    roofSnowShade: hatch((c) => { roofSnow(c); }, [H0.x0 - 30, H0.roofTop - 30, H0.x1 + 30, H0.top + 16], { ang: 0.2, gap: 11, w: 1.3, seed: 104, brk: 0.5 }),
+    flWallH: hatch(flWall, [fl.x, fl.y, fl.x + fl.w, GY], { ang: 0, gap: 12, w: 1.6, seed: 105 }),
+    baWallH: hatch(baWall, [ba.x, ba.y, ba.x + ba.w, GY], { ang: 0, gap: 13, w: 1.6, seed: 106 }),
+    flRoofH: hatch(flRoof, [fl.x - 20, fl.y - 96, fl.x + fl.w + 20, fl.y], { ang: 1.1, gap: 7, w: 1.4, seed: 107 }),
+    baRoofH: hatch(baRoof, [ba.x - 18, ba.y - 80, ba.x + ba.w + 18, ba.y], { ang: -1.1, gap: 7, w: 1.4, seed: 108 }),
+    flSnow: snowCap(fl.x - 20, fl.x + fl.w + 20, fl.y - 2, fl.y - 96, fl.x + fl.w / 2), baSnow: snowCap(ba.x - 18, ba.x + ba.w + 18, ba.y - 2, ba.y - 80, ba.x + ba.w / 2),
+    hillH: hatch(hill, [4250, 520, 5900, GY], { ang: 0.12, gap: 9, w: 1.4, seed: 109, brk: 0.3 }),
+    hillShade: hatch(hill, [4250, 520, 5900, GY], { ang: -0.5, gap: 13, w: 1.6, seed: 110, brk: 0.45 }),
+    farH: hatch(farHills, [-1200, GY - 200, 7200, GY], { ang: 0.05, gap: 10, w: 1.2, seed: 111, brk: 0.4 }),
+    limes: LIMES.map((x, i) => growTree(x, GY, 330 - i * 12, 200 + i, false)),
+    birches: BIRCH.map((x, i) => growTree(x, GY, 360 + i * 20, 300 + i, true)),
+  };
+  return WB;
+}
+// ---------- небо: ночью звёзды и луна, утром — частые горизонтальные штрихи и золотая заря ----------
+function drawSky(c, cam, t, R) {
+  reset(c);
+  const night = R.night ?? 0, morn = R.morn ?? 0;
+  // звёзды (без дождя)
+  if (night > 0.01) {
+    c.fillStyle = "#fff";
+    for (let i = 0; i < 160; i++) {
+      const x = ((hash(i * 3.1) * 2600 - cam.x * 0.08 * cam.z) % 2400 + 2400) % 2400 - 240, y = hash(i * 7.7) * 640;
+      const tw = 0.5 + 0.5 * Math.sin(t * (2 + hash(i) * 3) + i);
+      c.globalAlpha = night * (0.35 + 0.65 * tw) * (1 - morn);
+      const r = 0.8 + hash(i * 1.3) * 1.8;
+      c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+      if (hash(i * 5.5) > 0.86) { c.lineWidth = 1; c.strokeStyle = "#fff"; c.beginPath(); c.moveTo(x - r * 3, y); c.lineTo(x + r * 3, y); c.moveTo(x, y - r * 3); c.lineTo(x, y + r * 3); c.stroke(); }
+    }
+    c.globalAlpha = 1;
+  }
+  // утро: небо процарапано частыми горизонтальными штрихами, гуще к горизонту
+  if (morn > 0.01) {
+    const hy = (GY - cam.y) * cam.z + H / 2, R0 = rng(5);
+    c.strokeStyle = "#fff";
+    for (let y = hy - 6; y > -10; y -= 7) {
+      const k = clamp(1 - (hy - y) / 900), a = morn * (0.18 + 0.75 * k * k);
+      const reveal = clamp((morn * 1.25 - (hy - y) / 1100) * 3);
+      if (reveal <= 0) continue;
+      c.globalAlpha = a; c.lineWidth = 1.2 + 1.6 * k; c.beginPath();
+      let x = -20 + R0() * 40;
+      while (x < W + 20) { const len = 80 + R0() * 260; c.moveTo(x, y + (R0() - 0.5) * 2); c.lineTo(Math.min(W + 20, x + len * reveal), y + (R0() - 0.5) * 2); x += len + 6 + R0() * 26; }
+      c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+}
+// луна: серебряный диск с кратерами штрихом (в мировых координатах с параллаксом)
+function drawMoon(c, cam, x, y, r, a) {
+  if (a <= 0.01) return;
+  reset(c); setCam(c, cam, 0.35); c.globalAlpha = a;
+  fillShape(c, (cc) => cc.arc(x, y, r, 0, TAU));
+  for (let i = 0; i < 7; i++) { const cx = x + (hash(i * 4.1) - 0.5) * r * 1.2, cy = y + (hash(i * 8.3) - 0.5) * r * 1.2, cr = r * (0.06 + hash(i) * 0.12); eraseStroke(c, (cc) => cc.arc(cx, cy, cr, 0.3, 2.6), 3); }
+  // ореол
+  c.globalAlpha = a * 0.35; c.strokeStyle = "#fff"; c.lineWidth = 2;
+  for (let i = 0; i < 40; i++) { const an = i * TAU / 40, r1 = r * 1.12, r2 = r * (1.3 + 0.25 * hash(i)); c.beginPath(); c.moveTo(x + Math.cos(an) * r1, y + Math.sin(an) * r1); c.lineTo(x + Math.cos(an) * r2, y + Math.sin(an) * r2); c.stroke(); }
+  c.globalAlpha = 1;
+}
+function treeDraw(c, segs, aut, frost, birch, t, sway) {
+  // осенью — тонкие тусклые ветки; иней бежит от ствола к концам (frost 0…1)
+  c.strokeStyle = "#fff";
+  for (const [x1, y1, x2, y2, w, d] of segs) {
+    const sw = sway * d * d * 0.6 * Math.sin(t * 1.7 + x1 * 0.01);
+    c.globalAlpha = aut; c.lineWidth = Math.max(1, w * 0.55) * LWK;
+    if (birch && d === 0) continue;
+    c.beginPath(); c.moveTo(x1 + sw * 0.5, y1); c.lineTo(x2 + sw, y2); c.stroke();
+    const fd = clamp(frost * 7 - d);
+    if (fd > 0) {
+      // серебро: ветка толще, сверху снежная подушка, по бокам иней-иголочки
+      c.globalAlpha = 1; c.lineWidth = (Math.max(1.6, w * 0.55) + 1.8) * LWK;
+      c.beginPath(); c.moveTo(x1 + sw * 0.5, y1); c.lineTo(lerp(x1, x2, fd) + sw * fd, lerp(y1, y2, fd)); c.stroke();
+      const n = Math.floor(Math.hypot(x2 - x1, y2 - y1) / 7 * fd);
+      c.lineWidth = 1.1 * LWK; c.beginPath();
+      for (let i = 0; i < n; i++) {
+        const u = (i + 0.5) / Math.max(1, Math.hypot(x2 - x1, y2 - y1) / 7), px = lerp(x1, x2, u) + sw * u, py = lerp(y1, y2, u), a = Math.atan2(y2 - y1, x2 - x1);
+        const L = 4 + 4 * hash2(i, x1);
+        c.moveTo(px, py); c.lineTo(px + Math.cos(a - 1.1) * L, py + Math.sin(a - 1.1) * L);
+        c.moveTo(px, py); c.lineTo(px + Math.cos(a + 1.1) * L, py + Math.sin(a + 1.1) * L);
+      }
+      c.stroke();
+    }
+  }
+  c.globalAlpha = 1;
+}
+function birchTrunk(c, x, h, a) {
+  const tr = (cc) => { cc.moveTo(x - 7, GY); cc.lineTo(x - 4, GY - h * 0.45); cc.lineTo(x + 4, GY - h * 0.45); cc.lineTo(x + 7, GY); cc.closePath(); };
+  fillShape(c, tr, a);
+  for (let i = 0; i < 9; i++) { const y = GY - 20 - i * h * 0.045 - hash(x + i) * 10; eraseStroke(c, (cc) => { cc.moveTo(x - 6 + hash(i + x) * 4, y); cc.lineTo(x + 1 + hash(i * 2 + x) * 5, y + 2); }, 2.6); }
+}
+// ---------- весь мир ----------
+function drawWorld(c, cam, t, R) {
+  const B = bakeWorld();
+  const lit = lerp(0.55, 1, R.morn ?? 0);
+  // дальние холмы
+  reset(c); setCam(c, cam, 0.5);
+  drawHatch(c, B.farH, 1, lit * 0.55);
+  if ((R.ground ?? 0) > 0 || (R.morn ?? 0) > 0) { c.save(); c.globalAlpha = clamp(Math.max(R.morn ?? 0, (R.ground ?? 0) * 0.7)); strokeShape(c, B.farHills, 2.4); c.restore(); }
+  reset(c); setCam(c, cam);
+  // земля: осенью штрихи-лужи, зимой — процарапанный снег (волна по x до R.groundX)
+  c.strokeStyle = "#fff";
+  c.globalAlpha = lit * 0.6 * (1 - clamp(R.ground ?? 0));
+  c.lineWidth = 1.4 * LWK; c.beginPath();
+  for (let i = 0; i < 260; i++) { const x = -800 + hash(i * 2.3) * 7400, y = GY + 8 + hash(i * 6.1) * 240, len = 20 + hash(i) * 70; c.moveTo(x, y); c.lineTo(x + len, y + 1); }
+  c.stroke(); c.globalAlpha = 1;
+  if ((R.groundX ?? -2000) > -1000) {
+    const gx = R.groundX;
+    c.save(); c.beginPath(); c.moveTo(-2000, GY - 2); c.lineTo(gx, GY - 2);
+    for (let i = 0; i <= 12; i++) c.lineTo(gx + (hash2(i, 7) - 0.5) * 24, lerp(GY - 2, GY + 1600, i / 12));
+    c.lineTo(-2000, GY + 1600); c.closePath(); c.clip();
+    fillShape(c, (cc) => { cc.moveTo(-2000, GY - 6); for (let i = 0; i <= 60; i++) { const x = lerp(-2000, 8000, i / 60); cc.lineTo(x, GY - 6 - 8 * Math.sin(i * 1.7) * hash(i)); } cc.lineTo(8000, GY + 1600); cc.lineTo(-2000, GY + 1600); cc.closePath(); });
+    // снежное поле гравюрой: волнистые тёмные борозды, к зрителю реже и толще; тени сугробов дугами
+    c.save(); c.globalCompositeOperation = "destination-out"; c.strokeStyle = "#000"; c.globalAlpha = clamp(c.getTransform().a * 1.4, 0.35, 1);
+    for (let k = 0, y = GY + 14; y < GY + 1400; k++) {
+      c.lineWidth = (1.2 + k * 0.18) * LWK; c.beginPath();
+      let x = -2000 + hash(k * 3.3) * 60;
+      while (x < 8000) { const L = 40 + hash2(k, x) * 160; c.moveTo(x, y + Math.sin(x * 0.004 + k) * 4); c.quadraticCurveTo(x + L / 2, y - 3 + Math.sin(x * 0.01) * 3, x + L, y + Math.sin((x + L) * 0.004 + k) * 4); x += L + 10 + hash2(k + 9, x) * 50; }
+      c.stroke(); y += 7 + k * 1.6;
+    }
+    c.lineWidth = 3 * LWK;
+    for (let i = 0; i < 70; i++) { const x = -800 + hash(i * 9.1) * 7400, y = GY + 22 + hash(i * 3.7) * 200, w = 60 + hash(i * 1.9) * 140; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + w / 2, y - 14, x + w, y); c.stroke(); }
+    c.restore();
+    c.restore();
+  }
+  // берёзы и пенёк
+  for (let i = 0; i < BIRCH.length; i++) { const x = BIRCH[i], h = 360 + i * 20; treeDraw(c, B.birches[i], lit * 0.8, R.birch ?? 0, true, t, R.sway ?? 0); birchTrunk(c, x, h, lit); }
+  part(c, (cc) => { cc.ellipse(STUMP.x, GY - 60, 30, 9, 0, 0, TAU); }, [0, 0, 1, 1], { solid: lit * 0.9, line: 2 });
+  part(c, (cc) => { cc.moveTo(STUMP.x - 30, GY - 60); cc.lineTo(STUMP.x - 33, GY); cc.lineTo(STUMP.x + 33, GY); cc.lineTo(STUMP.x + 30, GY - 60); cc.closePath(); }, [STUMP.x - 40, GY - 50, STUMP.x + 40, GY], { gap: 5, ang: Math.PI / 2, w: 1.4, seed: 7, alpha: lit });
+  fillShape(c, (cc) => { cc.ellipse(STUMP.x, GY - 60, 30, 9, 0, 0, TAU); }, lit * 0.9);
+  eraseStroke(c, (cc) => { cc.ellipse(STUMP.x, GY - 60, 18, 5, 0, 0, TAU); cc.moveTo(STUMP.x + 8, GY - 60); cc.ellipse(STUMP.x, GY - 60, 8, 2.4, 0, 0, TAU); }, 1.6);
+  // дом
+  eraseShape(c, B.walls); drawHatch(c, B.wallsH, 1, lit * 0.75); strokeShape(c, B.walls, 2.4, lit);
+  eraseShape(c, B.roof); drawHatch(c, B.roofH, 1, lit * 0.8); strokeShape(c, B.roof, 2.4, lit);
+  // трубы
+  for (const x of [1180, 1820]) part(c, (cc) => cc.rect(x, 300, 34, 60), [x, 300, x + 34, 360], { gap: 6, ang: 0, w: 1.4, seed: x, alpha: lit });
+  // окна: чёрные стёкла в серебряных рамах
+  for (const row of [[500, 90], [650, 100]]) for (const x of WIN_X) {
+    const y = row[0], h = row[1];
+    eraseShape(c, (cc) => cc.rect(x, y, 54, h));
+    const glow = x === TWIN.x && row[0] === TWIN.y ? (R.glow ?? 0) : 0;
+    if (glow > 0) { GM.setTransform(c.getTransform()); GM.globalAlpha = glow; GM.fillStyle = "#fff"; GM.fillRect(x + 3, y + 3, 48, h - 6); GM.globalAlpha = 1; }
+    if ((R.morn ?? 0) > 0.2) { c.save(); c.globalAlpha = (R.morn - 0.2) * 0.5; c.strokeStyle = "#fff"; c.lineWidth = 1.2 * LWK; c.beginPath(); for (let k = 0; k < 4; k++) { c.moveTo(x + 6 + k * 12, y + 6); c.lineTo(x + 4 + k * 12, y + h * 0.45); } c.stroke(); c.restore(); }
+    strokeShape(c, (cc) => { cc.rect(x, y, 54, h); cc.moveTo(x + 27, y); cc.lineTo(x + 27, y + h); cc.moveTo(x, y + h * 0.45); cc.lineTo(x + 54, y + h * 0.45); }, 2.4, lit);
+    // наличник и подоконник
+    strokeShape(c, (cc) => { cc.moveTo(x - 8, y - 6); cc.lineTo(x + 27, y - 20); cc.lineTo(x + 62, y - 6); cc.moveTo(x - 8, y + h + 4); cc.lineTo(x + 62, y + h + 4); }, 2.4, lit);
+    if ((R.roof ?? 0) >= 1 || (R.ground ?? 0) >= 1) fillShape(c, (cc) => { cc.moveTo(x - 10, y + h + 4); cc.quadraticCurveTo(x + 27, y + h - 6, x + 64, y + h + 4); cc.closePath(); }, clamp(R.ground ?? 0));
+  }
+  // портик: колонны и фронтон
+  eraseShape(c, B.ped); drawHatch(c, B.pedH, 1, lit * 0.8); strokeShape(c, B.ped, 2.4, lit);
+  strokeShape(c, (cc) => { cc.moveTo(1500, 470); cc.arc(1500, 488, 14, 0, TAU); }, 2, lit);
+  for (const x of [1390, 1450, 1524, 1584]) {
+    eraseShape(c, (cc) => cc.rect(x, 520, 26, GY - 520));
+    fillShape(c, (cc) => cc.rect(x, 520, 26, GY - 520), lit * 0.92);
+    eraseStroke(c, (cc) => { cc.moveTo(x + 8, 530); cc.lineTo(x + 8, GY - 10); cc.moveTo(x + 17, 530); cc.lineTo(x + 17, GY - 10); }, 1.6);
+    strokeShape(c, (cc) => { cc.rect(x - 4, 516, 34, 8); cc.rect(x - 4, GY - 8, 34, 8); }, 2, lit);
+  }
+  eraseShape(c, (cc) => cc.rect(1476, 690, 48, 130)); strokeShape(c, (cc) => { cc.rect(1476, 690, 48, 130); cc.moveTo(1500, 690); cc.lineTo(1500, 820); }, 2.2, lit);
+  // снег на крыше дома: волна по x до R.roofX, сосульки
+  if ((R.roofX ?? -9999) > HOUSE.x0 - 40) {
+    c.save(); c.beginPath(); c.rect(HOUSE.x0 - 60, HOUSE.roofTop - 60, R.roofX - (HOUSE.x0 - 60), 160); c.clip();
+    eraseShape(c, B.roofSnow); fillShape(c, B.roofSnow); eraseHatch(c, B.roofSnowShade, 1);
+    for (let i = 0; i < 24; i++) { const x = HOUSE.x0 - 10 + i * 43 + hash(i) * 12, L = 10 + hash(i * 3) * 22; fillShape(c, (cc) => { cc.moveTo(x - 4, HOUSE.top + 8); cc.lineTo(x + 4, HOUSE.top + 8); cc.lineTo(x, HOUSE.top + 8 + L); cc.closePath(); }); }
+    fillShape(c, (cc) => { cc.moveTo(1350, 522); cc.lineTo(1500, 428); cc.lineTo(1650, 522); cc.lineTo(1636, 522); cc.lineTo(1500, 442); cc.lineTo(1364, 522); cc.closePath(); });
+    for (const x of [1180, 1820]) fillShape(c, (cc) => cc.ellipse(x + 17, 298, 22, 8, 0, 0, TAU));
+    c.restore();
+  }
+  // дым из трубы утром
+  if ((R.morn ?? 0) > 0.05) for (const x of [1197, 1837]) { c.save(); c.globalAlpha = R.morn * 0.7; c.strokeStyle = "#fff"; c.lineWidth = 2 * LWK; c.beginPath(); for (let k = 0; k < 3; k++) { const ph = t * 0.8 + k * 0.33, u = ph % 1; const yy = 290 - u * 180, xx = x + Math.sin(u * 6 + k) * 18 + u * 40; c.moveTo(xx - 16 * (1 - u * 0.4), yy); c.arc(xx, yy, 16 * (1 - u * 0.4) + 6, Math.PI, TAU * 0.98); } c.stroke(); c.restore(); }
+  // куртины
+  for (let i = 0; i < KURT.length; i++) {
+    const x = KURT[i], p = R.kurt?.[i] ?? 0;
+    strokeShape(c, (cc) => { cc.moveTo(x - 46, GY - 14); cc.lineTo(x + 46, GY - 14); cc.lineTo(x + 52, GY); cc.lineTo(x - 52, GY); cc.closePath(); }, 2, lit);
+    // сухие стебли
+    c.strokeStyle = "#fff"; c.lineWidth = 1.4 * LWK; c.globalAlpha = lit * 0.85; c.beginPath();
+    for (let k = 0; k < 9; k++) { const sx = x - 40 + k * 10, h = 26 + hash2(k, x) * 34, bend = (hash2(k + 3, x) - 0.5) * 16; c.moveTo(sx, GY - 14); c.quadraticCurveTo(sx + bend * 0.3, GY - 14 - h * 0.6, sx + bend, GY - 14 - h); c.moveTo(sx + bend + 3, GY - 14 - h); c.arc(sx + bend, GY - 14 - h, 3, 0, TAU); }
+    c.stroke(); c.globalAlpha = 1;
+    if (p > 0) {
+      const mound = (cc) => { cc.moveTo(x - 58, GY + 1); cc.bezierCurveTo(x - 54, GY - 40, x + 54, GY - 60, x + 58, GY + 1); cc.closePath(); };
+      wipeShape(c, mound, [x - 58, GY - 60, x + 58, GY + 2], p, 1, i + 1);
+      c.save(); c.beginPath(); c.rect(x - 70, GY - 70, 140 * p + 2, 80); c.clip(); eraseStroke(c, (cc) => { cc.moveTo(x - 58, GY + 1); cc.bezierCurveTo(x - 54, GY - 40, x + 54, GY - 60, x + 58, GY + 1); }, 2.4); c.restore();
+      if (p >= 1) { eraseStroke(c, (cc) => { cc.moveTo(x - 40, GY - 6); cc.quadraticCurveTo(x, GY - 16, x + 44, GY - 4); }, 2); c.strokeStyle = "#fff"; c.lineWidth = 1.4 * LWK; c.beginPath(); for (let k = 0; k < 5; k++) { const sx = x - 34 + k * 17; c.moveTo(sx, GY - 36); c.lineTo(sx + 3, GY - 52 - hash2(k, x) * 12); } c.stroke(); }
+    }
+  }
+  // флигель (с календарём) и амбар
+  eraseShape(c, B.flWall); drawHatch(c, B.flWallH, 1, lit * 0.75); strokeShape(c, B.flWall, 2.2, lit);
+  eraseShape(c, B.flRoof); drawHatch(c, B.flRoofH, 1, lit * 0.8); strokeShape(c, B.flRoof, 2.2, lit);
+  eraseShape(c, B.baWall); drawHatch(c, B.baWallH, 1, lit * 0.75); strokeShape(c, B.baWall, 2.2, lit);
+  eraseShape(c, B.baRoof); drawHatch(c, B.baRoofH, 1, lit * 0.8); strokeShape(c, B.baRoof, 2.2, lit);
+  for (const [x, y, w, h] of [[2670, 660, 50, 60], [2880, 700, 70, 120]]) { eraseShape(c, (cc) => cc.rect(x, y, w, h)); strokeShape(c, (cc) => { cc.rect(x, y, w, h); cc.moveTo(x + w / 2, y); cc.lineTo(x + w / 2, y + h); }, 2.2, lit); }
+  // календарь на стене флигеля
+  part(c, (cc) => cc.rect(2540, 650, 64, 78), [2540, 650, 2604, 728], { solid: lit * 0.9, line: 2 });
+  eraseShape(c, (cc) => cc.rect(2540, 650, 64, 12));
+  c.save(); c.globalCompositeOperation = "destination-out"; c.fillStyle = "#000"; c.font = "bold 15px STitle"; c.textAlign = "center"; c.fillText(R.calTop || "ОКТ", 2572, 684); c.font = "bold 30px STitle"; c.fillText(R.calNum || "1", 2572, 718); c.restore();
+  const roofP = [R.krovli?.[0] ?? 0, R.krovli?.[1] ?? 0];
+  [[B.flSnow, [B.fl.x - 26, B.fl.y - 110, B.fl.x + B.fl.w + 26, B.fl.y + 16], roofP[0]], [B.baSnow, [B.ba.x - 24, B.ba.y - 96, B.ba.x + B.ba.w + 24, B.ba.y + 16], roofP[1]]].forEach(([sh, bb, p], i) => {
+    if (p <= 0) return;
+    c.save(); c.beginPath(); c.rect(bb[0], bb[1], (bb[2] - bb[0]) * p + 10, bb[3] - bb[1]); c.clip(); eraseShape(c, sh); c.restore();
+    wipeShape(c, sh, bb, p, 1, 20 + i);
+  });
+  // забор: штакетник, снежные шапки по одной
+  const nP = Math.floor((FENCE.x1 - FENCE.x0) / 26);
+  eraseShape(c, (cc) => { cc.rect(FENCE.x0 - 6, 728, FENCE.x1 - FENCE.x0 + 12, 10); cc.rect(FENCE.x0 - 6, 786, FENCE.x1 - FENCE.x0 + 12, 10); });
+  strokeShape(c, (cc) => { cc.rect(FENCE.x0 - 6, 728, FENCE.x1 - FENCE.x0 + 12, 10); cc.rect(FENCE.x0 - 6, 786, FENCE.x1 - FENCE.x0 + 12, 10); }, 1.8, lit);
+  for (let i = 0; i <= nP; i++) {
+    const x = FENCE.x0 + i * 26, pk = (cc) => { cc.moveTo(x - 7, GY); cc.lineTo(x - 7, 712); cc.lineTo(x, 700); cc.lineTo(x + 7, 712); cc.lineTo(x + 7, GY); cc.closePath(); };
+    eraseShape(c, pk); strokeShape(c, pk, 2, lit);
+    c.strokeStyle = "#fff"; c.globalAlpha = lit * 0.7; c.lineWidth = 1.1 * LWK; c.beginPath(); c.moveTo(x - 2, 716); c.lineTo(x - 2, GY - 6); c.moveTo(x + 2.5, 730); c.lineTo(x + 2.5, GY - 20); c.stroke(); c.globalAlpha = 1;
+    const fp = clamp((R.fence ?? 0) * (nP + 1) - i);
+    if (fp > 0) { const sc = easeOut(fp); fillShape(c, (cc) => { cc.ellipse(x, 703 - 4 * sc, 11 * sc, 9 * sc, 0, 0, TAU); }); }
+  }
+  if ((R.fence ?? 0) > 0) { c.save(); c.beginPath(); c.rect(FENCE.x0 - 10, 700, (FENCE.x1 - FENCE.x0 + 20) * R.fence, 120); c.clip(); fillShape(c, (cc) => { cc.rect(FENCE.x0 - 8, 722, FENCE.x1 - FENCE.x0 + 16, 7); cc.rect(FENCE.x0 - 8, 780, FENCE.x1 - FENCE.x0 + 16, 7); }); c.restore(); }
+  // липовая аллея
+  for (let i = 0; i < LIMES.length; i++) {
+    const x = LIMES[i];
+    eraseShape(c, (cc) => { cc.moveTo(x - 9, GY); cc.lineTo(x - 6, GY - 150); cc.lineTo(x + 6, GY - 150); cc.lineTo(x + 9, GY); cc.closePath(); });
+    c.save(); c.beginPath(); c.moveTo(x - 9, GY); c.lineTo(x - 6, GY - 150); c.lineTo(x + 6, GY - 150); c.lineTo(x + 9, GY); c.closePath(); c.clip();
+    c.strokeStyle = "#fff"; c.globalAlpha = lit * 0.8; c.lineWidth = 1.3 * LWK; c.beginPath(); for (let k = 0; k < 5; k++) { c.moveTo(x - 8 + k * 4, GY); c.lineTo(x - 6 + k * 3, GY - 150); } c.stroke(); c.restore(); c.globalAlpha = 1;
+    const fr = clamp((R.trees ?? 0) * 1.6 - i * 0.15);
+    treeDraw(c, B.limes[i], lit * 0.8, fr, false, t, R.sway ?? 0);
+  }
+  // горы с ковром
+  GMERASE = true; eraseShape(c, B.hill); GMERASE = false; drawHatch(c, B.hillH, 1, lit * 0.6); strokeShape(c, B.hill, 2.4, lit);
+  if ((R.hillSnow ?? 0) > 0) { c.save(); c.globalAlpha = R.hillSnow; fillShape(c, B.hill); c.globalAlpha = 1; eraseHatch(c, B.hillShade, R.hillSnow); c.restore(); }
+}
+// ковёр Зимы по склону горы: полоса вдоль гребня до x = cx, узор ромбами, рулон впереди
+function hillTop(x) { // приблизительно гребень горы
+  if (x < 4250) return GY;
+  const pts = [[4250, GY], [4450, 700], [4750, 600], [4950, 565], [5150, 545], [5300, 560], [5500, 620], [5700, 730], [5900, GY]];
+  for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const u = (x - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]); return lerp(pts[i - 1][1], pts[i][1], ease(u)); }
+  return GY;
+}
+const ROLL_R = 64;
+function drawCarpet(c, cx, sheen, t) {
+  if (cx <= 4260) return null;
+  const x0 = 4270, n = Math.max(2, Math.floor((cx - x0) / 12)), th = 46;
+  const band = (cc) => { for (let i = 0; i <= n; i++) { const x = lerp(x0, cx, i / n); cc.lineTo(x, hillTop(x) + 6); } for (let i = n; i >= 0; i--) { const x = lerp(x0, cx, i / n); cc.lineTo(x, hillTop(x) + 6 + th); } cc.closePath(); };
+  eraseShape(c, band); fillShape(c, band);
+  // узор: ромбы и каймы — чёрные линии лака
+  eraseStroke(c, (cc) => { for (let i = 0; i <= n; i++) { const x = lerp(x0, cx, i / n); i ? cc.lineTo(x, hillTop(x) + 13) : cc.moveTo(x, hillTop(x) + 13); } }, 2);
+  eraseStroke(c, (cc) => { for (let i = 0; i <= n; i++) { const x = lerp(x0, cx, i / n); i ? cc.lineTo(x, hillTop(x) + th - 1) : cc.moveTo(x, hillTop(x) + th - 1); } }, 2);
+  for (let x = x0 + 24; x < cx - 20; x += 40) { const y = hillTop(x) + 6 + th / 2 + 1; eraseStroke(c, (cc) => { cc.moveTo(x - 11, y); cc.lineTo(x, y - 9); cc.lineTo(x + 11, y); cc.lineTo(x, y + 9); cc.closePath(); cc.moveTo(x - 3, y); cc.lineTo(x + 3, y); }, 2); }
+  // рулон
+  const rr = ROLL_R, ry = hillTop(cx) - rr + 8;
+  part(c, (cc) => cc.arc(cx, ry, rr, 0, TAU), [cx - rr - 4, ry - rr - 4, cx + rr + 4, ry + rr + 4], { solid: 1, line: 2.4 });
+  // торец рулона: спираль слоёв ковра
+  eraseStroke(c, (cc) => { const rot = -(cx - 4270) / rr; for (let a = 0; a < TAU * 3.2; a += 0.12) { const r = rr * (0.9 - a / (TAU * 3.2) * 0.8), x = cx + Math.cos(a + rot) * r, y = ry + Math.sin(a + rot) * r; a ? cc.lineTo(x, y) : cc.moveTo(x, y); } }, 2.4);
+  return [cx, ry];
+}
+
+// штакетник поверх Зимы (она прячется за забором): колья и перекладины с шапками
+function drawFenceFront(c, R, lit) {
+  const nP = Math.floor((FENCE.x1 - FENCE.x0) / 26);
+  eraseShape(c, (cc) => { cc.rect(FENCE.x0 - 6, 728, FENCE.x1 - FENCE.x0 + 12, 10); cc.rect(FENCE.x0 - 6, 786, FENCE.x1 - FENCE.x0 + 12, 10); });
+  strokeShape(c, (cc) => { cc.rect(FENCE.x0 - 6, 728, FENCE.x1 - FENCE.x0 + 12, 10); cc.rect(FENCE.x0 - 6, 786, FENCE.x1 - FENCE.x0 + 12, 10); }, 1.8, lit);
+  for (let i = 0; i <= nP; i++) {
+    const x = FENCE.x0 + i * 26, pk = (cc) => { cc.moveTo(x - 7, GY); cc.lineTo(x - 7, 712); cc.lineTo(x, 700); cc.lineTo(x + 7, 712); cc.lineTo(x + 7, GY); cc.closePath(); };
+    eraseShape(c, pk); strokeShape(c, pk, 2, lit);
+    c.strokeStyle = "#fff"; c.globalAlpha = lit * 0.7; c.lineWidth = 1.1 * LWK; c.beginPath(); c.moveTo(x - 2, 716); c.lineTo(x - 2, GY - 6); c.moveTo(x + 2.5, 730); c.lineTo(x + 2.5, GY - 20); c.stroke(); c.globalAlpha = 1;
+    const fp = clamp((R.fence ?? 0) * (nP + 1) - i);
+    if (fp > 0) { const sc = easeOut(fp); fillShape(c, (cc) => { cc.ellipse(x, 703 - 4 * sc, 11 * sc, 9 * sc, 0, 0, TAU); }); }
+  }
+  if ((R.fence ?? 0) > 0) { c.save(); c.beginPath(); c.rect(FENCE.x0 - 10, 700, (FENCE.x1 - FENCE.x0 + 20) * R.fence, 120); c.clip(); fillShape(c, (cc) => { cc.rect(FENCE.x0 - 8, 722, FENCE.x1 - FENCE.x0 + 16, 7); cc.rect(FENCE.x0 - 8, 780, FENCE.x1 - FENCE.x0 + 16, 7); }); c.restore(); }
+}
+// сугроб в аллее, за которым прячется Зима: белая подушка с тёмным краем и тенью
+function drawDrift(c, x, deep = false) {
+  if (deep) { eraseShape(c, (cc) => cc.rect(x - 150, GY - 2, 310, 110)); fillShape(c, (cc) => cc.rect(x - 150, GY - 2, 310, 110)); }
+  const edge = (cc) => { cc.moveTo(x - 150, GY + 4); cc.bezierCurveTo(x - 140, GY - 70, x - 60, GY - 118, x + 10, GY - 110); cc.bezierCurveTo(x + 80, GY - 104, x + 140, GY - 60, x + 160, GY + 4); };
+  const d = (cc) => { edge(cc); cc.closePath(); };
+  eraseShape(c, d); fillShape(c, d);
+  eraseStroke(c, edge, 3);
+  eraseStroke(c, (cc) => { for (let k = 0; k < 4; k++) { const y = GY - 20 - k * 18; cc.moveTo(x + 40 + k * 8, y); cc.quadraticCurveTo(x + 90, y - 6, x + 130 - k * 12, y + 8); } }, 2);
+}
+
+// ---------- Отдельные «доски»: заставка, комната Татьяны, окно с узорами, листки календаря, частицы ----------
+// процарапанный текст в маске (серебро): проявление иглой слева направо, p 0…1; возвращает кончик
+function scratchText(c, text, x, y, fs, font, p, o = {}) {
+  if (p <= 0) return null;
+  c.font = `${fs}px "${font}"`; c.textBaseline = "alphabetic";
+  const tw = c.measureText(text).width, tx = Math.round(x - (o.left ? 0 : tw / 2)), ty = Math.round(y);
+  c.save(); c.beginPath(); c.rect(tx - 10, ty - fs * 1.2, (tw + 20) * clamp(p), fs * 1.6); c.clip();
+  c.fillStyle = "#fff"; c.fillText(text, tx, ty);
+  if (o.engrave) { // гравировка: тонкие штрихи-риски поперёк букв
+    c.globalCompositeOperation = "destination-out"; c.strokeStyle = "#000"; c.lineWidth = 1.1; c.beginPath();
+    for (let xx = tx - fs; xx < tx + tw + fs; xx += o.engrave) { c.moveTo(xx, ty - fs); c.lineTo(xx + fs * 0.35, ty + fs * 0.2); }
+    c.stroke(); c.globalCompositeOperation = "source-over";
+  }
+  c.restore();
+  return p < 1 ? [tx + tw * p, ty - fs * 0.35] : null;
+}
+// игла-сосулька в варежке (заставка и финал): рукав из-за кадра
+function drawStylusHand(c, x, y, a, t) {
+  const ca = Math.cos(a), sa = Math.sin(a);
+  part(c, (cc) => capsule(cc, x - ca * 1900, y - sa * 1900, x - ca * 40, y - sa * 40 + 10, 30), [x - 2000, y - 2000, x + 2000, y + 2000], { gap: 6, ang: 1.0, w: 2, seed: 77 });
+  part(c, (cc) => cc.arc(x - ca * 40 + 4, y - sa * 40 + 12, 30, 0, TAU), [x - 300, y - 300, x + 300, y + 300], { solid: 0.95, line: 2.4 });
+  eraseStroke(c, (cc) => { const hx = x - ca * 40 + 4, hy = y - sa * 40 + 12; cc.moveTo(hx - 14, hy - 8); cc.lineTo(hx + 14, hy - 8); cc.moveTo(hx - 14, hy + 4); cc.lineTo(hx + 14, hy + 4); }, 2.2);
+  const ic = (cc) => { cc.moveTo(x - ca * 70 - sa * 9, y - sa * 70 + ca * 9); cc.lineTo(x, y); cc.lineTo(x - ca * 70 + sa * 9, y - sa * 70 - ca * 9); cc.closePath(); };
+  part(c, ic, [x - 200, y - 200, x + 200, y + 200], { solid: 1, line: 1.8 });
+  spark(c, x, y, 14, t, 3);
+}
+// ---------- заставка: игла пишет название ----------
+function drawTitleSet(c, t) {
+  reset(c);
+  const p1 = easeIO(inv(0.1, 0.9, t)), p2 = easeIO(inv(0.6, 1.5, t)), p3 = easeOut(inv(1.3, 1.75, t)), p4 = easeOut(inv(1.55, 2.0, t));
+  // рамка-виньетка процарапывается по периметру
+  const fr = easeOut(inv(0.0, 1.6, t));
+  c.strokeStyle = "#fff"; c.lineWidth = 3; c.beginPath();
+  const per = [[330, 190], [1590, 190], [1590, 720], [330, 720], [330, 190]];
+  let left = fr * 3580; c.moveTo(330, 190);
+  for (let i = 1; i < per.length && left > 0; i++) { const [ax, ay] = per[i - 1], [bx, by] = per[i], L = Math.hypot(bx - ax, by - ay), u = Math.min(1, left / L); c.lineTo(lerp(ax, bx, u), lerp(ay, by, u)); left -= L; }
+  c.stroke(); c.lineWidth = 1.2; c.strokeRect(344, 204, 1232, 502);
+  for (const [x, y] of [[330, 190], [1590, 190], [1590, 720], [330, 720]]) if (fr > 0.2) snowflake(c, x, y, 26 * easeOut(inv(0.2, 0.8, fr)), 2.2);
+  const a = scratchText(c, "В ТОТ ГОД", 960, 380, 128, "STitle", p1, { engrave: 9 });
+  const b = scratchText(c, "ОСЕННЯЯ ПОГОДА…", 960, 530, 112, "STitle", p2, { engrave: 9 });
+  const d = scratchText(c, "А. С. Пушкин", 960, 615, 50, "SSub", p3);
+  const e = scratchText(c, "из романа «Евгений Онегин»", 960, 672, 38, "SSub", p4);
+  const tip = e || d || b || a || [1450, 660];
+  const hx = lerp(tip[0], 1750, ease(inv(2.05, 2.6, t))), hy = lerp(tip[1], 980, ease(inv(2.05, 2.6, t)));
+  drawStylusHand(c, hx, hy, -2.3, t);
+}
+function snowflake(c, x, y, r, w) {
+  if (r <= 0.5) return;
+  c.strokeStyle = "#fff"; c.lineWidth = w * LWK; c.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = i * TAU / 6, ex = x + Math.cos(a) * r, ey = y + Math.sin(a) * r;
+    c.moveTo(x, y); c.lineTo(ex, ey);
+    for (const k of [0.45, 0.72]) { const bx = x + Math.cos(a) * r * k, by = y + Math.sin(a) * r * k, br = r * 0.26; c.moveTo(bx, by); c.lineTo(bx + Math.cos(a + 0.8) * br, by + Math.sin(a + 0.8) * br); c.moveTo(bx, by); c.lineTo(bx + Math.cos(a - 0.8) * br, by + Math.sin(a - 0.8) * br); }
+  }
+  c.stroke();
+}
+// ---------- комната Татьяны (экранные координаты, лёгкая камера) ----------
+let RB = null;
+function bakeRoom() {
+  if (RB) return RB;
+  const wall = (c) => c.rect(-200, -100, 2400, 960);
+  const curtL = (c) => { c.moveTo(1120, 200); c.quadraticCurveTo(1080, 480, 1130, 760); c.lineTo(1190, 760); c.quadraticCurveTo(1160, 480, 1200, 200); c.closePath(); };
+  const curtR = (c) => { c.moveTo(1560, 200); c.quadraticCurveTo(1600, 480, 1550, 760); c.lineTo(1610, 760); c.quadraticCurveTo(1650, 480, 1640, 200); c.closePath(); };
+  RB = {
+    wallH: hatch(wall, [-200, -100, 2200, 860], { ang: Math.PI / 2, gap: 22, w: 1.2, seed: 401, brk: 0.4 }),
+    curtL, curtR,
+    curtLH: hatch(curtL, [1070, 200, 1210, 760], { ang: Math.PI / 2 + 0.06, gap: 6, w: 1.6, seed: 402 }),
+    curtRH: hatch(curtR, [1540, 200, 1660, 760], { ang: Math.PI / 2 - 0.06, gap: 6, w: 1.6, seed: 403 }),
+    floorH: hatch((c) => c.rect(-200, 860, 2400, 300), [-200, 860, 2200, 1160], { ang: 0.02, gap: 14, w: 1.4, seed: 404, brk: 0.5 }),
+  };
+  return RB;
+}
+function drawRoomSet(c, t, st) {
+  const B = bakeRoom(), cam = st.cam;
+  reset(c); c.setTransform(cam.z, 0, 0, cam.z, W / 2 - cam.x * cam.z, H / 2 - cam.y * cam.z);
+  const dawn = st.dawn;
+  drawHatch(c, B.wallH, 1, 0.22 + dawn * 0.15);
+  // обои: ромбики
+  for (let x = -100; x < 2100; x += 88) for (let y = 40; y < 840; y += 110) { c.globalAlpha = 0.25 + dawn * 0.15; snowflake(c, x + (y % 220 ? 44 : 0), y, 7, 1.2); }
+  c.globalAlpha = 1;
+  drawHatch(c, B.floorH, 1, 0.45);
+  strokeShape(c, (cc) => { cc.moveTo(-200, 860); cc.lineTo(2200, 860); }, 3);
+  // окно: рассвет за стеклом — частые штрихи и золото снизу
+  const wx = 1200, wy = 200, ww = 360, wh = 440;
+  eraseShape(c, (cc) => cc.rect(wx, wy, ww, wh));
+  c.save(); c.beginPath(); c.rect(wx, wy, ww, wh); c.clip();
+  c.strokeStyle = "#fff";
+  for (let y = wy + 4; y < wy + wh; y += 6) { const k = (y - wy) / wh; c.globalAlpha = clamp(0.15 + dawn * (0.3 + 0.6 * k)); c.lineWidth = 1.2 + k * 1.6; c.beginPath(); c.moveTo(wx, y); c.lineTo(wx + ww, y); c.stroke(); }
+  c.globalAlpha = 1;
+  // снаружи: заснеженные крыши флигеля и деревья — силуэты лака
+  eraseShape(c, (cc) => { cc.moveTo(wx, wy + wh); cc.lineTo(wx, wy + 420); cc.lineTo(wx + 90, wy + 360); cc.lineTo(wx + 180, wy + 420); cc.lineTo(wx + 260, wy + 400); cc.lineTo(wx + 330, wy + 340); cc.lineTo(wx + ww, wy + 380); cc.lineTo(wx + ww, wy + wh); cc.closePath(); });
+  fillShape(c, (cc) => { cc.moveTo(wx - 4, wy + 424); cc.lineTo(wx + 90, wy + 352); cc.lineTo(wx + 184, wy + 424); cc.lineTo(wx + 172, wy + 430); cc.lineTo(wx + 90, wy + 368); cc.lineTo(wx + 8, wy + 432); cc.closePath(); cc.moveTo(wx + 250, wy + 404); cc.lineTo(wx + 330, wy + 332); cc.lineTo(wx + ww + 4, wy + 376); cc.lineTo(wx + ww, wy + 390); cc.lineTo(wx + 330, wy + 350); cc.lineTo(wx + 258, wy + 414); cc.closePath(); }, clamp(dawn * 1.4));
+  GM.setTransform(c.getTransform()); GM.globalAlpha = dawn * 0.85;
+  const gg = GM.createLinearGradient(0, wy + 250, 0, wy + 380); gg.addColorStop(0, "rgba(255,255,255,0)"); gg.addColorStop(1, "#fff");
+  GM.fillStyle = gg; GM.fillRect(wx, wy + 250, ww, 130); GM.globalAlpha = 1;
+  c.restore();
+  // рама
+  strokeShape(c, (cc) => { cc.rect(wx, wy, ww, wh); cc.moveTo(wx + ww / 2, wy); cc.lineTo(wx + ww / 2, wy + wh); cc.moveTo(wx, wy + wh / 3); cc.lineTo(wx + ww, wy + wh / 3); cc.moveTo(wx, wy + wh * 2 / 3); cc.lineTo(wx + ww, wy + wh * 2 / 3); }, 5);
+  part(c, (cc) => cc.rect(wx - 30, wy + wh, ww + 60, 22), [wx - 30, wy + wh, wx + ww + 30, wy + wh + 22], { solid: 0.9, line: 2 });
+  for (const [sh, hh] of [[B.curtL, B.curtLH], [B.curtR, B.curtRH]]) { eraseShape(c, sh); drawHatch(c, hh, 1, 0.85); strokeShape(c, sh, 2.2); }
+  strokeShape(c, (cc) => { cc.moveTo(1080, 196); cc.lineTo(1680, 196); }, 6);
+  // кровать: резное изголовье, матрас, подушка
+  part(c, (cc) => { cc.moveTo(180, 860); cc.lineTo(180, 560); cc.quadraticCurveTo(250, 470, 330, 560); cc.lineTo(330, 860); cc.closePath(); }, [170, 470, 340, 860], { gap: 7, ang: 0.8, w: 1.6, seed: 405 });
+  eraseStroke(c, (cc) => { cc.moveTo(220, 600); cc.quadraticCurveTo(255, 550, 290, 600); }, 2.4);
+  part(c, (cc) => cc.rect(300, 740, 560, 60), [300, 740, 860, 800], { gap: 6, ang: 0, w: 1.6, seed: 406 });
+  part(c, (cc) => cc.rect(320, 800, 520, 60), [320, 800, 840, 860], { gap: 9, ang: Math.PI / 2, w: 1.4, seed: 407, alpha: 0.7 });
+  part(c, (cc) => cc.ellipse(380, 724, 70, 26, -0.05, 0, TAU), [300, 690, 460, 760], { solid: 0.9, line: 2 });
+  // пустое одеяло, когда Татьяна встала
+  if (st.empty) part(c, (cc) => { cc.moveTo(450, 744); cc.quadraticCurveTo(560, 690, 700, 720); cc.quadraticCurveTo(790, 700, 860, 744); cc.closePath(); }, [440, 680, 870, 750], { gap: 7, ang: 0.15, w: 2, seed: 408 });
+  // тумбочка и свеча (золото)
+  part(c, (cc) => cc.rect(900, 700, 120, 160), [900, 700, 1020, 860], { gap: 8, ang: 0, w: 1.5, seed: 409 });
+  part(c, (cc) => cc.rect(948, 630, 22, 70), [948, 630, 970, 700], { solid: 0.9, line: 1.8 });
+  const fl = 1 + 0.12 * Math.sin(t * 13) + 0.06 * Math.sin(t * 29);
+  GM.setTransform(c.getTransform());
+  GM.fillStyle = "#fff"; GM.beginPath(); GM.moveTo(959, 628); GM.quadraticCurveTo(946, 610, 959, 586 - 8 * fl); GM.quadraticCurveTo(972, 610, 959, 628); GM.fill();
+  const rg = GM.createRadialGradient(959, 610, 4, 959, 610, 150 * fl); rg.addColorStop(0, "rgba(255,255,255,0.55)"); rg.addColorStop(1, "rgba(255,255,255,0)");
+  GM.fillStyle = rg; GM.fillRect(800, 450, 320, 320);
+  // Татьяна (перед свечой: стираем и золото); откинутое одеяло — росчерк в воздухе
+  if (st.tat) { GMERASE = true; drawTatiana(c, st.tat); GMERASE = false; }
+  const fl2 = st.tat && st.tat.fling;
+  if (fl2 > 0 && fl2 < 1) {
+    // одеяло взлетает с постели, на миг закрывает Татьяну и падает в ноги кровати
+    const u = fl2, cx = u < 0.35 ? lerp(560, 480, u / 0.35) : lerp(480, 720, (u - 0.35) / 0.65), cy = u < 0.35 ? lerp(720, 640, u / 0.35) : lerp(640, 730, easeIn((u - 0.35) / 0.65));
+    const rot = lerp(-0.2, 0.5, u), sw = u < 0.35 ? lerp(0.6, 1, u / 0.35) : lerp(1, 0.7, (u - 0.35) / 0.65);
+    c.save(); c.translate(cx, cy); c.rotate(rot); c.scale(sw, sw);
+    const bl = (cc) => { cc.moveTo(-150, -110); cc.quadraticCurveTo(0, -140 + Math.sin(t * 20) * 14, 150, -100); cc.quadraticCurveTo(170, 0, 140, 110); cc.quadraticCurveTo(0, 130, -140, 100); cc.quadraticCurveTo(-170, 0, -150, -110); cc.closePath(); };
+    part(c, bl, [-180, -150, 180, 140], { gap: 7, ang: 0.15, w: 2, seed: 452 });
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) eraseStroke(c, (cc) => { const x = -70 + i * 70, y = -35 + j * 70; cc.moveTo(x, y - 14); cc.lineTo(x + 14, y); cc.lineTo(x, y + 14); cc.lineTo(x - 14, y); cc.closePath(); }, 2.4);
+    c.restore();
+    c.save(); c.globalAlpha = 1 - u; c.strokeStyle = "#fff"; c.lineWidth = 3; for (let k = 0; k < 5; k++) { c.beginPath(); c.moveTo(cx - 200 - k * 14, cy - 90 + k * 30); c.lineTo(cx - 260 - k * 20, cy - 80 + k * 32); c.stroke(); } c.restore();
+  }
+}
+// ---------- крупно окно: мороз рисует узоры, Татьяна за стеклом ----------
+let FROST = null;
+function bakeFrost() {
+  if (FROST) return FROST;
+  const segs = [], R = rng(55);
+  // из углов каждой из 4 створок растут «перья» с боковыми веточками; u — когда появляется
+  const panes = [[600, 120, 360, 330], [960, 120, 360, 330], [600, 450, 360, 330], [960, 450, 360, 330]];
+  panes.forEach(([x, y, w, h], pi) => {
+    const corners = [[x, y + h, -0.75], [x + w, y + h, -2.4], [x, y, 0.7], [x + w, y, 2.45]];
+    corners.forEach(([cx, cy, a0], ci) => {
+      for (let b = 0; b < 3; b++) {
+        let a = a0 + (b - 1) * 0.35 + (R() - 0.5) * 0.2, px = cx, py = cy, len = 0;
+        const L = 110 + R() * 90, start = R() * 0.25;
+        for (let k = 0; k < 9; k++) {
+          const sl = L / 9, nx = px + Math.cos(a) * sl, ny = py + Math.sin(a) * sl, u = start + (len / L) * 0.6;
+          segs.push([px, py, nx, ny, 2.2, u]);
+          for (const sd of [-1, 1]) { const ba = a + sd * (0.9 + R() * 0.3), bl = sl * (1.3 - k * 0.1); segs.push([nx, ny, nx + Math.cos(ba) * bl, ny + Math.sin(ba) * bl, 1.4, u + 0.08]); }
+          px = nx; py = ny; len += sl; a += (R() - 0.5) * 0.35 + (ci % 2 ? 0.04 : -0.04);
+        }
+      }
+    });
+  });
+  FROST = segs; return segs;
+}
+function drawWindowSet(c, t, st) {
+  reset(c);
+  const z = st.z;
+  c.setTransform(z, 0, 0, z, 960 - 960 * z, 450 - 450 * z);
+  // стена снаружи: брёвна
+  c.strokeStyle = "#fff"; c.globalAlpha = 0.55; c.lineWidth = 2;
+  for (let y = -200; y < 1300; y += 46) { c.beginPath(); c.moveTo(-400, y); c.lineTo(2300, y + 4); c.stroke(); }
+  c.globalAlpha = 1;
+  // наличник
+  part(c, (cc) => { cc.moveTo(520, 110); cc.lineTo(960, 10); cc.lineTo(1400, 110); cc.lineTo(1400, 800); cc.lineTo(520, 800); cc.closePath(); }, [520, 10, 1400, 800], { gap: 7, ang: 0.9, w: 1.8, seed: 501 });
+  eraseShape(c, (cc) => cc.rect(590, 110, 740, 680));
+  // за стеклом: тёмная комната, Татьяна
+  if (st.tat) drawTatiana(c, st.tat);
+  // мороз
+  const segs = bakeFrost(), p = st.frost;
+  c.strokeStyle = "#fff"; c.lineCap = "round";
+  for (const [x1, y1, x2, y2, w, u] of segs) {
+    const k = clamp((p - u) / 0.12); if (k <= 0) continue;
+    c.globalAlpha = 0.9; c.lineWidth = w; c.beginPath(); c.moveTo(x1, y1); c.lineTo(lerp(x1, x2, k), lerp(y1, y2, k)); c.stroke();
+  }
+  c.globalAlpha = 1;
+  // рама
+  part(c, (cc) => { cc.rect(590, 110, 740, 16); cc.rect(590, 774, 740, 16); cc.rect(590, 110, 16, 680); cc.rect(1314, 110, 16, 680); cc.rect(952, 110, 16, 680); cc.rect(590, 442, 740, 16); }, [590, 110, 1330, 790], { solid: 0.95, line: 2 });
+  // снежная подушка на подоконнике
+  part(c, (cc) => { cc.moveTo(500, 830); cc.quadraticCurveTo(520, 770, 620, 784); cc.quadraticCurveTo(960, 760, 1300, 784); cc.quadraticCurveTo(1410, 770, 1420, 830); cc.closePath(); }, [500, 760, 1420, 830], { solid: 1, line: 2 });
+  eraseStroke(c, (cc) => { cc.moveTo(560, 818); cc.quadraticCurveTo(900, 800, 1360, 818); }, 2);
+  // сосулька-игла дорисовывает последний завиток и уходит
+  if (st.ic) { const [ix, iy, ia] = st.ic, ca = Math.cos(ia), sa = Math.sin(ia), L = 420; part(c, (cc) => { cc.moveTo(ix - ca * L - sa * 16, iy - sa * L + ca * 16); cc.lineTo(ix, iy); cc.lineTo(ix - ca * L + sa * 16, iy - sa * L - ca * 16); cc.closePath(); }, [ix - 600, iy - 600, ix + 600, iy + 600], { solid: 1, line: 2 }); eraseStroke(c, (cc) => { for (let i = 1; i < 6; i++) { const u = i * 0.15; cc.moveTo(ix - ca * L * u - sa * 6, iy - sa * L * u + ca * 6); cc.lineTo(ix - ca * L * (u + 0.07), iy - sa * L * (u + 0.07)); } }, 1.6); spark(c, ix, iy, 14, t, 3); }
+}
+// ---------- листки календаря: летят на камеру (экранные координаты) ----------
+function drawSheet(c, x, y, s, rot, top, big, alpha = 1) {
+  if (s <= 0.01) return;
+  c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.globalAlpha = alpha;
+  const sh = (cc) => { cc.moveTo(-130, -160); for (let i = 0; i <= 8; i++) cc.lineTo(-130 + i * 32.5, -160 + (i % 2 ? 6 : 0)); cc.lineTo(130, 160); cc.lineTo(-130, 160); cc.closePath(); };
+  eraseShape(c, sh); fillShape(c, sh); strokeShape(c, sh, 3);
+  c.globalCompositeOperation = "destination-out"; c.fillStyle = "#000"; c.textAlign = "center"; c.textBaseline = "alphabetic";
+  c.font = `bold ${top.length > 6 ? 40 : 46}px "STitle"`; c.fillText(top, 0, -82);
+  c.font = `bold 150px "STitle"`; c.fillText(big, 0, 100);
+  c.fillRect(-100, -66, 200, 4);
+  c.globalCompositeOperation = "source-over"; c.restore();
+}
+// ---------- частицы: дождь, листья, снег ----------
+function drawRain(c, t, a) {
+  if (a <= 0.01) return;
+  reset(c); c.strokeStyle = "#fff"; c.lineWidth = 1.6; c.globalAlpha = a * 0.55; c.beginPath();
+  for (let i = 0; i < 220; i++) {
+    const sp = 1500 + hash(i) * 600, x0 = hash(i * 1.7) * (W + 600), y = ((hash(i * 3.3) * (H + 200) + t * sp) % (H + 200)) - 100, x = x0 - (y * 0.32) - t * 120 % (W + 600);
+    const xx = ((x % (W + 600)) + W + 600) % (W + 600) - 300;
+    c.moveTo(xx, y); c.lineTo(xx - 9, y + 30);
+  }
+  c.stroke(); c.globalAlpha = 1;
+}
+function drawLeaves(c, t, a) {
+  if (a <= 0.01) return;
+  reset(c);
+  for (let i = 0; i < 16; i++) {
+    const sp = 260 + hash(i * 2.1) * 240, x = ((hash(i) * (W + 400) + t * sp) % (W + 400)) - 200, y = 120 + hash(i * 5.3) * 700 + Math.sin(t * 2 + i) * 60, r = t * (2 + hash(i) * 3) + i;
+    c.save(); c.translate(x, y); c.rotate(r); c.scale(1, Math.cos(t * 3 + i)); c.globalAlpha = a * 0.85;
+    strokeShape(c, (cc) => { cc.moveTo(-14, 0); cc.quadraticCurveTo(0, -10, 14, 0); cc.quadraticCurveTo(0, 10, -14, 0); cc.moveTo(-14, 0); cc.lineTo(14, 0); }, 1.8);
+    c.restore();
+  }
+  c.globalAlpha = 1;
+}
+function drawSnow(c, t, a, big = 1) {
+  if (a <= 0.01) return;
+  reset(c); c.fillStyle = "#fff";
+  for (let i = 0; i < 170; i++) {
+    const sp = 70 + hash(i * 1.9) * 140, x = (hash(i * 4.3) * (W + 200) + Math.sin(t * 0.9 + i) * 40 + t * 30) % (W + 200) - 100, y = (hash(i * 8.1) * (H + 100) + t * sp) % (H + 100) - 50;
+    const r = (1.2 + hash(i * 2.7) * 3.4) * big;
+    c.globalAlpha = a * (0.5 + 0.5 * hash(i * 6.6));
+    if (r > 3.6) snowflake(c, x, y, r * 1.8, 1.3); else { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+  }
+  c.globalAlpha = 1;
+}
+// всплеск снега из-под плаща (экранные координаты)
+function drawBurst(c, x, y, u) {
+  if (u <= 0 || u >= 1) return;
+  reset(c); c.fillStyle = "#fff";
+  for (let i = 0; i < 60; i++) {
+    const a = -Math.PI / 2 + (hash(i) - 0.5) * 2.6, d = easeOut(u) * (120 + hash(i * 3) * 380), gx = x + Math.cos(a) * d, gy = y + Math.sin(a) * d + u * u * 260;
+    c.globalAlpha = 1 - u; c.beginPath(); c.arc(gx, gy, 2 + hash(i * 7) * 4, 0, TAU); c.fill();
+  }
+  c.globalAlpha = 1;
+}
+// переход: полоса штрихов иглой проходит по кадру слева направо; tc — середина
+const SWATH = 0.5;
+function swathX(t, tc) { return lerp(-700, W + 700, inv(tc - SWATH / 2, tc + SWATH / 2, t)); }
+function drawSwath(c, t, tc) {
+  const u = inv(tc - SWATH / 2, tc + SWATH / 2, t); if (u <= 0 || u >= 1) return;
+  const x = swathX(t, tc);
+  reset(c); c.strokeStyle = "#fff"; c.lineCap = "round";
+  for (let i = 0; i < 46; i++) {
+    const off = (i - 23) * 13 + (hash(i) - 0.5) * 8, y0 = -60 + hash(i * 2) * 120, len = 700 + hash(i * 3) * 600;
+    c.lineWidth = 5 + hash(i * 5) * 7; c.globalAlpha = 0.85;
+    c.beginPath(); c.moveTo(x + off + 300, y0); c.lineTo(x + off - 300 + (hash(i * 9) - 0.5) * 40, y0 + len); c.stroke();
+  }
+  c.globalAlpha = 1;
+  spark(c, x + 320, 40 + u * 200, 30, t, 9);
+}
+function swathClip(c, t, tc, side) {
+  // side = -1: слева от полосы (новая сцена), +1: справа (старая)
+  const x = swathX(t, tc);
+  c.beginPath();
+  if (side < 0) { c.moveTo(-10, -10); c.lineTo(x + 300, -10); c.lineTo(x - 300, H + 10); c.lineTo(-10, H + 10); }
+  else { c.moveTo(x + 300, -10); c.lineTo(W + 10, -10); c.lineTo(W + 10, H + 10); c.lineTo(x - 300, H + 10); }
+  c.closePath(); c.clip();
+}
+
+// ---------- Сценарий по времени: доски, камера, Зима, Татьяна, сороки ----------
+const E = EV;
+// границы досок (середины переходов-полос)
+const CUT = {
+  world1: E.L1 - 0.3,              // заставка → осенняя усадьба
+  room: E.prosn - 0.12,            // ночь → комната Татьяны
+  world2: E.L7 - 0.1,              // комната → утренний двор
+  win: E.L9 - 0.12,                // двор → окно с узорами
+  world3: E.L10 - 0.1,             // окно → аллея и горы
+};
+const PAUSE3 = E.L4 - E.E3;        // долгая пауза после «природа»
+const T3 = E.E3 + 0.15;            // листок «3 января» прилетает
+const TJUMP = E.L4 - 0.2;          // Зима вскакивает
+// путь Зимы ночью: бег по земле, прыжок на крышу, бег по коньку, прыжок через луну
+const NR = {
+  run0: E.sneg + 0.1, run1: E.yanvare - 0.25, up1: E.yanvare + 0.15, ridge1: E.trete - 0.15, land: E.noch + 0.3,
+  x0: 650, x1: 975, rx0: 1112, rx1: 1888, lx: 2190,
+};
+// путь Зимы утром: куртины → крыша флигеля → крыша амбара → вдоль забора
+const MR = { k0: E.kurtiny - 0.35, k1: E.kurtiny + 0.35, j1: E.krovli - 0.22, j2: E.krovli + 0.12, r2: E.krovli + 0.42, r3: E.zabor - 0.15 };
+function arc(a, b, h, u) { return [lerp(a[0], b[0], u), lerp(a[1], b[1], u) - Math.sin(u * Math.PI) * h]; }
+// ---------- состояние Зимы в мире (или null) ----------
+// behind: "fence" | "drift" — Зима за забором или за сугробом (они рисуются поверх неё)
+const SHH_HAND = [22, -12]; // кисть у губ в присяде (палец вертикально на губах)
+function winterState(t) {
+  const base = { s: 1.0, dir: 1, t, icicle: 1 };
+  // ночь
+  if (t < CUT.room + 0.3) {
+    if (t < TJUMP) {
+      const st = { ...base, mode: "sit", x: STUMP.x + 6, y: GY, icicle: 0, hand: [32, 18], hand2: [24, 30] };
+      const tp = inv(E.zhdala1 - 0.05, E.zhdala1 + 0.8, t);
+      if (tp > 0 && tp < 1) st.tap = Math.abs(Math.sin(tp * Math.PI * 3));
+      if (t > E.zhdala2 - 0.1 && t < T3) { st.hand = [12, -36]; st.look = 0.22 * ease(inv(E.zhdala2 - 0.1, E.zhdala2 + 0.3, t)); st.eyes = t > E.zhdala2 + 0.2 ? "closed" : "open"; st.mouth = "o"; }
+      if (t >= T3) { const k = easeIO(inv(T3 - 0.05, T3 + 0.25, t)); st.hand = [lerp(12, 40, k), lerp(-36, -14, k)]; st.hand2 = [34, -8]; st.bothK = k; st.mouth = t > T3 + 0.45 ? "o" : "smile"; st.look = lerp(0.22, -0.08, k); st.eyes = k < 0.5 ? "closed" : "open"; }
+      st.blink = Math.sin(t * 2.1) > 0.985;
+      return st;
+    }
+    // вскакивает: присед на миг, потом стоит
+    if (t < TJUMP + 0.22) { const k = easeIO(inv(TJUMP, TJUMP + 0.22, t)); return { ...base, mode: "crouch", x: STUMP.x + 12, y: GY, lean: 0.25, hand: [lerp(40, 34, k), lerp(-14, -30, k)], hand2: [34, -8], bothK: 1 - k, icicle: 0, mouth: "o" }; }
+    if (t < NR.run0) return { ...base, mode: "stand", x: STUMP.x + 18, y: GY, flare: ease(inv(E.sneg - 0.1, E.sneg + 0.2, t)), hand: [34, -40], icA: -1.3, mouth: "o", icicle: t > TJUMP + 0.3 ? 1 : 0 };
+    if (t < NR.run1) { const u = inv(NR.run0, NR.run1, t), x = lerp(NR.x0, NR.x1, u); return { ...base, mode: "run", x, y: GY, ph: x / 150, flare: 1, lean: 0.28, hand: [44, 34], icA: 0.95, hand2: [30, 12] }; }
+    if (t < NR.up1) { const u = easeIO(inv(NR.run1, NR.up1, t)), [x, y] = arc([NR.x1, GY], [NR.rx0, 352], 110, u); return { ...base, mode: "jump", x, y, flare: 0.8, hand: [40, -30], hand2: [30, -24], icA: -1.2 }; }
+    if (t < NR.ridge1) { const u = inv(NR.up1, NR.ridge1, t), x = lerp(NR.rx0, NR.rx1, u); return { ...base, mode: "run", x, y: 352, ph: x / 150, flare: 1, lean: 0.3, hand: [44, 40], icA: 1.1, hand2: [30, 10] }; }
+    if (t < NR.land) { const u = inv(NR.ridge1, NR.land, t), [x, y] = arc([NR.rx1, 352], [NR.lx, GY], 230, u); return { ...base, mode: "jump", x, y, flare: 1, hand: [40, -40], hand2: [36, -30], icA: -1.4, sil: 1 }; }
+    { const k = easeOut(inv(NR.land, NR.land + 0.25, t)); return { ...base, mode: "crouch", x: NR.lx, y: GY, hand: [lerp(40, 34, k), lerp(-40, 8, k)], icA: lerp(-1.4, 0.7, k), lean: 0.3, dir: 1, icicle: 1 }; }
+  }
+  // утро: куртины, кровли, забор
+  if (t > CUT.world2 && t < CUT.win + 0.3) {
+    const { k0, k1, j1, j2, r2, r3 } = MR;
+    if (t < k0 - 0.45) return null;
+    // спрыгивает сверху, из-за края кадра
+    if (t < k0) { const u = easeIn(inv(k0 - 0.45, k0, t)); return { ...base, mode: "jump", x: lerp(1960, 2060, u), y: lerp(-320, GY, u), flare: 1, hand: [40, -40], hand2: [30, -30], icA: -1.3 }; }
+    if (t < k1) { const u = inv(k0, k1, t), x = lerp(2060, 2440, u); return { ...base, mode: "run", x, y: GY, ph: x / 150, flare: 1, lean: 0.32, hand: [46, 44], icA: 1.15, hand2: [30, 12] }; }
+    if (t < j1) { const u = easeIO(inv(k1, j1, t)), [x, y] = arc([2440, GY], [2630, 516], 120, u); return { ...base, mode: "jump", x, y, flare: 0.9, hand: [40, -34], hand2: [30, -26], icA: -1.2 }; }
+    if (t < j2) { const u = easeIO(inv(j1, j2, t)), [x, y] = arc([2630, 516], [2920, 562], 90, u); return { ...base, mode: "jump", x, y, flare: 1, hand: [44, 40], icA: 1.0, hand2: [34, -20] }; }
+    if (t < r2) { const u = inv(j2, r2, t), x = lerp(2920, 3036, u), y = lerp(562, 640, u); return { ...base, mode: "crouch", x, y, lean: 0.2, flare: 1, hand: [44, 30], icA: 0.8, hand2: [34, 14] }; }
+    if (t < r3) { const u = easeIO(inv(r2, r3, t)), [x, y] = arc([3036, 640], [3080, GY], 40, u); return { ...base, mode: "jump", x, y, flare: 0.7, hand: [40, -20], hand2: [30, -20], icA: -1.0, behind: u > 0.6 ? "fence" : null }; }
+    // бежит ЗА забором (штакетник поверх неё), шапки снега вспыхивают следом
+    const f1 = E.zabor + 0.5;
+    if (t < f1) { const u = inv(MR.r3, f1, t), x = lerp(3080, 3410, u); return { ...base, mode: "run", x, y: GY, ph: x / 150, flare: 1, lean: 0.3, hand: [40, -22], icA: -0.6, hand2: [30, 12], behind: "fence" }; }
+    // пригнулась за штакетником: над забором только капюшон и глаза
+    return { ...base, mode: "crouch", x: 3410, y: GY, dir: -1, hand: [36, 10], hand2: [40, 18], lean: 0.85, icicle: 0, eyes: Math.sin(t * 3) > 0.9 ? "closed" : "open", behind: "fence", flare: 0.2 };
+  }
+  // аллея, сороки, горы, финал
+  if (t > CUT.world3 - 0.3) {
+    const d0 = E.L11 - 0.7, d1 = E.L11 - 0.25, out0 = E.L12 - 0.35, out1 = E.L12 + 0.1;
+    if (t < d0) return null;
+    // падает с кроны липы за сугроб
+    if (t < d1) { const u = easeIn(inv(d0, d1, t)); return { ...base, mode: "jump", x: lerp(4300, DRIFT.x, u), y: lerp(-260, GY, u), dir: -1, flare: 1, icicle: 0, hand: [30, -40], hand2: [26, -30] }; }
+    if (t < out0) {
+      // сидит за сугробом; сорока тянет за капюшон; «тсс» — палец на губах
+      const sh = t > E.veselykh - 0.1, pull = t < E.veselykh - 0.1 && t > E.L11 + 0.05 ? 0.6 + 0.4 * Math.sin(t * 10) : 0;
+      return { ...base, mode: "crouch", x: DRIFT.x, y: GY, dir: -1, icicle: 0, lean: 0.35, behind: "drift", pull,
+        hand: sh ? SHH_HAND : [30, 4], pose1: sh ? "point" : "fist", hand2: [34, 14], mouth: sh ? "shh" : pull > 0 ? "o" : "smile",
+        eyes: sh && t > E.veselykh + 0.45 && t < E.veselykh + 0.9 ? "wink" : "open", look: pull ? -0.12 : 0 };
+    }
+    // выпрыгивает из-за сугроба к рулону ковра
+    if (t < out1) { const u = easeIO(inv(out0, out1, t)), [x, y] = arc([DRIFT.x, GY + 70], [CARPET0 - 124, hillTop(CARPET0 - 124)], 120, u); return { ...base, mode: "jump", x, y, dir: -1, flare: 0.8, icicle: 0, hand: [36, -30], hand2: [30, -24], behind: u < 0.3 ? "drift" : null }; }
+    if (t < E.E13 + 0.2) {
+      const cx = carpetX(t), dH = Math.max(0, hillTop(cx) - hillTop(cx - 124)), x = cx - 124 + dH * 0.9, y = hillTop(x), lean = 0.8, cy = hillTop(cx) - ROLL_R + 8;
+      const shx = 8 * Math.cos(lean) + 92 * Math.sin(lean), shy = -104 + 8 * Math.sin(lean) - 92 * Math.cos(lean);
+      const h1 = [cx - ROLL_R * 0.92 - x - shx, cy - ROLL_R * 0.38 - y - shy], h2 = [cx - ROLL_R * 0.99 - x - shx + 4, cy - ROLL_R * 0.08 - y - shy];
+      return { ...base, mode: "push", x, y, ph: x / 110, lean, hand: h1, hand2: h2, both: true, icicle: 0, flare: 0.6 };
+    }
+    const top = TOPX, vt = E.belo + 0.1;
+    if (t < vt) {
+      const u = easeIO(inv(E.E13 + 0.2, E.L14 + 0.1, t)), x = lerp(carpetX(E.E13 + 0.2) - 124, top, u), at = u >= 1;
+      const wave = at ? Math.sin(t * 13) * 24 : 0;
+      return { ...base, mode: at ? "stand" : "run", x, y: hillTop(x), ph: x / 150, dir: -1, icicle: 0, hand: at ? [30 + wave, -66 + Math.abs(wave) * 0.3] : [30, 10], pose1: "fist", hand2: [24, 30], eyes: at && t > E.yarko + 0.1 && t < E.yarko + 0.7 ? "wink" : "open", lean: at ? 0 : 0.2, flare: 0.5, s: 1.15 };
+    }
+    const sc = 1 - easeIn(inv(vt, vt + 0.6, t));
+    if (sc <= 0.02) return null;
+    return { ...base, mode: "stand", x: top, y: hillTop(top), s: 1.15 * sc, dir: -1, icicle: 0, hand: [30, -66], pose1: "fist", hand2: [24, 30], eyes: "wink", spin: 1, spinU: 1 - sc, flare: 0.5 };
+  }
+  return null;
+}
+const DRIFT = { x: 4420 }, CARPET0 = 4270, TOPX = 5150;
+function carpetX(t) { return lerp(CARPET0, 5720, easeIO(inv(E.L12 + 0.1, E.kovrom + 0.2, t))); }
+// ---------- сороки ----------
+function magpies(t) {
+  if (t < CUT.world3 || t > E.E14 + 3) return [];
+  const a = E.L11 - 0.35, out = [];
+  // прилетают из аллеи
+  const land = (x0, y0, x1, d) => { const u = easeOut(inv(a + d, a + d + 0.5, t)); return [lerp(x0, x1, u), lerp(y0, GY, u), u < 1]; };
+  const [x1, y1, f1] = land(3720, 520, 3840, 0), [x2, y2, f2] = land(3900, 480, 4020, 0.12);
+  const hp = (k) => ((t * 2.2 + k) % 1);
+  out.push(f1 ? { mode: "fly", x: x1, y: y1, dir: 1, ph: 0 } : { mode: "hop", x: x1 + Math.floor(t * 2.2) % 2 * 18, y: GY, dir: Math.floor(t * 1.1) % 2 ? -1 : 1, ph: hp(0) });
+  out.push(f2 ? { mode: "fly", x: x2, y: y2, dir: 1, ph: 0.3 } : { mode: "chatter", x: x2, y: GY, dir: 1 });
+  return out.map((m) => ({ ...m, s: 2.1, t }));
+}
+// третья сорока тянет Зиму за кончик капюшона (рисуется после Зимы, в экранных координатах у кончика)
+function tugMagpie(c, t, w, cam) {
+  if (!w || !w.hoodTip) return;
+  const a = E.L11 - 0.2, s = 2.1 * cam.z;
+  if (t < a || t > E.L12 + 1) return;
+  const [hx, hy] = w.hoodTip, tug = t < E.veselykh - 0.1;
+  const bx = 42 * s, by = -36 * s; // кончик клюва от «ног» сороки (dir = -1: клюв влево)
+  let x = hx + bx, y = hy - by, mode = "fly";
+  const arrive = inv(a, a + 0.35, t);
+  if (arrive < 1) { x = lerp(hx + 500, x, easeOut(arrive)); y = lerp(hy - 300, y, easeOut(arrive)); }
+  if (!tug) { // отпускает и садится на сугроб справа
+    const u = easeIO(inv(E.veselykh - 0.1, E.veselykh + 0.35, t));
+    const gx = (DRIFT.x + 90 - cam.x) * cam.z + W / 2, gy = (GY - 70 - cam.y) * cam.z + H / 2;
+    x = lerp(x + 30 * cam.z, gx, u); y = lerp(y, gy, u); mode = u < 1 ? "fly" : "chatter";
+  }
+  reset(c); drawMagpie(c, { mode, x, y, s, dir: -1, ph: 0.5, t });
+}
+// ---------- Татьяна в комнате ----------
+function tatianaState(t) {
+  const s = 1.55, bedX = 600, bedY = 744;
+  if (t < E.prosn) return { mode: "sleep", x: bedX, y: bedY, s, t };
+  if (t < E.rano) return { mode: "sit", x: bedX, y: bedY, s, t, rise: easeOut(inv(E.prosn, E.prosn + 0.3, t)) };
+  const w0 = E.rano + 0.4, w1 = E.tatiana - 0.1;
+  if (t < w0) return { mode: "stretch", x: bedX, y: bedY, s, t, armUp: easeIO(inv(E.rano, E.rano + 0.22, t)), fling: inv(w0 - 0.15, w0 + 0.32, t) };
+  // встаёт там, где сидела (откинув одеяло), и идёт к окну
+  if (t < w1) { const u = inv(w0, w1, t), x = lerp(478, 1150, easeIO(u)); return { mode: "walk", x, y: 860, s, ph: (x - 478) / 95, t, fling: inv(w0 - 0.15, w0 + 0.32, t) }; }
+  return { mode: "sill", x: 1150, y: 860, s, t };
+}
+// ---------- состояние мира ----------
+function worldR(t) {
+  const R = {};
+  R.night = t < CUT.world2 ? ease(inv(E.E3, E.L4 + 0.3, t)) : 0;
+  R.morn = t > CUT.world2 ? ease(inv(E.L7 - 0.2, E.L7 + 2.2, t)) : 0;
+  R.sway = t < E.L4 ? 1 : 0.25;
+  // земля и крыша процарапываются следом за Зимой
+  const w = t < CUT.room + 0.3 ? winterState(t) : null;
+  if (t > CUT.world2) { R.groundX = 9000; R.roofX = 9000; R.ground = 1; }
+  else if (t >= NR.run0) {
+    const wx = w ? w.x : NR.lx;
+    R.groundX = t < NR.up1 ? wx + 30 : Math.max(NR.x1, lerp(NR.x1, 2600, inv(NR.up1, NR.land, t)));
+    R.roofX = t < NR.up1 ? -9999 : t < NR.ridge1 ? wx + 40 : 9000;
+    R.ground = clamp(inv(NR.run0, NR.run0 + 0.8, t));
+  }
+  R.birch = t >= NR.run0 ? clamp(inv(NR.run0 - 0.1, NR.run0 + 0.9, t)) : 0;
+  R.glow = t > CUT.room ? 0.85 : 0;
+  R.kurt = KURT.map((x) => { if (t > CUT.win) return 1; if (t < MR.k0) return 0; const wx = lerp(2060, 2440, inv(MR.k0, MR.k1, t)); return clamp((wx - (x - 58)) / 116); });
+  R.krovli = [t > CUT.win ? 1 : clamp(inv(MR.j1 - 0.12, MR.j1 + 0.3, t)), t > CUT.win ? 1 : clamp(inv(MR.j2, MR.r2, t))];
+  R.fence = t > CUT.win ? 1 : clamp(inv(E.zabor - 0.15, E.zabor + 0.55, t));
+  R.trees = t > CUT.world3 ? clamp(inv(E.derevya - 0.1, E.serebre + 0.4, t)) : 0;
+  R.hillSnow = t > CUT.world3 ? ease(inv(E.L14 - 0.2, E.belo + 0.4, t)) : 0;
+  // календарь: месяц на стене
+  const m = t < E.dolgo - 0.1 ? 0 : t < E.dolgo + 0.3 ? 1 : t < E.dvore + 0.15 ? 2 : 3;
+  R.calTop = ["ОКТ", "НОЯ", "ДЕК", "ЯНВ"][m]; R.calNum = m === 3 ? "3" : "1";
+  return R;
+}
+// ---------- камера ----------
+function camTarget(t) {
+  if (t < CUT.room + 0.3) {
+    if (t < E.L2) return [lerp(1500, 2100, ease(inv(CUT.world1 - 0.3, E.L2, t))), 620, lerp(0.62, 0.72, inv(CUT.world1, E.L2, t))];
+    if (t < E.L3 - 0.1) { const u = easeIO(inv(E.L2 - 0.3, E.dolgo + 0.5, t)); return [lerp(2100, 2572, u), lerp(620, 690, u), Math.exp(lerp(Math.log(0.72), Math.log(2.0), u))]; }
+    if (t < NR.run0) return [STUMP.x + 40, 700, 1.75];
+    const w = winterState(t);
+    if (t < NR.ridge1) return [w.x + 220, Math.min(640, w.y - 120), 1.05];
+    return [lerp(2000, 2120, inv(NR.ridge1, NR.land, t)), 520, 0.82];
+  }
+  if (t < CUT.world3 - 0.3) {
+    // окно Татьяны → двор; на «Куртины, кровли и забор» камера бежит за Зимой
+    const pull = easeIO(inv(CUT.world2 - 0.25, MR.k0 - 0.2, t)), pz = easeIO(inv(CUT.world2 - 0.25, MR.k0 - 0.5, t)), hold = [lerp(TWIN.x + 27, 1900, pull), lerp(TWIN.y + 45, 610, pull), Math.exp(lerp(Math.log(2.4), Math.log(0.8), pz))];
+    const w = winterState(Math.max(t, MR.k0 + 0.01)), wx = w ? w.x : 3560;
+    let wy = GY; for (let k = -5; k <= 5; k++) { const ww = winterState(Math.max(t + k * 0.08, MR.k0 + 0.01)); if (ww && ww.y > -100) wy = Math.min(wy, ww.y); }
+    const fol = [Math.min(wx + 150, 3420), Math.min(690, wy - 110), 1.3], u = easeIO(inv(MR.k0 - 0.45, MR.k0 + 0.25, t));
+    return [lerp(hold[0], fol[0], u), lerp(hold[1], fol[1], u), Math.exp(lerp(Math.log(hold[2]), Math.log(fol[2]), u))];
+  }
+  if (t < E.L11 - 0.2) return [lerp(3650, 4150, inv(E.L10 - 0.2, E.E10 + 0.2, t)), 620, 1.05];
+  if (t < E.L12 + 0.1) return [4280, 700, 1.5];
+  if (t < E.E13 + 0.1) { const cx = carpetX(t); return [cx + 60, Math.min(700, hillTop(cx) + 40), 0.95]; }
+  // «Всё ярко» — крупно Зима на вершине горы, рядом встаёт солнце
+  const c0 = [carpetX(E.E13 + 0.2) + 60, Math.min(700, hillTop(carpetX(E.E13 + 0.2)) + 40), 0.95], c1 = [TOPX + 120, hillTop(TOPX) - 90, 1.45];
+  if (t < E.belo + 0.3) { const u = easeIO(inv(E.E13 - 0.35, E.L14 + 0.65, t)); return [lerp(c0[0], c1[0], u), lerp(c0[1], c1[1], u), Math.exp(lerp(Math.log(c0[2]), Math.log(c1[2]), u))]; }
+  // отъезд в панораму: сначала зум, потом сдвиг
+  const uz = easeIO(inv(E.belo + 0.3, E.fin + 0.9, t)), ux = easeIO(inv(E.belo + 0.6, E.fin + 1.2, t));
+  return [lerp(c1[0], 3300, ux), lerp(c1[1], 560, ux), Math.exp(lerp(Math.log(c1[2]), Math.log(0.44), uz))];
+}
+// сглаживание: среднее цели за последние 0.32 с (без рывков), на резких сменах плана — прыжок быстрее
+const SHOTS = [E.L3 - 0.1]; // склейки планов: сглаживание не тянет камеру через склейку
+function camAt(t) {
+  let t0 = -1e9; for (const sc of SHOTS) if (t >= sc) t0 = sc;
+  let x = 0, y = 0, zl = 0, n = 0;
+  for (let k = 0; k < 9; k++) { const [a, b, z] = camTarget(Math.max(t0, t - k * 0.04)); x += a; y += b; zl += Math.log(z); n++; }
+  return { x: x / n, y: y / n, z: Math.exp(zl / n) };
+}
+// ---------- кадр ----------
+let SHEEN = null, SHEET_AT = null;
+function drawWorldSet(c, t) {
+  const cam = camAt(t), R = worldR(t);
+  LWK = Math.pow(clamp(1 / cam.z, 0.6, 2.4), 0.75);
+  drawSky(c, cam, t, R);
+  // луна ночью — в экранных координатах, за прыжком Зимы
+  const moonA = R.night * (t < CUT.room ? 1 : 0);
+  if (moonA > 0) { reset(c); c.globalAlpha = moonA; fillShape(c, (cc) => cc.arc(1180, 250, 150, 0, TAU)); c.globalAlpha = 1; for (const [dx, dy, cr] of [[-58, -40, 26], [40, -62, 14], [52, 30, 30], [-30, 52, 18], [-70, 18, 10], [8, -8, 9]]) { eraseShape(c, (cc) => cc.arc(1180 + dx, 250 + dy, cr, 0, TAU)); c.globalAlpha = moonA; c.strokeStyle = "#fff"; c.lineWidth = 2; c.beginPath(); for (let k = -cr; k < cr; k += 5) { const hw = Math.sqrt(cr * cr - k * k); c.moveTo(1180 + dx - hw * 0.8 + 3, 250 + dy + k); c.lineTo(1180 + dx + hw * 0.2, 250 + dy + k); } c.stroke(); c.globalAlpha = 1; } c.strokeStyle = "#fff"; c.lineWidth = 2; c.globalAlpha = moonA * 0.4; c.beginPath(); for (let i = 0; i < 48; i++) { const an = i * TAU / 48, r1 = 172, r2 = 200 + 30 * hash(i); c.moveTo(1180 + Math.cos(an) * r1, 250 + Math.sin(an) * r1); c.lineTo(1180 + Math.cos(an) * r2, 250 + Math.sin(an) * r2); } c.stroke(); c.globalAlpha = 1; }
+  // солнце в финале — золото
+  const sun = t > CUT.world3 ? easeOut(inv(E.L14 - 0.2, E.belo + 1.2, t)) : 0;
+  if (sun > 0) { reset(GM); setCam(GM, cam, 1); GM.save(); GM.beginPath(); GM.moveTo(5200, -3000); GM.lineTo(6200, -3000); for (let x = 6200; x >= 5200; x -= 20) GM.lineTo(x, hillTop(x) + 2); GM.closePath(); GM.clip(); const sy = lerp(830, 470, sun); GM.fillStyle = "#fff"; GM.beginPath(); GM.arc(5600, sy, 70, 0, TAU); GM.fill(); GM.strokeStyle = "#fff"; GM.lineWidth = 6; GM.beginPath(); for (let i = 0; i < 24; i++) { const a = i * TAU / 24 + t * 0.2, r1 = 90, r2 = i % 2 ? 150 : 200; GM.moveTo(5600 + Math.cos(a) * r1, sy + Math.sin(a) * r1); GM.lineTo(5600 + Math.cos(a) * r2, sy + Math.sin(a) * r2); } GM.stroke(); GM.restore(); }
+  drawWorld(c, cam, t, R);
+  reset(c); setCam(c, cam);
+  // Татьяна в окне (утром)
+  GMERASE = true;
+  if (t > CUT.world2 && t < CUT.win + 0.3) drawTatiana(c, { mode: "front", x: TWIN.x + 27, y: TWIN.y + 86, s: 0.24, t });
+  if (t > CUT.world3 && t > E.L14 - 0.3) drawTatiana(c, { mode: "front-wave", x: TWIN.x + 27, y: TWIN.y + 86, s: 0.24, t });
+  GMERASE = false;
+  // глаз Татьяны перескакивает: взгляд-луч (лёгкие штрихи) не нужен — Зима и вещи
+  if (t > CUT.world2 && t < CUT.win + 0.3) { // переплёт окна поверх Татьяны
+    strokeShape(c, (cc) => { cc.moveTo(TWIN.x + 27, TWIN.y); cc.lineTo(TWIN.x + 27, TWIN.y + 90); cc.moveTo(TWIN.x, TWIN.y + 40); cc.lineTo(TWIN.x + 54, TWIN.y + 40); }, 2.2);
+  }
+  // ковёр
+  let roll = null;
+  if (t > CUT.world3) roll = drawCarpet(c, carpetX(t), 0, t);
+  // сороки
+  for (const m of magpies(t)) drawMagpie(c, m);
+  // Зима (её силуэт стирает и золото — солнце за ней); сугроб в аллее стоит всегда
+  const w = winterState(t);
+  if (t > CUT.world3 - 0.3 && !(w && w.behind === "drift")) { reset(c); setCam(c, cam); drawDrift(c, DRIFT.x); }
+  if (w) {
+    reset(c); setCam(c, cam);
+    if (w.sil) { const sx = (w.x - cam.x) * cam.z + W / 2, sy = (w.y - 150 - cam.y) * cam.z + H / 2; SIL = Math.hypot(sx - 1180, sy - 250) < 190; }
+    GMERASE = true; drawWinter(c, w); GMERASE = false; SIL = false;
+    if (w.tip && w.icicle && (w.mode === "run" || w.mode === "crouch")) spark(c, w.tip[0], w.tip[1], 12, t, 5);
+    reset(c); setCam(c, cam);
+    if (w.behind === "fence") drawFenceFront(c, worldR(t), 1);
+    if (w.behind === "drift") drawDrift(c, DRIFT.x, w.y > GY - 1);
+    tugMagpie(c, t, w, cam);
+    if (w.spin) { // вихрь снежинок уносит Зиму
+      reset(c); setCam(c, cam); const u = w.spinU;
+      for (let i = 0; i < 70; i++) { const a = i * 0.55 + t * 10, r = 30 + u * 260 + (i % 10) * 9, yy = w.y - 150 - u * 120 - (i % 7) * 14; c.globalAlpha = 1 - u * 0.5; if (i % 4 === 0) snowflake(c, w.x + Math.cos(a) * r, yy + Math.sin(a) * r * 0.45, 9 + (i % 3) * 3, 2); else { c.fillStyle = "#fff"; c.beginPath(); c.arc(w.x + Math.cos(a) * r, yy + Math.sin(a) * r * 0.45, 3 + (i % 3), 0, TAU); c.fill(); } }
+      c.globalAlpha = 1;
+    }
+  }
+  // частицы
+  const rain = t < CUT.room ? 1 - ease(inv(E.E3 - 0.2, E.L4, t)) : 0;
+  drawRain(c, t, rain); drawLeaves(c, t, rain * 0.9);
+  const snowA = t < CUT.room ? ease(inv(E.sneg - 0.1, E.sneg + 0.6, t)) * 1.0 : t < CUT.world3 ? 0.35 : 0.3;
+  drawSnow(c, t, snowA, t < CUT.room ? 1.2 : 0.9);
+  // всплеск снега из плаща
+  if (t > E.sneg - 0.15 && t < E.sneg + 1.2) { const sx = (STUMP.x + 30 - cam.x) * cam.z + W / 2, sy = (GY - 150 - cam.y) * cam.z + H / 2; drawBurst(c, sx, sy, inv(E.sneg - 0.15, E.sneg + 1.2, t)); }
+  // листки календаря летят на камеру
+  if (t > E.dolgo - 0.2 && t < E.L3 + 0.6) {
+    const cx = (2572 - cam.x) * cam.z + W / 2, cy = (690 - cam.y) * cam.z + H / 2;
+    [["ОКТЯБРЬ", "31", E.dolgo - 0.1], ["НОЯБРЬ", "30", E.dolgo + 0.3], ["ДЕКАБРЬ", "31", E.dvore + 0.15]].forEach(([top, big, t0], i) => {
+      const u = inv(t0, t0 + 1.1, t); if (u <= 0 || u >= 1) return;
+      const x = lerp(cx, cx + (i % 2 ? -700 : 700), easeIn(u) * 0.8 + u * 0.2), y = lerp(cy, cy - 260 + i * 120, easeOut(u)) + u * u * 200, s = lerp(0.25 * cam.z / 2, 1.25, easeOut(u));
+      drawSheet(c, x, y, s, (i % 2 ? -1 : 1) * u * 1.6, top, big, 1 - easeIn(inv(0.75, 1, u)));
+    });
+  }
+  // листок «3 января» в руках у Зимы
+  if (t > T3 - 0.5 && t < NR.run0 + 0.6) {
+    // листок прилетает в ближнюю кисть и держится в ней; отпускает при вскакивании и улетает
+    const rel = TJUMP + 0.08;
+    if (w && w.handPt && t < rel) SHEET_AT = [w.handPt[0] + 66 * cam.z * 0.62 / 0.62 * 0.9, w.handPt[1] - 20 * cam.z];
+    const fin = inv(T3 - 0.5, T3 + 0.05, t), away = inv(rel, NR.run0 + 0.6, t), base = SHEET_AT || [W / 2, H / 2];
+    const x = lerp(W + 200, base[0], easeOut(fin)) + easeIn(away) * 900, y = lerp(200, base[1], easeOut(fin)) - easeIn(away) * 500;
+    drawSheet(c, x, y, lerp(0.9, 0.62, fin), lerp(0.8, -0.08, easeOut(fin)) + away * 3, "ЯНВАРЯ", "3");
+  }
+  // сдвиг фольги по камере (блик живёт) и бегущий блеск на «блистательным» и в финале
+  const ox = 300 + ((cam.x * 0.12) % 600 + 600) % 600 * 0.5, oy = 200 + Math.sin(t * 0.3) * 60;
+  let band = null;
+  if (t > E.blist - 0.2 && t < E.blist + 1.2) band = { pos: inv(E.blist - 0.2, E.blist + 1.2, t), amp: 0.75 };
+  else if (t > E.belo && t < E.belo + 1.4) band = { pos: inv(E.belo, E.belo + 1.4, t), amp: 0.55 };
+  return { ox, oy, band };
+}
+function drawRoomFrame(c, t) {
+  const tat = tatianaState(t);
+  const u = easeIO(inv(E.rano + 0.3, E.tatiana + 0.2, t)), push = easeIn(inv(E.tatiana, CUT.world2 + 0.25, t));
+  const cam = { x: lerp(lerp(760, 1060, u), 1380, push), y: lerp(560, 470, push), z: lerp(1.0, 2.2, push) };
+  drawRoomSet(c, t, { cam, dawn: ease(inv(E.prosn, E.tatiana, t)), tat, empty: tat.mode === "walk" || tat.mode === "sill" });
+  return { ox: 360, oy: 240, band: null };
+}
+function drawWindowFrame(c, t) {
+  const p = clamp(inv(E.L9 - 0.1, E.E9 + 0.35, t));
+  const z = lerp(1.0, 1.12, inv(CUT.win, CUT.world3, t));
+  const touch = t > E.uzory - 0.1;
+  const tat = { mode: touch ? "front-touch" : "front", x: 960, y: 800, s: 2.1, t };
+  // игла снаружи доводит завиток в правой верхней створке и уходит
+  const iu = inv(E.L9, E.E9, t), ia = -2.5;
+  const ic = iu < 1 ? [lerp(1250, 1210, iu) + Math.sin(t * 8) * 20, lerp(240, 200, iu) + Math.cos(t * 8) * 16, ia] : [lerp(1210, 1800, easeIn(inv(E.E9, E.E9 + 0.4, t))), lerp(200, -200, easeIn(inv(E.E9, E.E9 + 0.4, t))), ia];
+  drawWindowSet(c, t, { z, frost: easeOut(p), tat, ic });
+  return { ox: 420, oy: 180 + t * 20, band: t > E.uzory ? { pos: inv(E.uzory, E.uzory + 1.2, t), amp: 0.4 } : null };
+}
+function drawTitleFrame(c, t) { drawTitleSet(c, t); return { ox: 200 + t * 30, oy: 150, band: t > 1.9 && t < 3.2 ? { pos: inv(1.9, 3.2, t), amp: 0.5 } : null }; }
+// финальная плашка с названием поверх светлой усадьбы
+function drawPlaque(c, t) {
+  const a = E.fin;
+  if (t < a - 0.2) return;
+  reset(c);
+  const u = easeOut(inv(a - 0.2, a + 0.4, t)), w = 1180 * u, h = 400, x = 960 - w / 2, y = 120;
+  const sh = (cc) => { cc.moveTo(x + 30, y); cc.lineTo(x + w - 30, y); cc.quadraticCurveTo(x + w, y, x + w, y + 30); cc.lineTo(x + w, y + h - 30); cc.quadraticCurveTo(x + w, y + h, x + w - 30, y + h); cc.lineTo(x + 30, y + h); cc.quadraticCurveTo(x, y + h, x, y + h - 30); cc.lineTo(x, y + 30); cc.quadraticCurveTo(x, y, x + 30, y); cc.closePath(); };
+  eraseShape(c, sh); GM.save(); GM.globalCompositeOperation = "destination-out"; GM.beginPath(); sh(GM); GM.fill(); GM.restore();
+  if (u < 0.6) return;
+  strokeShape(c, sh, 4);
+  c.save(); c.beginPath(); sh(c); c.clip();
+  strokeShape(c, (cc) => cc.rect(x + 16, y + 16, w - 32, h - 32), 1.4);
+  c.restore();
+  for (const [sx, sy] of [[x + 16, y + 16], [x + w - 16, y + 16], [x + 16, y + h - 16], [x + w - 16, y + h - 16]]) snowflake(c, sx, sy, 16, 2);
+  const p1 = easeIO(inv(a + 0.15, a + 0.95, t)), p2 = easeIO(inv(a + 0.7, a + 1.6, t)), p3 = easeOut(inv(a + 1.5, a + 2.0, t)), p4 = easeOut(inv(a + 1.8, a + 2.3, t));
+  scratchText(c, "В ТОТ ГОД", 960, y + 140, 112, "STitle", p1, { engrave: 9 });
+  scratchText(c, "ОСЕННЯЯ ПОГОДА…", 960, y + 262, 100, "STitle", p2, { engrave: 9 });
+  scratchText(c, "А. С. Пушкин", 960, y + 330, 50, "SSub", p3);
+  scratchText(c, "из романа «Евгений Онегин»", 960, y + 376, 34, "SSub", p4);
+}
+function drawFrame(t) {
+  // какая доска сейчас и какая была до перехода
+  const sets = [[0, drawTitleFrame], [CUT.world1, drawWorldSet], [CUT.room, drawRoomFrame], [CUT.world2, drawWorldSet], [CUT.win, drawWindowFrame], [CUT.world3, drawWorldSet]];
+  let i = 0; for (let k = 0; k < sets.length; k++) if (t >= sets[k][0] - SWATH / 2) i = k;
+  const tc = sets[i][0];
+  let fx;
+  if (i > 0 && t < tc + SWATH / 2) {
+    // переход: справа — старая доска, слева — новая
+    M.save(); GM.save(); swathClip(M, t, tc, 1); swathClip(GM, t, tc, 1); fx = sets[i - 1][1](M, t); M.restore(); GM.restore();
+    M.save(); GM.save(); swathClip(M, t, tc, -1); swathClip(GM, t, tc, -1); sets[i][1](M, t); M.restore(); GM.restore();
+    drawSwath(M, t, tc);
+  } else fx = sets[i][1](M, t);
+  if (t > E.fin - 0.3) drawPlaque(M, t);
+  return fx;
+}
+
+// ---------- Строки стиха: чёрная полоса лака внизу, игла процарапывает слова серебром под голос ----------
+const LN = CFG.lines;
+function lineWindow(i) {
+  const l = LN[i], a = l.s - 0.1;
+  const b = i < LN.length - 1 ? LN[i + 1].s - 0.16 : EV.fin - 0.15;
+  return [a, b];
+}
+let VGRAD = null;
+function drawVerse(g, t) {
+  const fs = 64, cy = 978;
+  for (let i = 0; i < LN.length; i++) {
+    const [a, b] = lineWindow(i);
+    if (t < a - 0.05 || t > b + 0.2) continue;
+    const l = LN[i];
+    reset(g);
+    g.font = `${fs}px "SLine"`;
+    const parts = l.words.map((w) => ({ ...w, wd: g.measureText(w.w).width }));
+    const sp = g.measureText(" ").width, tw = parts.reduce((s, p) => s + p.wd, 0) + sp * (parts.length - 1);
+    const inA = easeOut(inv(a - 0.05, a + 0.18, t)), out = easeIn(inv(b, b + 0.2, t));
+    const pw = tw + 140, ph = 108, x0 = 960 - pw / 2;
+    // полоса лака с рваным краем и тонкой серебряной риской по краю
+    g.save(); g.globalAlpha = (1 - out) * inA; g.translate(0, (1 - inA) * 30 + out * 24);
+    g.fillStyle = "rgba(10,10,13,0.94)"; g.beginPath();
+    g.moveTo(x0, cy - ph / 2); for (let k = 0; k <= 24; k++) g.lineTo(x0 + k * pw / 24, cy - ph / 2 + (hash2(k, i) - 0.5) * 8);
+    g.lineTo(x0 + pw + 6, cy); for (let k = 24; k >= 0; k--) g.lineTo(x0 + k * pw / 24, cy + ph / 2 + (hash2(k, i + 40) - 0.5) * 8); g.lineTo(x0 - 6, cy); g.closePath(); g.fill();
+    g.strokeStyle = "rgba(220,226,234,0.55)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x0 + 26, cy - ph / 2 + 12); g.lineTo(x0 + pw - 26, cy - ph / 2 + 12); g.moveTo(x0 + 26, cy + ph / 2 - 12); g.lineTo(x0 + pw - 26, cy + ph / 2 - 12); g.stroke();
+    // слова: каждое процарапывается слева направо в момент, когда его произносят
+    const tx = Math.round(960 - tw / 2), ty = Math.round(cy + fs * 0.32);
+    const gr = g.createLinearGradient(0, ty - fs, 0, ty + 10); gr.addColorStop(0, "#ffffff"); gr.addColorStop(0.55, "#dfe5ec"); gr.addColorStop(1, "#a9b3c0");
+    g.fillStyle = gr; g.textBaseline = "alphabetic";
+    let x = tx, tip = null;
+    for (const p of parts) {
+      const d = Math.max(0.12, Math.min(0.3, p.e - p.s)), u = clamp((t - (p.s - 0.06)) / d);
+      if (u > 0) {
+        g.save(); g.beginPath(); g.rect(Math.round(x) - 4, ty - fs * 1.1, (p.wd + 10) * u, fs * 1.5); g.clip();
+        g.fillText(p.w, Math.round(x), ty); g.restore();
+        if (u < 1) tip = [x + p.wd * u, ty - fs * 0.3];
+      }
+      x += p.wd + sp;
+    }
+    g.restore();
+    if (tip && out <= 0) { g.save(); g.fillStyle = "#fff"; spark(g, tip[0], tip[1], 9, t, i + 3); g.restore(); }
+  }
+}
+
+// ---------- Пробы (PROBE=cast PROBE_PAGE=N): герои во всех позах крупно ----------
+function probeCast(tq) {
+  bakeAll();
+  reset(g); g.drawImage(LACQ, 0, 0); clearMasks();
+  const lab = (s, x, y) => { reset(g); g.fillStyle = "#f6d36b"; g.font = "18px monospace"; g.textAlign = "center"; g.fillText(s, x, y); g.textAlign = "left"; };
+  const labs = [];
+  const page = CFG.probePage | 0;
+  reset(M);
+  if (page === 0) {
+    // Зима: все режимы
+    const cells = [
+      [{ mode: "stand" }, "стоит"], [{ mode: "sit", tap: 0 }, "сидит"], [{ mode: "sit", tap: 1, hand: [20, 50], hand2: [30, 40], look: 0.25 }, "сидит, стучит ногой, щека"],
+      [{ mode: "run", ph: 0, flare: 1, lean: 0.25, hand: [40, -10], icicle: 1 }, "бег 0"], [{ mode: "run", ph: 0.25, flare: 1, lean: 0.25, hand: [40, 0], icicle: 1 }, "бег .25"],
+      [{ mode: "run", ph: 0.5, flare: 1, lean: 0.25, hand: [40, -10], icicle: 1 }, "бег .5"], [{ mode: "run", ph: 0.75, flare: 1, lean: 0.25, hand: [40, 0], icicle: 1 }, "бег .75"],
+      [{ mode: "crouch", hand: [30, 10], hand2: [34, 20], lean: 0.3 }, "присела, прячется"], [{ mode: "jump", flare: 0.8, hand: [40, -40], hand2: [30, -30], icicle: 1, icA: -1.4 }, "прыжок"],
+      [{ mode: "stand", hand: [26, -52], pose1: "point", mouth: "shh", eyes: "wink" }, "тсс, подмигивает"], [{ mode: "push", ph: 0.2, lean: 0.45, hand: [60, 10], hand2: [56, 22], both: true }, "толкает ковёр"],
+      [{ mode: "stand", hand: [44, 0], icicle: 1, icA: 0.3, hand2: [24, 28], eyes: "closed" }, "царапает иглой"],
+    ];
+    cells.forEach(([st, name], i) => {
+      const cx = 180 + (i % 6) * 310, cy = 440 + Math.floor(i / 6) * 470;
+      drawWinter(M, { ...st, x: cx, y: cy, s: 1.15, dir: 1, t: 0.3 });
+      labs.push([name, cx, cy + 40]);
+    });
+  } else if (page === 1) {
+    // Зима по ролику: 24 момента подряд
+    const n = 24, t0 = EV.L2, t1 = EV.fin;
+    for (let i = 0; i < n; i++) {
+      const t = lerp(t0, t1, i / (n - 1)), st = winterState(t);
+      const cx = 160 + (i % 6) * 320, cy = 230 + Math.floor(i / 6) * 265;
+      if (st) drawWinter(M, { ...st, x: cx, y: cy, s: 0.62, t });
+      labs.push([`t=${t.toFixed(2)} ${st ? st.mode : "—"}`, cx, cy + 28]);
+    }
+  } else if (page === 2) {
+    // Татьяна
+    const cells = [["sleep", 0], ["sit", 0], ["stretch", 0], ["walk", 0], ["walk", 0.25], ["walk", 0.5], ["walk", 0.75], ["sill", 0], ["front", 0], ["front-touch", 0], ["front-wave", 0], ["front-wave", 0.5]];
+    cells.forEach(([mode, ph], i) => {
+      const cx = 170 + (i % 6) * 315, cy = 470 + Math.floor(i / 6) * 480;
+      drawTatiana(M, { mode, ph, x: cx, y: cy, s: 1.0, t: 0.4 });
+      labs.push([`${mode} ${ph}`, cx, cy + 34]);
+    });
+  } else if (page === 3) {
+    // сороки
+    const cells = [["stand", 0], ["hop", 0.2], ["hop", 0.5], ["chatter", 0], ["peck", 0], ["fly", 0], ["fly", 0.5], ["tug", 0]];
+    cells.forEach(([mode, ph], i) => {
+      const cx = 200 + (i % 4) * 460, cy = 380 + Math.floor(i / 4) * 450;
+      drawMagpie(M, { mode, ph, x: cx, y: cy, s: 1.6, dir: 1, t: 0.4 });
+      labs.push([`${mode} ${ph}`, cx, cy + 50]);
+    });
+  } else if (page === 4) {
+    // Татьяна и сороки по ролику
+    const n = 12, t0 = EV.L5, t1 = EV.E6;
+    for (let i = 0; i < n; i++) {
+      const t = lerp(t0, t1, i / (n - 1)), st = tatianaState(t);
+      const cx = 170 + (i % 6) * 315, cy = 470 + Math.floor(i / 6) * 480;
+      if (st) drawTatiana(M, { ...st, x: cx, y: cy, s: 0.9, t });
+      labs.push([`t=${t.toFixed(2)} ${st ? st.mode : "—"}`, cx, cy + 34]);
+    }
+  }
+  reset(g); composeFoil(g, 300, 200, null);
+  for (const l of labs) lab(...l);
+}
+
+// ---------- Кадр: лак → маска процарапанного (сцена) → фольга → строки ----------
+const cv = document.getElementById("scene");
+const g = cv.getContext("2d", { alpha: false });
+function bakeAll() { if (!FOIL) { FOIL = bakeFoil(false); GOLD = bakeFoil(true); LACQ = bakeLacq(); } }
+function clearMasks() { reset(M); M.clearRect(0, 0, W, H); reset(GM); GM.clearRect(0, 0, W, H); }
+function render(t) {
+  bakeAll();
+  reset(g); g.drawImage(LACQ, 0, 0);
+  clearMasks();
+  const fx = drawFrame(t); // сцены рисуют в M и GM, возвращают сдвиг фольги и блик
+  reset(g); composeFoil(g, fx.ox, fx.oy, fx.band);
+  reset(g); drawVerse(g, t);
+}
+const PQ = new URLSearchParams(location.search);
+const T_Q = PQ.has("t") ? +PQ.get("t") : 0;
+let LAST_T = T_Q;
+const seek = (t) => (CFG.probe ? probeCast(t) : render(t));
+window.addEventListener("hf-seek", (e) => { LAST_T = e.detail.time; seek(LAST_T); });
+let READY = false;
+function boot() { READY = true; seek(LAST_T); }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else boot();
+
+const tl = gsap.timeline({ paused: true });
+tl.to({ v: 0 }, { v: 1, duration: TOTAL, ease: "none", onUpdate() { const t = tl.time(); if (READY && Math.abs(t - LAST_T) > 1e-6) { LAST_T = t; seek(t); } } }, 0);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+
+    </script>
+  </body>
+</html>

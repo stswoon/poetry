@@ -1,0 +1,16 @@
+{
+  "video": "В тот год осенняя погода - Пушкин - v3.mp4",
+  "thumb": "cover.png",
+  "title": "В тот год осенняя погода - Пушкин",
+  "descriptionFile": "desc.txt",
+  "category": "Культура",
+  "playlists": [
+    "класс 3"
+  ],
+  "platforms": [
+    "vk",
+    "rutube",
+    "youtube"
+  ],
+  "publish": true
+}
