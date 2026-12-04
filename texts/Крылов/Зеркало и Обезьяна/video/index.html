@@ -1,0 +1,1120 @@
+<!doctype html>
+<!-- Собрано build.py из template.tpl и src/*.js — правьте их, не этот файл. -->
+<html lang="ru" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/motion.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #4fb3f2; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #4fb3f2; }
+      #scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #fontwarm { position: absolute; left: -9999px; top: 0; }
+      @font-face { font-family: "AB"; font-weight: 400; src: url("assets/fonts/arial-black.ttf") format("truetype"); }
+      .f1 { font-family: "AB"; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="63.780" data-width="1920" data-height="1080">
+      <canvas id="scene" width="1920" height="1080" data-layout-allow-overflow></canvas>
+      <div id="fontwarm" data-layout-allow-overflow><span class="f1">ЗЕРКАЛО И ОБЕЗЬЯНА И. А. КРЫЛОВ · 1815 Мартышка Мишка САТИРА ВЧЕРА ПРО ВЗЯТКИ Мартышка, в Зеркале увидя образ свой, Тихохонько Медведя толк ногой: «Смотри-ка, — говорит, — кум милый мой! Что́ это там за рожа? Какие у неё ужимки и прыжки! Я удавилась бы с тоски, Когда бы на неё хоть чуть была похожа. А ведь, признайся, есть Из кумушек моих таких кривляк пять-шесть: Я даже их могу по пальцам перечесть». — «Чем кумушек считать трудиться, Не лучше ль на себя, кума, оборотиться?» — Ей Мишка отвечал. Но Мишенькин совет лишь попусту пропал. Таких примеров много в мире: Не любит узнавать никто себя в сатире. Я даже видел то вчера: Что Климыч на руку нечист, все это знают; Про взятки Климычу читают, А он украдкою кивает на Петра.</span></div>
+      <audio id="voice" class="clip" src="assets/voice.mp3" data-start="3.500" data-duration="54.480" data-track-index="10" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="63.780" data-track-index="11" data-volume="1"></audio>
+    </div>
+    <script>const CFG = {"v0":3.5,"total":63.78,"ev":{"V0":3.5,"total":63.78,"L1":3.6,"L2":7.14,"L3":10.31,"L4":13.88,"L5":15.48,"L6":18.08,"L7":20.45,"L8":23.54,"L9":25.7,"L10":28.83,"L11":31.46,"L12":33.98,"L13":36.95,"L14":38.72,"L15":42.73,"L16":45.13,"L17":47.91,"L18":49.66,"L19":52.99,"L20":55.22,"E1":6.57,"E2":9.18,"E3":13.31,"E4":15.04,"E5":17.59,"E6":20.2,"E7":22.87,"E8":25.27,"E9":28.37,"E10":30.81,"E11":33.54,"E12":36.5,"E13":37.95,"E14":41.4,"E15":44.62,"E16":47.29,"E17":49.16,"E18":52.45,"E19":54.53,"E20":57.72,"zerkale":4.73,"uvidya":5.33,"obraz":5.57,"tolk":8.54,"nogoy":8.79,"smotri":10.31,"kum":12.32,"miliy":12.69,"rozha":14.66,"uzhimki":16.28,"pryzhki":16.99,"udavilas":18.12,"toski":19.52,"chut":21.62,"pohozha":22.31,"priznaysya":24.01,"kumushek":25.8,"krivlyak":27.03,"pyat":27.67,"dazhe":28.95,"paltsam":29.71,"perechest":30.2,"chem":31.46,"schitat":32.34,"luchshe":34.1,"sebya":34.65,"kuma":35.19,"oborot":35.72,"otvechal":37.6,"sovet":39.4,"popustu":40.4,"propal":40.91,"primerov":43.11,"mire":44.27,"uznavat":45.6,"satire":46.78,"videl":48.3,"vchera":48.69,"klimych":49.87,"nechist":50.92,"znayut":52.09,"vzyatki":53.11,"chitayut":54.05,"ukradkoyu":55.45,"kivaet":56.3,"petra":57.15,"fin":58.62},"lines":[{"n":1,"st":1,"text":"Мартышка, в Зеркале увидя образ свой,","s":3.6,"e":6.57,"words":[{"w":"Мартышка,","s":3.6,"e":4.39},{"w":"в","s":4.6,"e":4.73},{"w":"Зеркале","s":4.73,"e":5.33},{"w":"увидя","s":5.33,"e":5.57},{"w":"образ","s":5.57,"e":6.16},{"w":"свой,","s":6.16,"e":6.57}]},{"n":2,"st":1,"text":"Тихохонько Медведя толк ногой:","s":7.14,"e":9.18,"words":[{"w":"Тихохонько","s":7.14,"e":7.89},{"w":"Медведя","s":7.89,"e":8.44},{"w":"толк","s":8.54,"e":8.79},{"w":"ногой:","s":8.79,"e":9.18}]},{"n":3,"st":1,"text":"«Смотри-ка, — говорит, — кум милый мой!","s":10.31,"e":13.31,"words":[{"w":"«Смотри-ка,","s":10.31,"e":11.21},{"w":"—","s":10.31,"e":11.21},{"w":"говорит,","s":11.24,"e":12.1},{"w":"—","s":11.24,"e":12.1},{"w":"кум","s":12.32,"e":12.69},{"w":"милый","s":12.69,"e":13.01},{"w":"мой!","s":13.01,"e":13.31}]},{"n":4,"st":1,"text":"Что́ это там за рожа?","s":13.88,"e":15.04,"words":[{"w":"Что́","s":13.88,"e":14.16},{"w":"это","s":14.16,"e":14.32},{"w":"там","s":14.32,"e":14.49},{"w":"за","s":14.49,"e":14.66},{"w":"рожа?","s":14.66,"e":15.04}]},{"n":5,"st":1,"text":"Какие у неё ужимки и прыжки!","s":15.48,"e":17.59,"words":[{"w":"Какие","s":15.48,"e":15.95},{"w":"у","s":15.95,"e":16.0},{"w":"неё","s":16.0,"e":16.28},{"w":"ужимки","s":16.28,"e":16.93},{"w":"и","s":16.93,"e":16.99},{"w":"прыжки!","s":16.99,"e":17.59}]},{"n":6,"st":1,"text":"Я удавилась бы с тоски,","s":18.08,"e":20.2,"words":[{"w":"Я","s":18.08,"e":18.12},{"w":"удавилась","s":18.12,"e":19.24},{"w":"бы","s":19.24,"e":19.42},{"w":"с","s":19.42,"e":19.52},{"w":"тоски,","s":19.52,"e":20.2}]},{"n":7,"st":1,"text":"Когда бы на неё хоть чуть была похожа.","s":20.45,"e":22.87,"words":[{"w":"Когда","s":20.45,"e":20.63},{"w":"бы","s":20.63,"e":20.77},{"w":"на","s":20.77,"e":20.88},{"w":"неё","s":20.88,"e":21.28},{"w":"хоть","s":21.28,"e":21.49},{"w":"чуть","s":21.62,"e":21.98},{"w":"была","s":21.98,"e":22.27},{"w":"похожа.","s":22.31,"e":22.87}]},{"n":8,"st":1,"text":"А ведь, признайся, есть","s":23.54,"e":25.27,"words":[{"w":"А","s":23.54,"e":23.6},{"w":"ведь,","s":23.6,"e":23.89},{"w":"признайся,","s":24.01,"e":24.86},{"w":"есть","s":24.86,"e":25.27}]},{"n":9,"st":1,"text":"Из кумушек моих таких кривляк пять-шесть:","s":25.7,"e":28.37,"words":[{"w":"Из","s":25.7,"e":25.8},{"w":"кумушек","s":25.8,"e":26.34},{"w":"моих","s":26.34,"e":26.64},{"w":"таких","s":26.64,"e":27.03},{"w":"кривляк","s":27.03,"e":27.55},{"w":"пять-шесть:","s":27.67,"e":28.37}]},{"n":10,"st":1,"text":"Я даже их могу по пальцам перечесть». —","s":28.83,"e":30.81,"words":[{"w":"Я","s":28.83,"e":28.95},{"w":"даже","s":28.95,"e":29.19},{"w":"их","s":29.19,"e":29.34},{"w":"могу","s":29.34,"e":29.57},{"w":"по","s":29.57,"e":29.71},{"w":"пальцам","s":29.71,"e":30.2},{"w":"перечесть».","s":30.2,"e":30.81},{"w":"—","s":30.2,"e":30.81}]},{"n":11,"st":1,"text":"«Чем кумушек считать трудиться,","s":31.46,"e":33.54,"words":[{"w":"«Чем","s":31.46,"e":31.73},{"w":"кумушек","s":31.84,"e":32.34},{"w":"считать","s":32.34,"e":32.75},{"w":"трудиться,","s":32.75,"e":33.54}]},{"n":12,"st":1,"text":"Не лучше ль на себя, кума, оборотиться?» —","s":33.98,"e":36.5,"words":[{"w":"Не","s":33.98,"e":34.1},{"w":"лучше","s":34.1,"e":34.48},{"w":"ль","s":34.48,"e":34.52},{"w":"на","s":34.52,"e":34.65},{"w":"себя,","s":34.65,"e":35.12},{"w":"кума,","s":35.19,"e":35.56},{"w":"оборотиться?»","s":35.72,"e":36.5},{"w":"—","s":35.72,"e":36.5}]},{"n":13,"st":1,"text":"Ей Мишка отвечал.","s":36.95,"e":37.95,"words":[{"w":"Ей","s":36.95,"e":37.12},{"w":"Мишка","s":37.12,"e":37.52},{"w":"отвечал.","s":37.6,"e":37.95}]},{"n":14,"st":1,"text":"Но Мишенькин совет лишь попусту пропал.","s":38.72,"e":41.4,"words":[{"w":"Но","s":38.72,"e":38.88},{"w":"Мишенькин","s":38.88,"e":39.4},{"w":"совет","s":39.4,"e":39.86},{"w":"лишь","s":40.16,"e":40.4},{"w":"попусту","s":40.4,"e":40.91},{"w":"пропал.","s":40.91,"e":41.4}]},{"n":15,"st":2,"text":"Таких примеров много в мире:","s":42.73,"e":44.62,"words":[{"w":"Таких","s":42.73,"e":43.07},{"w":"примеров","s":43.11,"e":43.69},{"w":"много","s":43.75,"e":44.17},{"w":"в","s":44.17,"e":44.27},{"w":"мире:","s":44.27,"e":44.62}]},{"n":16,"st":2,"text":"Не любит узнавать никто себя в сатире.","s":45.13,"e":47.29,"words":[{"w":"Не","s":45.13,"e":45.26},{"w":"любит","s":45.26,"e":45.6},{"w":"узнавать","s":45.6,"e":46.01},{"w":"никто","s":46.09,"e":46.41},{"w":"себя","s":46.41,"e":46.72},{"w":"в","s":46.72,"e":46.78},{"w":"сатире.","s":46.78,"e":47.29}]},{"n":17,"st":2,"text":"Я даже видел то вчера:","s":47.91,"e":49.16,"words":[{"w":"Я","s":47.91,"e":48.03},{"w":"даже","s":48.03,"e":48.3},{"w":"видел","s":48.3,"e":48.55},{"w":"то","s":48.6,"e":48.69},{"w":"вчера:","s":48.69,"e":49.16}]},{"n":18,"st":2,"text":"Что Климыч на руку нечист, все это знают;","s":49.66,"e":52.45,"words":[{"w":"Что","s":49.66,"e":49.87},{"w":"Климыч","s":49.87,"e":50.48},{"w":"на","s":50.48,"e":50.67},{"w":"руку","s":50.67,"e":50.92},{"w":"нечист,","s":50.92,"e":51.5},{"w":"все","s":51.67,"e":51.87},{"w":"это","s":51.87,"e":52.09},{"w":"знают;","s":52.09,"e":52.45}]},{"n":19,"st":2,"text":"Про взятки Климычу читают,","s":52.99,"e":54.53,"words":[{"w":"Про","s":52.99,"e":53.11},{"w":"взятки","s":53.11,"e":53.58},{"w":"Климычу","s":53.62,"e":54.05},{"w":"читают,","s":54.05,"e":54.53}]},{"n":20,"st":2,"text":"А он украдкою кивает на Петра.","s":55.22,"e":57.72,"words":[{"w":"А","s":55.22,"e":55.27},{"w":"он","s":55.27,"e":55.45},{"w":"украдкою","s":55.45,"e":56.25},{"w":"кивает","s":56.3,"e":56.71},{"w":"на","s":56.71,"e":57.05},{"w":"Петра.","s":57.15,"e":57.72}]}],"probe":"","probePage":0};</script>
+    <script>
+// ---------- Общие функции: время, пружины, случайность по зерну ----------
+const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
+const EV = CFG.ev;
+const TOTAL = CFG.total;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const inv = (a, b, v) => (b === a ? (v >= b ? 1 : 0) : clamp((v - a) / (b - a)));
+const ease = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeOut = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const easeIn = (u) => Math.pow(clamp(u), 3);
+const easeIO = (u) => { u = clamp(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+function hash3(i, j, k) { let h = (i * 374761393 + j * 668265263 + k * 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+// пружина Motion → u(0…1) с перелётом; кадр детерминирован
+function makeSpring(stiffness, damping) {
+  try {
+    const gen = Motion.spring({ keyframes: [0, 1], stiffness, damping, mass: 1 });
+    const N = 160, arr = [];
+    for (let i = 0; i <= N; i++) arr.push(gen.next(i * 1400 / N).value);
+    return (u) => { u = clamp(u); const f = u * N, i = Math.floor(f); return i >= N ? arr[N] : lerp(arr[i], arr[i + 1], f - i); };
+  } catch (e) { return (u) => { u = clamp(u); return 1 - Math.cos(u * 9) * Math.exp(-u * 6); }; }
+}
+const SPRING = makeSpring(260, 14);
+const SOFT = makeSpring(140, 18);
+const spr = (t, t0, k = 1) => (t <= t0 ? 0 : SPRING((t - t0) / (1.4 * k)));
+const sprS = (t, t0, k = 1) => (t <= t0 ? 0 : SOFT((t - t0) / (1.4 * k)));
+const win = (t, a, b, fi = 0.3, fo = 0.3) => Math.min(ease(inv(a, a + fi, t)), 1 - ease(inv(b - fo, b, t)));
+const wob = (t, f, ph = 0) => Math.sin(t * f * TAU + ph);
+// прыжок: 0…1…0 параболой за время d, начиная с t0
+const hop = (t, t0, d) => { const u = (t - t0) / d; return u <= 0 || u >= 1 ? 0 : 4 * u * (1 - u); };
+function reset(g) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.filter = "none"; g.shadowBlur = 0; g.shadowColor = "transparent"; g.lineCap = "round"; g.lineJoin = "round"; }
+// кусочная интерполяция по ключам [[t, v], …] со сглаживанием; v — число или массив
+function keys(t, ks, fn = easeIO) {
+  const L = (a, b, u) => (Array.isArray(a) ? a.map((x, i) => lerp(x, b[i], u)) : lerp(a, b, u));
+  if (t <= ks[0][0]) return ks[0][1];
+  for (let i = 1; i < ks.length; i++) if (t < ks[i][0]) return L(ks[i - 1][1], ks[i][1], fn(inv(ks[i - 1][0], ks[i][0], t)));
+  return ks[ks.length - 1][1];
+}
+// ступенчатое значение по ключам: последнее с временем ≤ t
+function step(t, ks) { let v = ks[0][1]; for (const k of ks) if (t >= k[0]) v = k[1]; return v; }
+
+// ---------- Воксельный 3D-движок на Canvas 2D: бруски с пиксельной фактурой, перспектива, сортировка по глубине ----------
+// Матрица 3×4 (аффинная): [r00 r01 r02 tx, r10 r11 r12 ty, r20 r21 r22 tz]
+const MI = () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
+function mm(a, b) {
+  return [
+    a[0] * b[0] + a[1] * b[4] + a[2] * b[8], a[0] * b[1] + a[1] * b[5] + a[2] * b[9], a[0] * b[2] + a[1] * b[6] + a[2] * b[10], a[0] * b[3] + a[1] * b[7] + a[2] * b[11] + a[3],
+    a[4] * b[0] + a[5] * b[4] + a[6] * b[8], a[4] * b[1] + a[5] * b[5] + a[6] * b[9], a[4] * b[2] + a[5] * b[6] + a[6] * b[10], a[4] * b[3] + a[5] * b[7] + a[6] * b[11] + a[7],
+    a[8] * b[0] + a[9] * b[4] + a[10] * b[8], a[8] * b[1] + a[9] * b[5] + a[10] * b[9], a[8] * b[2] + a[9] * b[6] + a[10] * b[10], a[8] * b[3] + a[9] * b[7] + a[10] * b[11] + a[11],
+  ];
+}
+const MT = (x, y, z) => [1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, z];
+const MX_ = (a) => { const c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, 0, c, -s, 0, 0, s, c, 0]; };
+const MY_ = (a) => { const c = Math.cos(a), s = Math.sin(a); return [c, 0, s, 0, 0, 1, 0, 0, -s, 0, c, 0]; };
+const MZ_ = (a) => { const c = Math.cos(a), s = Math.sin(a); return [c, -s, 0, 0, s, c, 0, 0, 0, 0, 1, 0]; };
+const MS = (k) => [k, 0, 0, 0, 0, k, 0, 0, 0, 0, k, 0];
+const chain = (...ms) => ms.reduce((a, b) => mm(a, b));
+const ap = (m, p) => [m[0] * p[0] + m[1] * p[1] + m[2] * p[2] + m[3], m[4] * p[0] + m[5] * p[1] + m[6] * p[2] + m[7], m[8] * p[0] + m[9] * p[1] + m[10] * p[2] + m[11]];
+const av = (m, p) => [m[0] * p[0] + m[1] * p[1] + m[2] * p[2], m[4] * p[0] + m[5] * p[1] + m[6] * p[2], m[8] * p[0] + m[9] * p[1] + m[10] * p[2]];
+const vsub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const vdot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const vcross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const vnorm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+const vlen = (a) => Math.hypot(a[0], a[1], a[2]);
+// отражение в плоскости зеркала z = zm
+const MREF = (zm) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 2 * zm];
+
+// ---------- Камера ----------
+const CAM = { eye: [0, 3, 10], tgt: [0, 1, 0], f: 1150, roll: 0, fwd: null, right: null, up: null, cx: W / 2, cy: H / 2 };
+function setCam(eye, tgt, f, roll = 0) {
+  CAM.eye = eye; CAM.tgt = tgt; CAM.f = f; CAM.roll = roll;
+  const fwd = vnorm(vsub(tgt, eye));
+  let right = vnorm(vcross(fwd, [0, 1, 0]));
+  let up = vcross(right, fwd);
+  if (roll) { const c = Math.cos(roll), s = Math.sin(roll); const r2 = right.map((v, i) => v * c + up[i] * s), u2 = up.map((v, i) => v * c - right[i] * s); right = r2; up = u2; }
+  CAM.fwd = fwd; CAM.right = right; CAM.up = up;
+}
+function proj(p) {
+  const d = vsub(p, CAM.eye), z = vdot(d, CAM.fwd);
+  return [CAM.cx + CAM.f * vdot(d, CAM.right) / z, CAM.cy - CAM.f * vdot(d, CAM.up) / z, z];
+}
+const LIGHT = vnorm([-0.45, 1, 0.55]);
+let FOG = [185, 228, 250], FOG_NEAR = 26, FOG_FAR = 80, FOG_MAX = 0.55;
+
+// ---------- Цвет ----------
+const RGB = {};
+function rgbOf(c) { let r = RGB[c]; if (!r) { const h = c.replace("#", ""); r = RGB[c] = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; } return r; }
+function shadeStr(base, n, jit, depth, tint) {
+  const lam = Math.max(0, vdot(n, LIGHT));
+  const f = (0.5 + 0.56 * lam + (n[1] > 0.6 ? 0.04 : 0)) * (1 + jit);
+  let r = base[0] * f, g2 = base[1] * f, b = base[2] * f;
+  if (tint) { r = r * 0.8 + tint[0] * 0.2; g2 = g2 * 0.8 + tint[1] * 0.2; b = b * 0.8 + tint[2] * 0.2; }
+  const fo = FOG_MAX * clamp((depth - FOG_NEAR) / (FOG_FAR - FOG_NEAR));
+  if (fo > 0) { r = lerp(r, FOG[0], fo); g2 = lerp(g2, FOG[1], fo); b = lerp(b, FOG[2], fo); }
+  return `rgb(${Math.min(255, r) | 0},${Math.min(255, g2) | 0},${Math.min(255, b) | 0})`;
+}
+
+// ---------- Брусок ----------
+// грани: нормаль и углы TL TR BR BL (как видно снаружи)
+const FACES = [
+  ["f", [0, 0, 1], [[-1, 1, 1], [1, 1, 1], [1, -1, 1], [-1, -1, 1]]],
+  ["b", [0, 0, -1], [[1, 1, -1], [-1, 1, -1], [-1, -1, -1], [1, -1, -1]]],
+  ["r", [1, 0, 0], [[1, 1, 1], [1, 1, -1], [1, -1, -1], [1, -1, 1]]],
+  ["l", [-1, 0, 0], [[-1, 1, -1], [-1, 1, 1], [-1, -1, 1], [-1, -1, -1]]],
+  ["t", [0, 1, 0], [[-1, 1, -1], [1, 1, -1], [1, 1, 1], [-1, 1, 1]]],
+  ["d", [0, -1, 0], [[-1, -1, 1], [1, -1, 1], [1, -1, -1], [-1, -1, -1]]],
+];
+// L — список, M — матрица родителя, c — центр в его координатах, s — размеры, col — цвет, o — опции:
+//   n (дробление граней), div {грань: n}, tex {грань: fn(i,j,n)→цвет|null}, cols {грань: цвет}, skip [грани], jit, seed, img {грань: canvas}
+function box(L, M, c, s, col, o = {}) {
+  const Mc = mm(M, MT(c[0], c[1], c[2]));
+  L.push({ M: Mc, h: [s[0] / 2, s[1] / 2, s[2] / 2], col, o, c: ap(Mc, [0, 0, 0]) });
+}
+let TINT = null;
+function drawFace(g, P, n, nm, bx, depth, cellN) {
+  const o = bx.o, tex = o.tex && o.tex[nm], img = o.img && o.img[nm];
+  const col = (o.cols && o.cols[nm]) || bx.col;
+  const jitA = o.jit ?? 0.07, seed = o.seed ?? 0;
+  // основа грани (закрывает швы между клетками)
+  g.beginPath(); g.moveTo(P[0][0], P[0][1]); g.lineTo(P[1][0], P[1][1]); g.lineTo(P[2][0], P[2][1]); g.lineTo(P[3][0], P[3][1]); g.closePath();
+  const baseCol = tex ? (tex.rows ? tex.pal[tex.rows[0][0]] : tex(0, 0, cellN)) || col : col;
+  g.fillStyle = shadeStr(rgbOf(baseCol), n, 0, depth, TINT); g.fill();
+  g.strokeStyle = g.fillStyle; g.lineWidth = 1; g.stroke();
+  if (img) { // картинка на грани (аффинно по трём углам)
+    const iw = img.width, ih = img.height;
+    g.save(); g.clip();
+    g.setTransform((P[1][0] - P[0][0]) / iw, (P[1][1] - P[0][1]) / iw, (P[3][0] - P[0][0]) / ih, (P[3][1] - P[0][1]) / ih, P[0][0], P[0][1]);
+    const lam = Math.max(0, vdot(n, LIGHT)); g.globalAlpha = 1; g.drawImage(img, 0, 0);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    if (lam < 0.7) { g.fillStyle = `rgba(0,0,0,${(0.7 - lam) * 0.5})`; g.fillRect(0, 0, W, H); }
+    g.restore();
+    return;
+  }
+  if (cellN <= 1 && !tex) return;
+  let nx = cellN, ny = cellN, getC = tex ? (i, j) => tex(i, j, cellN) : null;
+  if (tex && tex.rows) { nx = tex.rows[0].length; ny = tex.rows.length; getC = (i, j) => tex.pal[tex.rows[j][i]] || null; }
+  const ax = P[0][0], ay = P[0][1], bxp = P[1][0] - ax, byp = P[1][1] - ay, dx = P[3][0] - ax, dy = P[3][1] - ay;
+  const ex = P[2][0] - P[1][0] - P[3][0] + ax, ey = P[2][1] - P[1][1] - P[3][1] + ay; // билинейная поправка
+  const pt = (u, v) => [ax + bxp * u + dx * v + ex * u * v, ay + byp * u + dy * v + ey * u * v];
+  const base = rgbOf(col);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const cc = getC ? getC(i, j) : null;
+    if (getC && !cc) continue;
+    const bc = cc ? rgbOf(cc) : base;
+    const jit = (hash3(i + seed * 7, j + seed * 13, nm.charCodeAt(0)) - 0.5) * 2 * jitA;
+    if (!cc && Math.abs(jit) < jitA * 0.35) continue; // без заметной разницы — основа уже есть
+    const a = pt(i / nx, j / ny), b = pt((i + 1) / nx, j / ny), c2 = pt((i + 1) / nx, (j + 1) / ny), d = pt(i / nx, (j + 1) / ny);
+    g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c2[0], c2[1]); g.lineTo(d[0], d[1]); g.closePath();
+    g.fillStyle = shadeStr(bc, n, jit, depth, TINT); g.fill();
+    g.strokeStyle = g.fillStyle; g.lineWidth = 0.6; g.stroke();
+  }
+}
+function drawBox(g, bx) {
+  const M = bx.M, h = bx.h, E = CAM.eye;
+  for (const [nm, n0, cs] of FACES) {
+    if (bx.o.skip && bx.o.skip.includes(nm)) continue;
+    const n = vnorm(av(M, n0));
+    const fc = ap(M, [n0[0] * h[0], n0[1] * h[1], n0[2] * h[2]]);
+    if (vdot(n, vsub(E, fc)) <= 0) continue;
+    const P = cs.map((k) => proj(ap(M, [k[0] * h[0], k[1] * h[1], k[2] * h[2]])));
+    if (P.some((p) => p[2] < 0.15)) continue;
+    const depth = vlen(vsub(fc, E));
+    let cellN = (bx.o.div && bx.o.div[nm]) || bx.o.n || 3;
+    if (!(bx.o.tex && bx.o.tex[nm])) { // меньше клеток вдали и на мелких гранях
+      const area = Math.abs((P[1][0] - P[0][0]) * (P[3][1] - P[0][1]) - (P[1][1] - P[0][1]) * (P[3][0] - P[0][0]));
+      if (area < 900) cellN = 1; else if (area < 4000) cellN = Math.min(cellN, 2);
+    }
+    drawFace(g, P, n, nm, bx, depth, cellN);
+  }
+}
+// объект = список брусков + точка для сортировки; рисуем дальние объекты раньше, внутри — дальние бруски раньше
+function drawObjects(g, objs) {
+  const E = CAM.eye;
+  const list = objs.filter((o) => o && o.boxes.length).map((o) => ({ o, d: o.at ? vlen(vsub(o.at, E)) : 0 }));
+  list.sort((a, b) => b.d - a.d);
+  for (const { o } of list) {
+    if (o.draw) { o.draw(g); continue; }
+    const bs = o.boxes.map((b) => ({ b, d: vlen(vsub(b.c, E)) + (b.o.bias || 0) }));
+    bs.sort((a, b) => b.d - a.d);
+    for (const { b } of bs) drawBox(g, b);
+  }
+}
+const OBJ = (boxes, at) => ({ boxes, at });
+
+// ---------- Земля из вокселей ----------
+// vox: Map "x,y,z" → тип; грани между соседними кубиками не рисуем
+function terrainBoxes(vox, tex) {
+  const out = [];
+  const nb = { f: [0, 0, 1], b: [0, 0, -1], r: [1, 0, 0], l: [-1, 0, 0], t: [0, 1, 0], d: [0, -1, 0] };
+  for (const [k, ty] of vox) {
+    const [x, y, z] = k.split(",").map(Number);
+    const skip = Object.keys(nb).filter((f) => vox.has(`${x + nb[f][0]},${y + nb[f][1]},${z + nb[f][2]}`));
+    if (skip.length === 6) continue;
+    skip.push("d");
+    const T = tex[ty];
+    box(out, MI(), [x + 0.5, y + 0.5, z + 0.5], [1, 1, 1], T.col, { n: 4, tex: T.tex, skip, seed: (x * 31 + z * 17 + y * 5) & 1023, jit: T.jit ?? 0.08 });
+  }
+  return out;
+}
+// землю рисуем гранями, отсортированными по глубине (кубики одинаковые, так точнее)
+function drawTerrain(g, boxes) {
+  const E = CAM.eye;
+  const bs = boxes.map((b) => ({ b, d: vlen(vsub(b.c, E)) }));
+  bs.sort((a, b) => b.d - a.d);
+  for (const { b } of bs) drawBox(g, b);
+}
+// тень на земле (прямоугольник, сжимается в прыжке)
+function groundShadow(g, x, z, sx, sz, a, y = 0.02) {
+  const p = [[x - sx, y, z - sz], [x + sx, y, z - sz], [x + sx, y, z + sz], [x - sx, y, z + sz]].map(proj);
+  if (p.some((q) => q[2] < 0.2)) return;
+  g.fillStyle = `rgba(20,45,10,${a})`; g.beginPath(); p.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath(); g.fill();
+}
+// точка мира → экран и масштаб (для значков над головами)
+function screenAt(p) { const q = proj(p); return { x: q[0], y: q[1], k: CAM.f / q[2], ok: q[2] > 0.3 }; }
+
+// ---------- Герои из брусков. Локально: лицо смотрит в +z, рост от земли (y=0) вверх ----------
+// Пиксельные рожицы — строки символов; палитра у каждого героя своя.
+const MF = "#8f5730", MSK = "#f1c79a", MSK2 = "#dda678";
+const MPAL = { F: MF, S: MSK, s: MSK2, B: "#3a2312", W: "#ffffff", K: "#161010", M: "#3a1a10", R: "#ef6f8e", r: "#ff9fb4", T: "#fffbe8" };
+const MHEAD = {
+  neutral: ["FFFFFFFFFF", "FFFFSSFFFF", "FSBBSSBBSF", "FSWKSSKWSF", "FSSSSSSSSF", "FSSSssSSSF", "FSSSSSSSSF", "SSSSSSSSSS", "SSSSSSSSSS", "SSSSSSSSSS"],
+  wide: ["FFFFFFFFFF", "FBBFSSFBBF", "FSSSSSSSSF", "FWKSSSSKWF", "FWWSSSSWWF", "FSSSssSSSF", "FSSSSSSSSF", "SSSSSSSSSS", "SSSSSSSSSS", "SSSSSSSSSS"],
+  grimace: ["FFFFFFFFFF", "FFFFSSFBBF", "FBBSSSSSSF", "FSKKSSWKSF", "FSSSSSWWSF", "FSSSssSSSF", "FSSSSSSSSF", "SSSSSSSSSS", "SSSSSSSSSS", "SSSSSSSSSS"],
+  grimace2: ["FFFFFFFFFF", "FBBFSSFFFF", "FSSSSSSBBF", "FSKWSSKKSF", "FSWWSSSSSF", "FSSSssSSSF", "FSSSSSSSSF", "SSSSSSSSSS", "SSSSSSSSSS", "SSSSSSSSSS"],
+  laugh: ["FFFFFFFFFF", "FFFFSSFFFF", "FSSKSSKSSF", "FSKSKKSKSF", "FSSSSSSSSF", "FSSSssSSSF", "FSSSSSSSSF", "SSSSSSSSSS", "SSSSSSSSSS", "SSSSSSSSSS"],
+  sad: ["FFFFFFFFFF", "FFFFSSFFFF", "FSSBSSBSSF", "FSKKSSKKSF", "FSSSSSSSSF", "FSSSssSSSF", "FSSSSSSSSF", "SSSSSSSSSS", "SSSSSSSSSS", "SSSSSSSSSS"],
+  smug: ["FFFFFFFFFF", "FFFFSSFFFF", "FSBBSSBBSF", "FSKKSSKKSF", "FSSSSSSSSF", "FSSSssSSSF", "FSSSSSSSSF", "SSSSSSSSSS", "SSSSSSSSSS", "SSSSSSSSSS"],
+  side: ["FFFFFFFFFF", "FFFFSSFFFF", "FSBBSSBBSF", "FSWKSSWKSF", "FSSSSSSSSF", "FSSSssSSSF", "FSSSSSSSSF", "SSSSSSSSSS", "SSSSSSSSSS", "SSSSSSSSSS"],
+  up: ["FFFFFFFFFF", "FFFFSSFFFF", "FSBBSSBBSF", "FSKWSSWKSF", "FSWWSSWWSF", "FSSSssSSSF", "FSSSSSSSSF", "SSSSSSSSSS", "SSSSSSSSSS", "SSSSSSSSSS"],
+};
+const MMOUTH = {
+  smile: ["SSSKSKSS", "SSSSSSSS", "SMSSSSMS", "SSMMMMSS"],
+  tongue: ["SSSKSKSS", "SMTTTTMS", "SMMMMMMS", "SSMRRMSS"],
+  laugh: ["SSSKSKSS", "SMMMMMMS", "SMMRRMMS", "SSMMMMSS"],
+  o: ["SSSKSKSS", "SSSSSSSS", "SSSMMSSS", "SSSMMSSS"],
+  smug: ["SSSKSKSS", "SSSSSSSS", "SSSSSSMS", "SSMMMMSS"],
+  frown: ["SSSKSKSS", "SSSSSSSS", "SSMMMMSS", "SMSSSSMS"],
+  small: ["SSSKSKSS", "SSSSSSSS", "SSSMMSSS", "SSSSSSSS"],
+  wide: ["SSSKSKSS", "MTTTTTTM", "MMMMMMMM", "SMMRRMMS"],
+};
+const FACE = {
+  neutral: ["neutral", "smile"], surprised: ["wide", "o"], grimace: ["grimace", "tongue"], grimace2: ["grimace2", "wide"], laugh: ["laugh", "laugh"],
+  sad: ["sad", "frown"], proud: ["smug", "smug"], whisper: ["side", "small"], count: ["up", "small"], tongue: ["laugh", "tongue"],
+};
+const pix = (rows, pal) => ({ rows, pal });
+const limbTex = (furC, skinC) => (i, j, n) => (j === n - 1 ? skinC : furC);
+// Мартышка. p: {x,z,ry,lift,lean,legR,legL,armR:[rx,rz],armL,head:[rx,ry,rz],tail,face,bow}
+function monkeyBoxes(p, Mroot) {
+  const L = [];
+  const R = chain(Mroot || MI(), MT(p.x, p.lift || 0, p.z), MY_(p.ry || 0), MT(0, 0.48, 0), MX_(p.lean || 0), MZ_(p.tilt || 0), MT(0, -0.48, 0));
+  const lt = limbTex(MF, MSK);
+  const leg = (sx, a, lz) => {
+    const P = chain(R, MT(sx * 0.16, 0.48, 0), MZ_((lz || 0) * sx), MX_(a));
+    box(L, P, [0, -0.21, 0], [0.22, 0.42, 0.22], MF, { n: 3, tex: { f: lt, b: lt, l: lt, r: lt }, cols: { d: MSK } });
+    box(L, P, [0, -0.45, 0.07], [0.24, 0.07, 0.36], MSK, { n: 2, bias: -0.02 });
+  };
+  leg(-1, p.legR || 0, p.legRz); leg(1, p.legL || 0, p.legLz);
+  box(L, R, [0, 0.84, 0], [0.62, 0.74, 0.44], MF, { n: 4, tex: { f: (i, j) => (i > 0 && i < 3 && j > 0 ? MSK : MF) } });
+  // хвост из звеньев
+  let tp = chain(R, MT(0, 0.6, -0.22)); const tw = p.tail || 0;
+  for (let k = 0; k < 7; k++) { tp = chain(tp, MX_(k < 2 ? -0.25 : 0.5 + 0.12 * tw), MZ_(0.12 * tw), MT(0, 0.02, -0.15)); box(L, tp, [0, 0, 0], [0.13, 0.13, 0.16], MF, { n: 1, seed: k }); }
+  const arm = (sx, a) => {
+    const P = chain(R, MT(sx * 0.41, 1.12, 0), MZ_((a[1] || 0) * sx), MX_(a[0] || 0));
+    box(L, P, [0, -0.34, 0], [0.2, 0.7, 0.2], MF, { n: 3, tex: { f: lt, b: lt, l: lt, r: lt }, cols: { d: MSK } });
+  };
+  arm(-1, p.armR || [0, 0.15]); arm(1, p.armL || [0, 0.15]);
+  const h = p.head || [0, 0, 0];
+  const Hd = chain(R, MT(0, 1.6, 0), MY_(h[1]), MX_(h[0]), MZ_(h[2]));
+  const fc = FACE[p.face || "neutral"];
+  box(L, Hd, [0, 0, 0], [0.92, 0.86, 0.8], MF, { n: 4, tex: { f: pix(MHEAD[fc[0]], MPAL) } });
+  box(L, Hd, [0, -0.2, 0.46], [0.56, 0.36, 0.14], MSK, { tex: { f: pix(MMOUTH[fc[1]], MPAL) }, cols: { t: MSK, d: MSK2 } });
+  box(L, Hd, [-0.53, 0.02, 0], [0.14, 0.34, 0.28], MSK2, { n: 2, cols: { l: MSK, r: MSK } });
+  box(L, Hd, [0.53, 0.02, 0], [0.14, 0.34, 0.28], MSK2, { n: 2, cols: { l: MSK, r: MSK } });
+  box(L, Hd, [0, 0.5, -0.05], [0.3, 0.16, 0.3], MF, { n: 1 });
+  if (p.bow) { box(L, Hd, [-0.2, 0.52, 0.1], [0.22, 0.2, 0.1], p.bow, { n: 1 }); box(L, Hd, [0.2, 0.52, 0.1], [0.22, 0.2, 0.1], p.bow, { n: 1 }); box(L, Hd, [0, 0.52, 0.12], [0.1, 0.12, 0.12], "#ffffff", { n: 1 }); }
+  return L;
+}
+// голова-портрет кумушки (без тела)
+function gossipHead(L, M, face, bow, fur) {
+  const fc = FACE[face];
+  const pal = { ...MPAL, F: fur };
+  box(L, M, [0, 0, 0], [0.92, 0.86, 0.8], fur, { n: 3, tex: { f: pix(MHEAD[fc[0]], pal) } });
+  box(L, M, [0, -0.2, 0.46], [0.56, 0.36, 0.14], MSK, { tex: { f: pix(MMOUTH[fc[1]], pal) } });
+  box(L, M, [-0.53, 0.02, 0], [0.14, 0.34, 0.28], MSK2, { n: 1 });
+  box(L, M, [0.53, 0.02, 0], [0.14, 0.34, 0.28], MSK2, { n: 1 });
+  box(L, M, [-0.22, 0.52, 0.1], [0.24, 0.2, 0.12], bow, { n: 1 }); box(L, M, [0.22, 0.52, 0.1], [0.24, 0.2, 0.12], bow, { n: 1 }); box(L, M, [0, 0.52, 0.13], [0.12, 0.13, 0.13], "#ffffff", { n: 1 });
+}
+// Мишка. p: {x,z,ry,lean,armR,armL,head,face,legR,legL}
+const BF = "#6d4427", BM = "#c99d6c";
+const BPAL = { B: BF, D: "#3b2414", K: "#141010", W: "#ffffff", L: BM, M: "#4a2a18", m: "#a8784c" };
+const BHEAD = {
+  neutral: ["BBBBBBBBBB", "BBBBBBBBBB", "BDDBBBBDDB", "BBKBBBBKBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB"],
+  skeptic: ["BBBBBBBBBB", "BBBBBBBDDB", "BDDBBBBBBB", "BBKBBBBKBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB"],
+  surprised: ["BBBBBBBBBB", "BDDBBBBDDB", "BBBBBBBBBB", "BWKBBBBKWB", "BWWBBBBWWB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB"],
+  wise: ["BBBBBBBBBB", "BBBBBBBBBB", "BDDBBBBDDB", "BKKBBBBKKB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB"],
+  tired: ["BBBBBBBBBB", "BBBBBBBBBB", "BBDDBBDDBB", "BKKBBBBKKB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB", "BBBBBBBBBB"],
+};
+const BMOUTH = {
+  flat: ["LLKKLL", "LLKKLL", "LLLLLL", "LMMMML"],
+  smile: ["LLKKLL", "LLKKLL", "MLLLLM", "LMMMML"],
+  o: ["LLKKLL", "LLKKLL", "LLMMLL", "LLMMLL"],
+  frown: ["LLKKLL", "LLKKLL", "LMMMML", "MLLLLM"],
+};
+const BFACE = { neutral: ["neutral", "flat"], skeptic: ["skeptic", "flat"], surprised: ["surprised", "o"], wise: ["wise", "smile"], tired: ["tired", "frown"] };
+function bearBoxes(p, Mroot) {
+  const L = [];
+  const M = chain(Mroot || MI(), MT(p.x, p.lift || 0, p.z), MY_(p.ry || 0), MT(0, 0.68, 0), MX_(p.lean || 0), MT(0, -0.68, 0));
+  const legM = (sx, a) => chain(M, MT(sx * 0.32, 0.68, 0), MX_(a || 0));
+  [[-1, p.legR], [1, p.legL]].forEach(([sx, a]) => { const P = legM(sx, a); box(L, P, [0, -0.32, 0], [0.42, 0.64, 0.46], BF, { n: 3 }); box(L, P, [0, -0.64, 0.08], [0.46, 0.09, 0.6], "#4e301b", { n: 2, bias: -0.02 }); });
+  box(L, M, [0, 1.3, 0], [1.16, 1.26, 0.82], BF, { n: 5, tex: { f: (i, j) => (i >= 1 && i <= 3 && j >= 1 ? BM : BF) } });
+  const arm = (sx, a) => { const P = chain(M, MT(sx * 0.72, 1.8, 0), MZ_((a[1] || 0) * sx), MX_(a[0] || 0)); box(L, P, [0, -0.44, 0], [0.36, 0.92, 0.38], BF, { n: 3, cols: { d: BM }, tex: { f: limbTex(BF, BM), b: limbTex(BF, BM), l: limbTex(BF, BM), r: limbTex(BF, BM) } }); };
+  arm(-1, p.armR || [0, 0.08]); arm(1, p.armL || [0, 0.08]);
+  const h = p.head || [0, 0, 0];
+  const Hd = chain(M, MT(0, 2.31, 0.02), MY_(h[1]), MX_(h[0]), MZ_(h[2]));
+  const fc = BFACE[p.face || "neutral"];
+  box(L, Hd, [0, 0.04, 0], [0.98, 0.9, 0.86], BF, { n: 4, tex: { f: pix(BHEAD[fc[0]], BPAL) } });
+  box(L, Hd, [0, -0.18, 0.5], [0.52, 0.36, 0.2], BM, { tex: { f: pix(BMOUTH[fc[1]], BPAL) } });
+  box(L, Hd, [-0.4, 0.56, 0], [0.26, 0.22, 0.16], BF, { n: 1, cols: { f: BM } });
+  box(L, Hd, [0.4, 0.56, 0], [0.26, 0.22, 0.16], BF, { n: 1, cols: { f: BM } });
+  return L;
+}
+// Человечки деревни. p: {x,z,ry,armR,armL,legR,legL,head,face,c:{shirt,pants,hair,hat,beard}}
+const HPAL = { S: "#efc39b", s: "#d9a57b", K: "#161010", W: "#ffffff", H: "#5a3a20", M: "#7a3020", U: "#3b2414", Y: "#e8e0c8" };
+const HHEAD = {
+  neutral: ["HHHHHHHH", "HSSSSSSH", "SUUSSUUS", "SKWSSWKS", "SSSssSSS", "SSSSSSSS", "SSMMMMSS", "SSSSSSSS"],
+  klim: ["HHHHHHHH", "HSSSSSSH", "SUUSSUUS", "SKWSSWKS", "SSSssSSS", "SUUUUUUS", "SUSMMSUS", "SSSSSSSS"],
+  klimSide: ["HHHHHHHH", "HSSSSSSH", "SSUUSSUU", "SSWKSSWK", "SSSssSSS", "SUUUUUUS", "SUSSSSUS", "SSSMMSSS"],
+  klimSmug: ["HHHHHHHH", "HSSSSSSH", "SUUSSUUS", "SKKSSKKS", "SSSssSSS", "SUUUUUUS", "SUSSMMUS", "SSSSSSSS"],
+  puzzled: ["HHHHHHHH", "HSUSSSSH", "SSSSSUUS", "SWKSSWKS", "SWWSSWWS", "SSSssSSS", "SSSMMSSS", "SSSSSSSS"],
+  reader: ["HHHHHHHH", "HSSSSSSH", "SUUSSUUS", "SKKSSKKS", "SSSssSSS", "SSSSSSSS", "SSMMMMSS", "SSMMMMSS"],
+  gossip: ["HHHHHHHH", "HSSSSSSH", "SUUSSUUS", "SWKSSWKS", "SSSssSSS", "SSSSSSSS", "SSSMMSSS", "SSSSSSSS"],
+};
+function humanBoxes(p, Mroot) {
+  const L = [], c = p.c;
+  const R = chain(Mroot || MI(), MT(p.x, p.lift || 0, p.z), MY_(p.ry || 0));
+  const leg = (sx, a) => { const P = chain(R, MT(sx * 0.17, 0.7, 0), MX_(a || 0)); box(L, P, [0, -0.33, 0], [0.26, 0.66, 0.28], c.pants, { n: 2 }); box(L, P, [0, -0.66, 0.05], [0.28, 0.08, 0.38], "#2a1a10", { n: 1, bias: -0.02 }); };
+  leg(-1, p.legR); leg(1, p.legL);
+  box(L, R, [0, 1.12, 0], [0.62, 0.86, 0.38], c.shirt, { n: 3, tex: { f: (i, j) => (i === 1 && j < 2 ? c.trim || c.shirt : j === 2 ? c.belt || c.shirt : c.shirt) } });
+  const arm = (sx, a) => { const P = chain(R, MT(sx * 0.41, 1.5, 0), MZ_((a[1] || 0) * sx), MX_(a[0] || 0)); box(L, P, [0, -0.36, 0], [0.2, 0.74, 0.22], c.shirt, { n: 3, tex: { f: limbTex(c.shirt, HPAL.S), b: limbTex(c.shirt, HPAL.S), l: limbTex(c.shirt, HPAL.S), r: limbTex(c.shirt, HPAL.S) }, cols: { d: HPAL.S } }); };
+  arm(-1, p.armR || [0.25, 0.25]); arm(1, p.armL || [-0.25, 0.25]);
+  const h = p.head || [0, 0, 0];
+  const Hd = chain(R, MT(0, 1.86, 0), MY_(h[1]), MX_(h[0]), MZ_(h[2]));
+  const pal = { ...HPAL, H: c.hair, U: c.beard || "#3b2414" };
+  const side = (i, j, n) => (j < n * 0.45 ? c.hair : HPAL.S), back = (i, j, n) => (j < n * 0.8 ? c.hair : HPAL.S);
+  box(L, Hd, [0, 0, 0], [0.68, 0.68, 0.64], HPAL.S, { n: 4, tex: { f: pix(HHEAD[p.face || "neutral"], pal), l: side, r: side, b: back }, cols: { t: c.hair } });
+  if (c.hat) { box(L, Hd, [0, 0.4, 0], [0.74, 0.14, 0.7], c.hat, { n: 2 }); box(L, Hd, [0, 0.55, 0], [0.5, 0.2, 0.5], c.hat, { n: 1 }); }
+  else box(L, Hd, [0, 0.38, -0.02], [0.72, 0.1, 0.68], c.hair, { n: 2 });
+  return L;
+}
+const PEOPLE = {
+  klim: { shirt: "#c0392b", trim: "#f1c40f", belt: "#f1c40f", pants: "#3b2c25", hair: "#4a2e18", beard: "#3a2412", hat: "#7a1f18" },
+  petr: { shirt: "#2f6fc0", trim: "#cfe3ff", belt: "#1d3f73", pants: "#3a3a48", hair: "#d8b25a" },
+  reader: { shirt: "#3e9a4a", trim: "#d8f0c0", belt: "#24602c", pants: "#4a3a2a", hair: "#6a4426", hat: "#2a2a2a" },
+  v1: { shirt: "#e07b39", pants: "#4b3a2c", hair: "#2e2218" },
+  v2: { shirt: "#8e5bb5", pants: "#3a3046", hair: "#a0522d" },
+  v3: { shirt: "#d4b13a", pants: "#4a3d22", hair: "#1e1a16", hat: "#5b8c3a" },
+};
+
+// ---------- Миры: полянка с зеркалом и деревня ----------
+const GT = "#6cc04a", GS = "#8a5a2e";
+const grassSide = (i, j) => (j === 0 ? "#5fae3e" : hash3(i, j, 77) < 0.15 ? "#7d7d7d" : GS);
+const grassTop = (i, j) => { const h = hash3(i, j, 31); return h < 0.08 ? "#8fd65c" : h > 0.93 ? "#4f9a35" : GT; };
+const pathTop = (i, j) => { const h = hash3(i, j, 41); return h < 0.15 ? "#b89a66" : h > 0.9 ? "#9c7d4c" : "#c9ab74"; };
+const stoneTop = (i, j) => { const h = hash3(i, j, 51); return h < 0.2 ? "#8f8f8f" : h > 0.85 ? "#6e6e6e" : "#a3a3a3"; };
+const TER = {
+  g: { col: GS, tex: { t: grassTop, f: grassSide, b: grassSide, l: grassSide, r: grassSide } },
+  p: { col: "#9c7d4c", tex: { t: pathTop, f: grassSide, b: grassSide, l: grassSide, r: grassSide } },
+  s: { col: "#8a8a8a", tex: { t: stoneTop, f: stoneTop, b: stoneTop, l: stoneTop, r: stoneTop } },
+};
+// ---- полянка ----
+const ZM = -1.5, MIR = { x0: -1.65, x1: 1.65, y0: 0.35, y1: 4.35 };
+const CLEAR = (() => {
+  const vox = new Map();
+  for (let x = -14; x <= 13; x++) for (let z = -13; z <= 7; z++) vox.set(`${x},-1,${z}`, "g");
+  for (let x = -14; x <= 13; x++) for (let z = -13; z <= -11; z++) { if (hash3(x, z, 5) < 0.6 || z === -13) vox.set(`${x},0,${z}`, "g"); if (z === -13 && hash3(x, 1, 9) < 0.55) vox.set(`${x},1,${z}`, "g"); }
+  return { terrain: terrainBoxes(vox, TER) };
+})();
+function treeObj(x, z, h, kind = 0) {
+  const L = [];
+  for (let y = 0; y < h; y++) box(L, MI(), [x, y + 0.5, z], [0.8, 1, 0.8], "#6b4423", { n: 3, cols: { t: "#8a6236" }, seed: y * 7 + (x | 0) });
+  const cs = [["#3f9b3a", "#4caf50", "#358a30"], ["#2f8a45", "#3fa055", "#277a3b"]][kind];
+  for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) for (let dy = 0; dy < 2; dy++) {
+    if (dy === 1 && Math.abs(dx) + Math.abs(dz) > 1) continue;
+    box(L, MI(), [x + dx, h + dy + 0.5, z + dz], [1, 1, 1], cs[(dx + dz + 3) % 3], { n: 4, jit: 0.12, seed: dx * 5 + dz * 3 + dy });
+  }
+  return OBJ(L, [x, h * 0.6, z]);
+}
+const CLEAR_TREES = [[4.0, -2.8, 3, 1], [-7.5, -7, 4, 0], [5.5, -8, 5, 1], [-2.5, -9.5, 5, 0], [9, -3, 4, 0], [-10.5, -2, 4, 1], [-11, 3.5, 3, 0], [11, 4, 4, 1], [2, -12, 4, 1], [-5, -11.5, 4, 1]].map((a) => treeObj(...a));
+const mirrorFrame = (() => {
+  const L = [], gold = "#e2b03a", g2 = "#f4cf5c", M = MI(), { x0, x1, y0, y1 } = MIR;
+  box(L, M, [x0 - 0.2, (y0 + y1) / 2, ZM], [0.4, y1 - y0 + 0.4, 0.36], gold, { n: 4, cols: { f: g2 } });
+  box(L, M, [x1 + 0.2, (y0 + y1) / 2, ZM], [0.4, y1 - y0 + 0.4, 0.36], gold, { n: 4, cols: { f: g2 } });
+  box(L, M, [(x0 + x1) / 2, y1 + 0.2, ZM], [x1 - x0 + 0.8, 0.4, 0.36], gold, { n: 6, cols: { f: g2 } });
+  box(L, M, [(x0 + x1) / 2, y0 - 0.15, ZM], [x1 - x0, 0.3, 0.36], gold, { n: 6, cols: { f: g2 } });
+  box(L, M, [(x0 + x1) / 2, y1 + 0.6, ZM], [1.0, 0.45, 0.3], "#e9443a", { n: 3 });
+  box(L, M, [(x0 + x1) / 2, y1 + 0.95, ZM], [0.4, 0.3, 0.26], g2, { n: 2 });
+  box(L, M, [x0 - 0.2, 0.1, ZM + 0.3], [0.5, 0.2, 0.9], gold, { n: 3 });
+  box(L, M, [x1 + 0.2, 0.1, ZM + 0.3], [0.5, 0.2, 0.9], gold, { n: 3 });
+  return L;
+})();
+// отражённая полоска земли перед зеркалом
+const MIRROR_GROUND = (() => { const L = []; for (let x = -6; x <= 5; x++) for (let z = -1; z <= 6; z++) box(L, MREF(ZM), [x + 0.5, -0.5, z + 0.5], [1, 1, 1], GS, { n: 3, tex: { t: grassTop }, skip: ["f", "b", "l", "r", "d"], seed: (x * 31 + z * 17) & 1023 }); return L; })();
+// зеркало: рама + стекло с отражением; refl() возвращает объекты для отражения (уже отражённые)
+function mirrorObj(dropY, refl) {
+  const M = MT(0, dropY, 0);
+  const frame = mirrorFrame.map((b) => ({ ...b, M: mm(M, b.M), c: ap(M, b.c) }));
+  const o = OBJ(frame, [0, 2.3 + dropY, ZM]);
+  o.draw = (g) => {
+    const E = CAM.eye;
+    const bs = frame.map((b) => ({ b, d: vlen(vsub(b.c, E)) })).sort((a, b) => b.d - a.d);
+    for (const { b } of bs) drawBox(g, b);
+    if (E[2] <= ZM + 0.2) return;
+    const gz = ZM + 0.19, { x0, x1, y0, y1 } = MIR;
+    const q = [[x0, y1 + dropY, gz], [x1, y1 + dropY, gz], [x1, y0 + dropY, gz], [x0, y0 + dropY, gz]].map(proj);
+    if (q.some((p) => p[2] < 0.2)) return;
+    g.save(); g.beginPath(); q.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.clip();
+    const gr = g.createLinearGradient(q[0][0], q[0][1], q[2][0], q[2][1]); gr.addColorStop(0, "#a9dcf5"); gr.addColorStop(1, "#d8f1fb"); g.fillStyle = gr; g.fill();
+    if (dropY < 0.05 && refl) {
+      TINT = [160, 210, 240];
+      const gb = MIRROR_GROUND.map((b) => ({ b, d: vlen(vsub(b.c, E)) })).sort((a, b) => b.d - a.d); for (const { b } of gb) drawBox(g, b);
+      drawObjects(g, refl());
+      TINT = null;
+    }
+    g.globalAlpha = 0.32; g.fillStyle = "#ffffff";
+    const sheen = (a, b, w) => { const p = [[a, y1 + dropY, gz], [a + w, y1 + dropY, gz], [b + w, y0 + dropY, gz], [b, y0 + dropY, gz]].map(proj); g.beginPath(); p.forEach((pp, i) => (i ? g.lineTo(pp[0], pp[1]) : g.moveTo(pp[0], pp[1]))); g.fill(); };
+    sheen(x0 + 0.4, x0 - 0.6, 0.35); sheen(x0 + 1.1, x0 + 0.1, 0.14);
+    g.globalAlpha = 1; g.restore();
+  };
+  return o;
+}
+// ---- деревня ----
+const VIL = (() => {
+  const vox = new Map();
+  for (let x = -16; x <= 16; x++) for (let z = -14; z <= 8; z++) {
+    const path = (Math.abs(z - 1) <= 1 && x > -14) || (Math.abs(x) <= 1 && z < 1) || (x >= -6 && x <= 5 && z >= -6 && z <= 0);
+    vox.set(`${x},-1,${z}`, path ? (x >= -6 && x <= 5 && z >= -6 && z <= 0 ? "s" : "p") : "g");
+  }
+  return { terrain: terrainBoxes(vox, TER) };
+})();
+function logWall(i, j) { return j % 2 ? "#8b5a2b" : "#7a4d24"; }
+function houseObj(x, z, w, d, h, roof, door = "f", ry = 0) {
+  const L = [], M = chain(MT(x, 0, z), MY_(ry));
+  box(L, M, [0, h / 2, 0], [w, h, d], "#8b5a2b", { n: 6, tex: { f: logWall, b: logWall, l: logWall, r: logWall } });
+  // окна и дверь
+  box(L, M, [-w * 0.28, h * 0.55, d / 2 + 0.03], [0.7, 0.7, 0.08], "#ffe9a0", { n: 2, tex: { f: (i, j) => (i === 1 || j === 1 ? "#5a3a1a" : "#ffe58a") }, div: { f: 3 } });
+  box(L, M, [w * 0.28, h * 0.38, d / 2 + 0.03], [0.8, 1.5, 0.08], "#5a3a1a", { n: 2 });
+  for (let k = 0; k < 4; k++) box(L, M, [0, h + 0.25 + k * 0.42, 0], [w + 0.4 - k * (w / 4), 0.42, d + 0.4], roof, { n: 4, jit: 0.1, seed: k });
+  box(L, M, [w * 0.25, h + 1.6, -d * 0.2], [0.45, 1.2, 0.45], "#8f8f8f", { n: 2 });
+  return OBJ(L, [x, h * 0.6, z]);
+}
+// вывески и свитки: текст на холсте → картинка на грани
+function signCanvas(txt, w, h, bg, fg, size, border = "#5a3a1a") {
+  const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d");
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  for (let k = 0; k < 300; k++) { g.fillStyle = hash(k) < 0.5 ? "rgba(0,0,0,0.05)" : "rgba(255,255,255,0.06)"; g.fillRect(hash(k * 3.1) * w, hash(k * 7.3) * h, 6, 6); }
+  g.strokeStyle = border; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
+  g.fillStyle = fg; g.font = `${size}px AB`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, w / 2, h / 2 + size * 0.04);
+  return c;
+}
+let SIGNS = null;
+function makeSigns() {
+  SIGNS = {
+    satira: signCanvas("САТИРА", 512, 200, "#f3e3b8", "#7a2a14", 104),
+    vchera: signCanvas("ВЧЕРА", 400, 140, "#2b1b3e", "#ffd34d", 88, "#ffb627"),
+    vzyatki: signCanvas("ПРО ВЗЯТКИ", 512, 180, "#fbf3dc", "#2a1a10", 70, "#c9a66b"),
+  };
+}
+function boardObj(x, z) {
+  const L = [];
+  box(L, MI(), [x - 1.65, 1.45, z - 0.05], [0.25, 2.9, 0.25], "#6b4423", { n: 2 }); box(L, MI(), [x + 1.65, 1.45, z - 0.05], [0.25, 2.9, 0.25], "#6b4423", { n: 2 });
+  box(L, MI(), [x, 2.7, z], [3.0, 1.2, 0.18], "#f3e3b8", { n: 1, img: { f: SIGNS.satira } });
+  box(L, MI(), [x, 3.42, z], [3.7, 0.22, 0.4], "#8a5a2e", { n: 2 });
+  return OBJ(L, [x, 1.5, z]);
+}
+function tableObj(x, z) {
+  const L = [];
+  box(L, MI(), [x, 0.82, z], [2.2, 0.14, 1.1], "#9c6a3a", { n: 4 });
+  [[-0.95, -0.42], [0.95, -0.42], [-0.95, 0.42], [0.95, 0.42]].forEach(([dx, dz]) => box(L, MI(), [x + dx, 0.38, z + dz], [0.14, 0.76, 0.14], "#6b4423", { n: 1 }));
+  box(L, MI(), [x + 0.5, 0.93, z + 0.1], [0.5, 0.08, 0.36], "#f6f0dc", { n: 1 }); // бумаги
+  box(L, MI(), [x - 0.6, 0.96, z - 0.1], [0.16, 0.16, 0.16], "#2a2a2a", { n: 1 }); // чернильница
+  return OBJ(L, [x, 0.6, z]);
+}
+function fenceObj(x0, x1, z) { const L = []; for (let x = x0; x <= x1; x += 1) box(L, MI(), [x, 0.5, z], [0.16, 1, 0.16], "#9c7046", { n: 1 }); box(L, MI(), [(x0 + x1) / 2, 0.7, z], [x1 - x0, 0.12, 0.1], "#8a6038", { n: 2 }); box(L, MI(), [(x0 + x1) / 2, 0.35, z], [x1 - x0, 0.12, 0.1], "#8a6038", { n: 2 }); return OBJ(L, [(x0 + x1) / 2, 0.5, z]); }
+// мешочек с монетами
+function bagBoxes(L, M) { box(L, M, [0, 0.16, 0], [0.34, 0.32, 0.3], "#c8a060", { n: 2 }); box(L, M, [0, 0.36, 0], [0.16, 0.1, 0.14], "#a07840", { n: 1 }); box(L, M, [0, 0.16, 0.16], [0.16, 0.16, 0.02], "#f1c40f", { n: 1 }); }
+
+// ---------- Небо и дальние холмы (2D, с параллаксом по повороту камеры) ----------
+function sky(g, mood) {
+  const top = mood > 0 ? mixC("#4fb3f2", "#3b2a6e", mood) : "#4fb3f2", bot = mood > 0 ? mixC("#bfe8ff", "#f0956a", mood) : "#bfe8ff";
+  const gr = g.createLinearGradient(0, 0, 0, H * 0.75); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const yaw = Math.atan2(CAM.fwd[0], -CAM.fwd[2]), pitch = Math.asin(clamp(CAM.fwd[1], -1, 1));
+  const ox = -yaw * 1100, oy = pitch * 900;
+  // солнце
+  const sx = 1560 + ox * 0.9, sy = 90 + oy;
+  g.fillStyle = mood > 0.5 ? "#ffcf7a" : "#fff6b0"; g.fillRect(sx, sy, 120, 120); g.fillStyle = mood > 0.5 ? "#ff9a4a" : "#ffe36a"; g.fillRect(sx + 15, sy + 15, 90, 90);
+  const cloud = (x, y, s) => { x = ((x + ox * 0.6) % 2600 + 2600) % 2600 - 350; y += oy * 0.8; g.fillStyle = "rgba(255,255,255,0.95)"; [[0, 1, 6, 1], [1, 0, 3, 1], [4, 0.5, 3, 1]].forEach((b) => g.fillRect(x + b[0] * s, y + b[1] * s, b[2] * s, b[3] * s)); g.fillStyle = "rgba(210,230,245,0.9)"; g.fillRect(x, y + 2 * s, 6 * s, s * 0.35); };
+  cloud(150, 140, 34); cloud(820, 70, 28); cloud(1250, 210, 22); cloud(1900, 120, 30);
+  const hy = H * 0.5 + oy * 1.0;
+  g.fillStyle = mood > 0.5 ? "#6a7fa0" : "#7cc6a0";
+  for (let x = -48; x < W + 48; x += 48) { const wx = Math.floor((x - ox * 0.35) / 48); const h = 60 + ((Math.sin(wx * 0.29) + 1) * 55 | 0) + ((hash(wx) * 3) | 0) * 16; g.fillRect(x - (((-ox * 0.35) % 48) + 48) % 48, hy - h, 48, h + 900); }
+  g.fillStyle = mood > 0.5 ? "#55698a" : "#5daf85";
+  for (let x = -40; x < W + 40; x += 40) { const wx = Math.floor((x - ox * 0.5) / 40); const h = 30 + ((Math.sin(wx * 0.36 + 2) + 1) * 40 | 0) + ((hash(wx + 50) * 3) | 0) * 12; g.fillRect(x - (((-ox * 0.5) % 40) + 40) % 40, hy + 40 - h, 40, h + 900); }
+}
+function mixC(a, b, u) { const A = rgbOf(a), B = rgbOf(b); return `rgb(${lerp(A[0], B[0], u) | 0},${lerp(A[1], B[1], u) | 0},${lerp(A[2], B[2], u) | 0})`; }
+
+// ---------- Интерфейс: блочное название, окно диалога, значки над головами ----------
+const FONT = (px) => `${px}px AB`;
+// блочные буквы: торец (сдвиги без размытия), контур, лицо; в покое — целые координаты
+function blockText(g, txt, x, y, size, front = "#ffe14d", side = "#b26b12", outline = "#3a1d05", depth = 0.13) {
+  g.font = FONT(size); g.textBaseline = "alphabetic"; g.lineJoin = "round";
+  const dpx = Math.round(size * depth);
+  for (let d = dpx; d > 0; d--) { g.fillStyle = side; g.fillText(txt, x + Math.round(d * 0.7), y + d); }
+  g.lineWidth = Math.max(4, size * 0.1); g.strokeStyle = outline; g.strokeText(txt, x, y);
+  g.fillStyle = front; g.fillText(txt, x, y);
+}
+// название: буквы падают сверху по одной и подпрыгивают; out — улетают вверх
+function drawTitle(g, t, tIn, tOut, opt = {}) {
+  if (t < tIn || t > tOut + 1.2) return;
+  const size = opt.size || 112, x0 = opt.x ?? 70, y0 = opt.y ?? 158, gap = Math.round(size * 1.02);
+  const rows = [["ЗЕРКАЛО", 0], ["И ОБЕЗЬЯНА", 1]];
+  let k = 0;
+  g.font = FONT(size);
+  for (const [word, r] of rows) {
+    let x = x0;
+    for (const ch of word) {
+      const w = g.measureText(ch).width;
+      if (ch !== " ") {
+        const ti = tIn + k * 0.06, u = spr(t, ti, 0.8);
+        let dy = (1 - u) * -520, a = clamp((t - ti) / 0.12);
+        if (t > tOut) { const v = easeIn((t - tOut - k * 0.025) / 0.7); dy = -v * 900; }
+        if (a > 0) { g.globalAlpha = a; blockText(g, ch, Math.round(x), Math.round(y0 + r * gap + dy), size); g.globalAlpha = 1; }
+        k++;
+      }
+      x += w;
+    }
+  }
+  // автор
+  const ua = spr(t, tIn + 0.9, 0.7);
+  if (ua > 0.01) {
+    let dx = (1 - ua) * -600; if (t > tOut) dx -= easeIn((t - tOut) / 0.6) * 900;
+    const s = Math.round(size * 0.36);
+    g.font = FONT(s); g.lineJoin = "round"; g.lineWidth = Math.round(s * 0.2); g.strokeStyle = "#2d4a12";
+    const tx = Math.round(x0 + 6 + dx), ty = Math.round(y0 + gap + size * 0.62 + s);
+    g.strokeText("И. А. КРЫЛОВ · 1815", tx, ty); g.fillStyle = "#ffffff"; g.fillText("И. А. КРЫЛОВ · 1815", tx, ty);
+  }
+}
+// ---------- окно диалога ----------
+// группы строк в одном окне: [строки, кто говорит]
+const GROUPS = [[[1, 2], ""], [[3, 4], "Мартышка"], [[5, 6], "Мартышка"], [[7, 8], "Мартышка"], [[9, 10], "Мартышка"], [[11, 12], "Мишка"], [[13, 14], ""], [[15, 16], ""], [[17, 18], ""], [[19, 20], ""]];
+const LN = (n) => CFG.lines[n - 1];
+function wrapFit(g, txt, maxW, px) { g.font = FONT(px); let w = g.measureText(txt).width; while (w > maxW && px > 30) { px -= 1; g.font = FONT(px); w = g.measureText(txt).width; } return px; }
+function drawDialog(g, t) {
+  let grp = null;
+  for (const G of GROUPS) { const a = LN(G[0][0]).s - 0.15, b = G === GROUPS[GROUPS.length - 1] ? LN(20).e + 1.4 : LN(GROUPS[GROUPS.indexOf(G) + 1][0][0]).s - 0.15; if (t >= a && t < b) grp = { G, a, b }; }
+  if (!grp) return;
+  const [ns, who] = grp.G;
+  const u = spr(t, LN(1).s - 0.15, 0.6), out = grp.G === GROUPS[GROUPS.length - 1] ? 1 - ease(inv(grp.b - 0.4, grp.b, t)) : 1;
+  const BW = 1640, BH = 176, bx = Math.round((W - BW) / 2), by = Math.round(H - BH - 26 + (1 - u) * 60 + (1 - out) * 80);
+  g.globalAlpha = clamp(u * 1.5) * out;
+  // плашка с пиксельной рамкой
+  g.fillStyle = "rgba(18,30,10,0.84)"; g.fillRect(bx, by, BW, BH);
+  g.fillStyle = "#e9d37a"; g.fillRect(bx, by, BW, 6); g.fillRect(bx, by + BH - 6, BW, 6); g.fillRect(bx, by, 6, BH); g.fillRect(bx + BW - 6, by, 6, BH);
+  g.fillStyle = "#9c7a2c"; [[bx, by], [bx + BW - 12, by], [bx, by + BH - 12], [bx + BW - 12, by + BH - 12]].forEach(([x, y]) => g.fillRect(x, y, 12, 12));
+  if (who) {
+    g.font = FONT(34); const tw = g.measureText(who).width;
+    g.fillStyle = who === "Мишка" ? "#7a4a26" : "#d9831f"; g.fillRect(bx + 30, by - 50, tw + 40, 56);
+    g.fillStyle = "#2a1a08"; g.fillRect(bx + 30, by + 2, tw + 40, 4);
+    g.fillStyle = "#ffffff"; g.textBaseline = "middle"; g.fillText(who, bx + 50, by - 21);
+  }
+  // строки
+  const pxBase = 48, lineH = 70;
+  ns.forEach((n, k) => {
+    const L = LN(n); if (t < L.s - 0.12) return;
+    const ul = spr(t, L.s - 0.12, 0.5);
+    const px = wrapFit(g, L.text, BW - 90, pxBase);
+    g.font = FONT(px); g.textBaseline = "middle";
+    const full = g.measureText(L.text.replace("\u0301", "")).width;
+    let x = Math.round(W / 2 - full / 2); const y = Math.round(by + 52 + k * lineH + (1 - ul) * 18);
+    g.globalAlpha = clamp(ul * 1.6) * out;
+    const parts = L.text.split(" ");
+    const wordsT = L.words.filter((w) => /[а-яёa-z]/i.test(w.w));
+    parts.forEach((wd, i) => {
+      const info = L.words[i]; const said = t >= info.s - 0.04;
+      const k = wordsT.indexOf(info), nextS = k >= 0 && k + 1 < wordsT.length ? wordsT[k + 1].s : Infinity;
+      const now = said && t < Math.min(info.e + 0.08, nextS - 0.04);
+      g.fillStyle = said ? (now ? "#ffe14d" : "#ffffff") : "rgba(255,255,255,0.45)";
+      const ai = wd.indexOf("\u0301");
+      if (ai < 0) g.fillText(wd, x, y);
+      else { // знак ударения рисуем сами: в шрифте его нет
+        const plain = wd.replace("\u0301", "");
+        g.fillText(plain, x, y);
+        const x0 = x + g.measureText(plain.slice(0, ai - 1)).width, cw = g.measureText(plain[ai - 1]).width;
+        const cx = x0 + cw * 0.5, top = y - px * 0.36;
+        g.beginPath(); g.moveTo(cx - px * 0.06, top); g.lineTo(cx + px * 0.1, top - px * 0.22); g.lineTo(cx + px * 0.21, top - px * 0.17); g.lineTo(cx + px * 0.04, top + px * 0.04); g.closePath(); g.fill();
+      }
+      x += g.measureText(wd.replace("\u0301", "") + " ").width;
+    });
+  });
+  g.globalAlpha = 1;
+}
+// ---------- значки над головами ----------
+function pixIcon(g, p, kind, s, a = 1) {
+  const q = screenAt(p); if (!q.ok || a <= 0) return;
+  const k = Math.max(4, Math.round(q.k * 0.075 * s));
+  const maps = {
+    "!": ["011", "011", "011", "011", "000", "011"],
+    "?": ["1110", "0001", "0110", "0100", "0000", "0100"],
+    "…": ["00000", "00000", "00000", "00000", "00000", "10101"],
+    "♥": ["01010", "11111", "11111", "01110", "00100"],
+  };
+  const m = maps[kind]; const w = m[0].length * k, h = m.length * k;
+  const x0 = Math.round(q.x - w / 2), y0 = Math.round(q.y - h);
+  g.globalAlpha = a;
+  g.fillStyle = "#1c1c1c"; g.fillRect(x0 - k, y0 - k, w + 2 * k, h + 2 * k);
+  g.fillStyle = kind === "♥" ? "#ff5a7a" : "#ffffff"; g.fillRect(x0 - k + 2, y0 - k + 2, w + 2 * k - 4, h + 2 * k - 4);
+  g.fillStyle = kind === "♥" ? "#ffffff" : "#1c1c1c";
+  m.forEach((row, j) => [...row].forEach((c, i) => { if (c === "1") g.fillRect(x0 + i * k, y0 + j * k, k, k); }));
+  g.globalAlpha = 1;
+}
+// облачко-совет над Мишкой (2D пиксельное): зеркало и стрелка «на себя»; rip 0…1 — рассыпается кубиками
+function adviceBubble(g, p, a, rip) {
+  const q = screenAt(p); if (!q.ok || a <= 0) return;
+  const k = Math.max(6, Math.round(q.k * 0.1));
+  const cols = 22, rows = 14, x0 = Math.round(q.x - cols * k / 2), y0 = Math.round(q.y - rows * k);
+  const cell = (i, j) => {
+    const inEll = ((i - 10.5) / 11) ** 2 + ((j - 6) / 6.2) ** 2 < 1;
+    if (!inEll) return null;
+    const edge = ((i - 10.5) / 10) ** 2 + ((j - 6) / 5.3) ** 2 >= 1;
+    if (edge) return "#1c1c1c";
+    if (i >= 7 && i <= 13 && j >= 2 && j <= 10) return i === 7 || i === 13 || j === 2 || j === 10 ? "#e2b03a" : "#a9dcf5";
+    if (i >= 9 && i <= 11 && j >= 4 && j <= 7) return "#8f5730";
+    return "#ffffff";
+  };
+  for (let j = 0; j < rows + 3; j++) for (let i = 0; i < cols; i++) {
+    let c = j < rows ? cell(i, j) : null;
+    if (j >= rows && i >= 4 && i <= 6 && j - rows <= 2 && i - 4 === j - rows) c = "#ffffff";
+    if (!c) continue;
+    const hdi = hash3(i, j, 3), fall = clamp((rip - hdi * 0.5) / 0.5);
+    const dx = (hdi - 0.5) * 260 * fall, dy = fall * fall * 520;
+    g.globalAlpha = a * (1 - fall);
+    g.fillStyle = c; g.fillRect(x0 + i * k + dx, y0 + j * k + dy, k, k);
+  }
+  g.globalAlpha = 1;
+}
+// облачная шторка между мирами (пиксельные облака заполняют экран)
+function cloudWipe(g, u) {
+  if (u <= 0 || u >= 1) return;
+  const cover = Math.sin(u * PI);
+  const k = 48;
+  for (let j = 0; j < H / k + 1; j++) for (let i = 0; i < W / k + 1; i++) {
+    const h = hash3(i, j, 11), th = (Math.abs(i * k - W / 2) / W) * 0.6 + h * 0.4;
+    if (cover > th) { g.fillStyle = h < 0.3 ? "#e8f3fb" : "#ffffff"; g.fillRect(i * k, j * k, k, k); }
+  }
+}
+
+// ---------- Постановка: кто где стоит, позы и камера по времени ролика ----------
+const MON_SPOT = [0.05, 1.45], BEAR_SPOT = [-1.75, 1.2];
+const PEEK = [4.6, -2.3], HIDE = [3.45, -3.45];
+const T_LAND = 1.1;                        // зеркало ударяется о траву
+const T_WIPE1 = [EV.E14 + 0.15, EV.L15 + 0.25];   // шторка: полянка → деревня
+const T_WIPE2 = [EV.E20 + 0.35, EV.E20 + 1.25];   // шторка: деревня → полянка
+const T_FIN = EV.E20 + 1.45;               // финальные буквы
+const inVillage = (t) => t >= (T_WIPE1[0] + T_WIPE1[1]) / 2 && t < (T_WIPE2[0] + T_WIPE2[1]) / 2;
+const angTo = (a, b) => Math.atan2(b[0] - a[0], b[1] - a[1]);
+const blinkAt = (t, ph = 0) => ((t + ph) % 3.1) < 0.12;
+// прыжки по пути: n прыжков от p0 к p1 за [t0, t1]
+function hopPath(t, t0, t1, p0, p1, n, hgt = 0.55) {
+  const u = inv(t0, t1, t), k = Math.min(n - 1, Math.floor(u * n)), f = u * n - k;
+  const a = easeIO((k + ease(f)) / n);
+  return { x: lerp(p0[0], p1[0], a), z: lerp(p0[1], p1[1], a), lift: u > 0 && u < 1 ? hgt * 4 * f * (1 - f) : 0, air: u > 0 && u < 1 ? Math.sin(f * PI) : 0 };
+}
+// подскоки на месте: n раз за [t0, t1]
+function bounce(t, t0, t1, n, hgt = 0.5) { const u = inv(t0, t1, t); if (u <= 0 || u >= 1) return 0; const f = (u * n) % 1; return hgt * 4 * f * (1 - f); }
+
+// ---------- Мартышка ----------
+function monkeyPose(t) {
+  const p = { x: MON_SPOT[0], z: MON_SPOT[1], ry: PI, lift: 0, lean: 0, tilt: 0, legR: 0, legL: 0, armR: [0, 0.15], armL: [0, 0.15], head: [0, 0, 0], tail: wob(t, 0.7), face: "neutral" };
+  const breathe = wob(t, 0.9) * 0.03;
+  p.armR = [breathe + 0.2, 0.28]; p.armL = [-breathe - 0.2, 0.28];
+  const turn = (a, b, t0, d = 0.3) => lerp(a, b, easeIO(inv(t0, t0 + d, t)));
+  if (t < EV.L1 - 0.2) { // вступление: прячется за деревом, выглядывает после удара зеркала
+    p.x = PEEK[0]; p.z = PEEK[1]; p.ry = -0.75;
+    const peek = ease(inv(T_LAND + 0.2, T_LAND + 0.6, t));
+    p.x = lerp(HIDE[0], PEEK[0], peek); p.z = lerp(HIDE[1], PEEK[1], peek); p.tilt = 0.25 * peek; p.head = [0, 0, 0.2 * peek];
+    p.face = t > T_LAND + 0.3 ? "surprised" : "neutral";
+    p.lift = bounce(t, EV.L1 - 1.0, EV.L1 - 0.4, 1, 0.25);
+    return p;
+  }
+  const tA = EV.L1 - 0.2, tB = EV.L1 + 1.7;
+  if (t < tB + 0.35) { // скачет к зеркалу
+    const h = hopPath(t, tA, tB, PEEK, MON_SPOT, 4, 0.6);
+    p.x = h.x; p.z = h.z; p.lift = h.lift;
+    p.ry = t < tB ? angTo(PEEK, MON_SPOT) : turn(angTo(PEEK, MON_SPOT), -PI, tB, 0.3);
+    p.legR = p.legL = -0.6 * h.air; p.armR = [-0.5 * h.air + 0.35, 0.45 + 0.9 * h.air]; p.armL = [-0.5 * h.air - 0.35, 0.45 + 0.9 * h.air];
+    p.face = t > tB ? "surprised" : "laugh"; p.lean = 0.12 * h.air;
+    return p;
+  }
+  p.face = "surprised"; p.lean = 0.08;
+  if (t < EV.L3) { // толк ногой — не отводя глаз от зеркала
+    const k = keys(t, [[EV.tolk - 0.2, 0], [EV.tolk + 0.05, 1], [EV.tolk + 0.45, 1], [EV.tolk + 0.75, 0]]);
+    p.legLz = 1.05 * k; p.tilt = 0.22 * k; p.x = MON_SPOT[0] - 0.55 * keys(t, [[EV.tolk - 0.45, 0], [EV.tolk - 0.1, 1], [EV.tolk + 0.55, 1], [EV.tolk + 0.95, 0]]); p.face = k > 0.3 ? "proud" : "surprised";
+    return p;
+  }
+  if (t < EV.L4 - 0.1) { // «Смотри-ка, кум»: голова к Мишке, лапа на зеркало
+    const k = ease(inv(EV.L3 - 0.1, EV.L3 + 0.3, t));
+    p.ry = lerp(PI, 5.28, k); p.head = [0, 0.15 * k, 0]; p.armR = [-0.35 * k, 0.15 + 1.35 * k]; p.face = "laugh"; p.lean = 0.05;
+    p.lift = bounce(t, EV.kum, EV.kum + 0.35, 1, 0.12);
+    return p;
+  }
+  if (t < EV.L5 - 0.05) { // «Что это там за рожа?» — кривится, отражение тоже
+    p.ry = lerp(5.28, PI, ease(inv(EV.L4 - 0.15, EV.L4 + 0.25, t)));
+    p.lean = 0.16; p.face = t < EV.rozha - 0.25 ? "surprised" : "grimace"; p.head = [0, 0, 0.12 * wob(t, 1.5)];
+    p.armR = [-0.6, 0.35]; p.armL = [-0.6, 0.35];
+    return p;
+  }
+  if (t < EV.L6 - 0.05) { // ужимки и прыжки
+    const n = 4, b = bounce(t, EV.L5, EV.E5 + 0.15, n, 0.55);
+    const ph = Math.floor(inv(EV.L5, EV.E5 + 0.15, t) * n);
+    p.lift = b; p.face = ["grimace2", "tongue", "grimace", "laugh"][clamp(ph, 0, 3)];
+    const air = b / 0.55;
+    p.legR = p.legL = -0.7 * air; p.armR = [-0.3, 0.6 + 2.0 * air * (ph % 2 ? 1 : 0.4)]; p.armL = [-0.3, 0.6 + 2.0 * air * (ph % 2 ? 0.4 : 1)];
+    p.head = [0, 0, 0.25 * (ph % 2 ? 1 : -1) * air]; p.tilt = 0.12 * (ph % 2 ? 1 : -1) * air;
+    return p;
+  }
+  if (t < EV.L7 - 0.05) { // «удавилась бы с тоски» — театрально падает на спину, лапы кверху
+    p.ry = turn(PI, 0.45, EV.L6 - 0.05, 0.35);
+    const hand = ease(inv(EV.L6, EV.L6 + 0.3, t));
+    p.armR = [-2.55 * hand, 0.45]; p.face = "sad"; p.head = [-0.25 * hand, 0, 0];
+    const fall = easeIn(inv(EV.toski - 0.05, EV.toski + 0.45, t)), land = ease(inv(EV.toski + 0.4, EV.toski + 0.7, t));
+    p.lean = -1.42 * fall; p.lift = -0.26 * fall;
+    p.legR = -1.15 * land; p.legL = -1.35 * land; p.armL = [0, 0.15 + 1.1 * fall]; p.armR = [lerp(-2.55 * hand, 0, fall), 0.45 + 0.8 * fall];
+    p.legR += 0.15 * wob(t, 3) * land; p.legL += 0.15 * wob(t, 3, 1.5) * land;
+    return p;
+  }
+  if (t < EV.L8 - 0.05) { // вскакивает: нос кверху, «ни-ни»
+    const up = easeOut(inv(EV.L7 - 0.05, EV.L7 + 0.3, t));
+    p.ry = 0.45; p.lean = lerp(-1.42, 0, up); p.lift = lerp(-0.26, 0, up) + bounce(t, EV.L7 + 0.05, EV.L7 + 0.45, 1, 0.35);
+    p.legR = lerp(-1.15, 0, up); p.legL = lerp(-1.35, 0, up);
+    p.face = "proud"; p.head = [-0.32 * up, 0.38 * wob(t, 2.6) * ease(inv(EV.pohozha - 0.3, EV.pohozha, t)) * (1 - ease(inv(EV.E7 + 0.1, EV.E7 + 0.4, t))), 0];
+    p.armR = [0.1, 0.55]; p.armL = [0.1, 0.55];
+    return p;
+  }
+  const toBear = angTo(MON_SPOT, BEAR_SPOT);
+  if (t < EV.L9 - 0.05) { // «А ведь, признайся» — шепчет Мишке
+    p.ry = turn(0.45, -1.15, EV.L8 - 0.05, 0.35); p.lean = 0.22; p.face = "whisper";
+    p.armL = [-2.3 * ease(inv(EV.L8, EV.L8 + 0.3, t)), 0.5]; p.head = [0.1, 0, 0.15];
+    return p;
+  }
+  if (t < EV.L11 - 0.05) { // кумушки: показывает вверх, потом считает
+    p.ry = turn(-1.15, 0.6, EV.L9 - 0.05, 0.4); p.face = t < EV.L10 ? "laugh" : "count";
+    const up = ease(inv(EV.L9, EV.L9 + 0.35, t));
+    p.head = [-0.35 * up, 0, 0];
+    if (t < EV.L10) { p.armR = [-0.3, 0.2 + 2.55 * up]; p.lift = bounce(t, EV.pyat, EV.pyat + 0.6, 2, 0.2); }
+    else { const c = inv(EV.L10, EV.E10, t) * 6; p.armR = [-1.9 - 0.25 * Math.sin(c * PI), 0.35]; p.armL = [-1.2, 0.3]; p.lift = 0.08 * Math.abs(Math.sin(c * PI)); }
+    return p;
+  }
+  if (t < EV.L12 - 0.05) { // слушает Мишку
+    p.ry = turn(0.6, -1.15, EV.L11 - 0.05, 0.35); p.face = t > EV.schitat + 0.1 ? "surprised" : "neutral";
+    return p;
+  }
+  const NEAR = [0.0, -0.25];
+  if (t < EV.L14 - 0.05) { // «оборотиться» — нос к носу с отражением
+    p.ry = turn(-1.15 + 2 * PI, PI, EV.luchshe - 0.1, 0.35);
+    const h = hopPath(t, EV.sebya - 0.1, EV.sebya + 0.5, MON_SPOT, NEAR, 2, 0.3);
+    p.x = h.x; p.z = h.z; p.lift = h.lift;
+    p.lean = 0.25 * ease(inv(EV.oborot - 0.2, EV.oborot + 0.3, t)); p.face = t > EV.sebya ? "surprised" : "neutral";
+    p.armR = [-0.5, 0.3]; p.armL = [-0.5, 0.3];
+    if (t > EV.L13 - 0.1) { p.face = blinkAt(t) ? "proud" : "surprised"; }
+    return p;
+  }
+  if (t < T_WIPE1[1]) { // «совет попусту пропал»: отмахнулась и снова кривляется
+    p.x = NEAR[0]; p.z = NEAR[1];
+    const look = ease(inv(EV.L14, EV.L14 + 0.3, t)) * (1 - ease(inv(EV.popustu - 0.15, EV.popustu + 0.15, t)));
+    p.head = [0, 0.8 * look, 0]; p.face = look > 0.5 ? "proud" : "tongue";
+    const wave = keys(t, [[EV.sovet - 0.1, 0], [EV.sovet + 0.1, 1], [EV.sovet + 0.3, 0.4], [EV.sovet + 0.45, 1], [EV.sovet + 0.7, 0]]);
+    p.armL = [-1.2 * wave, 0.4 + 0.9 * wave];
+    const b = bounce(t, EV.popustu + 0.1, EV.E14 + 0.8, 3, 0.4); p.lift = b; p.legR = p.legL = -0.6 * b / 0.4;
+    if (t > EV.popustu) { p.face = ["tongue", "grimace2", "grimace"][Math.floor(inv(EV.popustu, EV.E14 + 0.8, t) * 3) % 3]; p.armR = [-0.3, 0.5 + 1.8 * b / 0.4]; }
+    return p;
+  }
+  // финал: всё так же кривляется у зеркала
+  p.x = 0.75; p.z = 0.9;
+  const b = bounce(t, T_FIN - 0.6, TOTAL, 9, 0.42);
+  const ph = Math.floor(inv(T_FIN - 0.6, TOTAL, t) * 9);
+  p.lift = b; p.legR = p.legL = -0.6 * b / 0.42; p.face = ["tongue", "grimace2", "grimace", "laugh"][ph % 4];
+  p.armR = [-0.3, 0.6 + 1.6 * (b / 0.42) * (ph % 2 ? 1 : 0.4)]; p.armL = [-0.3, 0.6 + 1.6 * (b / 0.42) * (ph % 2 ? 0.4 : 1)];
+  if (t > TOTAL - 2.6) { const s = ease(inv(TOTAL - 2.6, TOTAL - 2.3, t)); p.lift *= 1 - s; p.legR *= 1 - s; p.legL *= 1 - s; p.face = "tongue"; p.armR = [-0.3, lerp(p.armR[1], 2.2, s)]; p.armL = [-0.3, lerp(p.armL[1], 0.5, s)]; }
+  return p;
+}
+// ---------- Мишка ----------
+function bearPose(t) {
+  const p = { x: BEAR_SPOT[0], z: BEAR_SPOT[1], ry: 1.2, lean: 0, armR: [0, 0.1], armL: [0, 0.1], head: [0, 0, 0], face: blinkAt(t, 1.3) ? "wise" : "neutral" };
+  const br = wob(t, 0.7) * 0.025; p.armR = [br + 0.3, 0.3]; p.armL = [-br - 0.3, 0.3]; p.head = [br, 0, 0];
+  const turn = (a, b, t0, d = 0.4) => lerp(a, b, easeIO(inv(t0, t0 + d, t)));
+  if (t < EV.L2) return p;
+  if (t < EV.L3 - 0.1) { // получил «толк»
+    const j = keys(t, [[EV.tolk, 0], [EV.tolk + 0.12, 1], [EV.tolk + 0.5, 0]]);
+    p.lift = 0.12 * j; p.face = t > EV.tolk + 0.05 ? "surprised" : p.face; p.head = [0, 0.4 * ease(inv(EV.tolk + 0.1, EV.tolk + 0.4, t)), 0.1 * j];
+    p.armR = [-0.3 * j, 0.5 * j]; p.armL = [-0.3 * j, 0.5 * j];
+    return p;
+  }
+  if (t < EV.L8 - 0.1) { // смотрит в зеркало, скептически
+    p.ry = turn(1.2, 2.25, EV.L4 - 0.1, 0.5); p.lean = 0.14 * ease(inv(EV.L4 - 0.1, EV.L4 + 0.4, t)); p.face = blinkAt(t, 0.4) ? "wise" : "skeptic";
+    if (t > EV.L6 && t < EV.L7 + 0.7) { p.head = [0, -0.5 * ease(inv(EV.toski, EV.toski + 0.4, t)) * (1 - ease(inv(EV.L7 + 0.2, EV.L7 + 0.65, t))), 0]; p.face = "surprised"; }
+    return p;
+  }
+  if (t < EV.L9 - 0.05) { p.ry = turn(2.25, 1.0, EV.L8 - 0.1, 0.4); p.lean = 0.1; p.head = [0.1, 0, -0.18]; p.face = "skeptic"; return p; }
+  if (t < EV.L11 - 0.1) { p.ry = turn(1.0, 1.3, EV.L9 - 0.1, 0.4); p.head = [-0.4 * ease(inv(EV.L9, EV.L9 + 0.4, t)), 0, 0]; p.face = t > EV.paltsam ? "tired" : "skeptic"; return p; }
+  if (t < EV.L13 - 0.05) { // «Чем кумушек считать…» — лапа вверх, потом на зеркало
+    p.face = "wise";
+    if (t < EV.L12 - 0.05) { p.ry = turn(1.3, 0.75, EV.L11 - 0.2, 0.35); const u = spr(t, EV.L11 - 0.05, 0.7); p.armL = [-2.1 * u, 0.25]; p.head = [-0.1, 0.3, 0]; }
+    else { p.ry = turn(0.75, 2.3, EV.L12 - 0.05, 0.4); p.armL = [lerp(-2.1, -1.5, ease(inv(EV.L12, EV.L12 + 0.4, t))), 0.05]; p.lean = 0.08; }
+    return p;
+  }
+  if (t < EV.L14) { // кивает
+    p.ry = turn(2.3, 0.75, EV.L13 - 0.15, 0.4); p.face = "wise"; p.head = [0.22 * Math.max(0, Math.sin(inv(EV.L13, EV.E13 + 0.2, t) * TAU * 2)), 0.2, 0];
+    p.armR = [-0.55, 0.32]; p.armL = [-0.55, 0.32];
+    return p;
+  }
+  if (t < T_WIPE1[1]) { // совет пропал — чешет затылок
+    p.ry = turn(0.75, 1.1, EV.L14, 0.4); const s = ease(inv(EV.popustu, EV.popustu + 0.4, t));
+    p.face = s > 0.3 ? "tired" : "wise"; p.armR = [-2.5 * s, 0.75 * s + 0.1]; p.head = [0.12 * s, 0, 0.22 * s + 0.05 * wob(t, 2) * s];
+    return p;
+  }
+  // финал: разводит лапами
+  p.ry = 1.05; const s = ease(inv(T_FIN - 0.4, T_FIN + 0.2, t));
+  p.armR = [-0.35 * s, 0.1 + 0.95 * s]; p.armL = [-0.35 * s, 0.1 + 0.95 * s]; p.head = [0, 0, 0.18 * s]; p.face = "tired";
+  return p;
+}
+// ---------- Деревня ----------
+const KLIM = [4.2, -2.75], READER = [2.45, -0.95], PETR = [6.6, -2.3], TABLE = [4.2, -1.95];
+const BOARD = [-3.5, -4.6], VS = [[-4.9, -2.6], [-3.4, -2.2], [-1.9, -2.6]];
+function peoplePoses(t) {
+  const P = [];
+  // у доски «САТИРА»: смотрят, потом показывают друг на друга
+  const pointAt = (i, j, t0) => {
+    const me = VS[i], to = VS[j];
+    const u = ease(inv(t0, t0 + 0.35, t));
+    const ry = lerp(PI, angTo(me, to), u);
+    return { x: me[0], z: me[1], ry, armR: [-1.5 * u, 0.1], armL: [0.35, 0.3], head: [0, 0, 0], face: u > 0.5 ? "gossip" : "neutral", c: PEOPLE[["v1", "v2", "v3"][i]], legR: 0, legL: 0, lift: bounce(t, t0 + 0.4, t0 + 0.9, 1, 0.12) };
+  };
+  if (t < EV.L17) { P.push(pointAt(0, 1, EV.uznavat), pointAt(1, 2, EV.uznavat + 0.25), pointAt(2, 0, EV.uznavat + 0.5)); }
+  else {
+    // сплетники под окном перешёптываются
+    P.push({ x: 7.7, z: -3.3, ry: angTo([7.7, -3.3], [8.6, -2.5]), armR: [-0.4, 0.2], armL: [-1.9, 0.4], head: [0.1, 0, 0.15], face: "gossip", c: PEOPLE.v1 });
+    P.push({ x: 8.6, z: -2.5, ry: angTo([8.6, -2.5], [7.7, -3.3]), armR: [0.25, 0.25], armL: [-0.25, 0.25], head: [0, 0, -0.1], face: "gossip", c: PEOPLE.v2 });
+  }
+  // Климыч за столом
+  const k = { x: KLIM[0], z: KLIM[1], ry: 0, armR: [-0.9, 0.15], armL: [-0.9, 0.15], head: [0, 0, 0], face: blinkAt(t) ? "klimSmug" : "klim", c: PEOPLE.klim };
+  const grab = ease(inv(EV.nechist - 0.25, EV.nechist + 0.1, t)), hide = ease(inv(EV.nechist + 0.15, EV.nechist + 0.5, t));
+  if (t > EV.klimych - 0.3) { k.armR = [lerp(-0.9, -1.25, grab), lerp(0.15, -0.35, grab)]; }
+  if (hide > 0) { k.armR = [lerp(-1.25, 0.55, hide), lerp(-0.35, 0.5, hide)]; } // мешочек за спину
+  if (t > EV.L19 - 0.1) { k.face = "klimSmug"; k.head = [0, -0.35, 0]; }
+  if (t > EV.ukradkoyu - 0.1) { k.face = "klimSide"; k.head = [0, 0.15, 0]; }
+  if (t > EV.kivaet - 0.05) { const nod = Math.max(0, Math.sin(inv(EV.kivaet, EV.kivaet + 0.9, t) * TAU * 1.5)); k.head = [0.3 * nod, 0.55, 0.1]; k.face = "klimSide"; }
+  if (t > EV.petra + 0.6) { k.face = "klimSmug"; k.head = [0, 0.2, 0]; }
+  P.push(k);
+  // чтец со свитком
+  const rd = { x: READER[0], z: READER[1], ry: 1.2, armR: [-1.25, 0.3], armL: [-1.25, 0.3], head: [0, 0.9, 0], face: "reader", c: PEOPLE.reader, scroll: true };
+  if (t < EV.L19 - 0.4) { rd.ry = angTo(READER, KLIM); rd.head = [0, 0, 0]; rd.armR = [0, 0.2]; rd.armL = [0, 0.2]; rd.scroll = false; rd.face = "neutral"; }
+  P.push(rd);
+  // Пётр
+  const pe = { x: PETR[0], z: PETR[1], ry: angTo(PETR, TABLE), armR: [0.25, 0.25], armL: [-0.25, 0.25], head: [0, 0, 0], face: "neutral", c: PEOPLE.petr };
+  if (t > EV.petra - 0.2) { pe.ry = lerp(pe.ry, -0.25, ease(inv(EV.petra - 0.2, EV.petra + 0.2, t))); pe.face = "puzzled"; pe.armR = [-0.9, 0.6]; pe.head = [0, 0, 0.2]; }
+  P.push(pe);
+  return P;
+}
+// ---------- Камера ----------
+const CAMKEYS = (() => {
+  const C = (t, eye, tgt, f = 1150) => [t, [...eye, ...tgt, f]];
+  const wide = [[6.6, 4.1, 9.6], [-0.8, 2.1, -0.7]];
+  return {
+    clear: [
+      C(0, [15, 9, 19], [0, 4.2, -2], 1050), C(T_LAND, [10.5, 6, 13.5], [0, 2.2, -1.2], 1100), C(EV.L1 - 0.3, wide[0], wide[1]),
+      C(EV.L1 + 0.4, wide[0], wide[1]), C(EV.E1, [2.7, 2.6, 5.8], [-0.3, 2.0, -1.5], 1200),
+      C(EV.L2 - 0.15, [2.7, 2.6, 5.8], [-0.3, 2.0, -1.5], 1200), C(EV.L2 + 0.25, [-0.2, 1.8, 6.6], [-1.15, 1.5, 0.9], 1150),
+      C(EV.L3 - 0.1, [-0.2, 1.8, 6.6], [-1.15, 1.5, 0.9], 1150), C(EV.L3 + 0.4, [0.3, 2.3, 6.5], [-1.1, 1.8, 0.2], 1150),
+      C(EV.L4 - 0.2, [0.4, 2.3, 6.3], [-1.1, 1.8, 0.2], 1150), C(EV.L4 + 0.35, [2.9, 2.1, 3.6], [-0.25, 1.85, -1.5], 1250),
+      C(EV.L5 - 0.1, [3.0, 2.1, 3.7], [-0.25, 1.85, -1.5], 1250),
+      C(EV.L5 + 0.3, [MON_SPOT[0] + 5.0 * Math.sin(1.2), 2.3, MON_SPOT[1] + 5.0 * Math.cos(1.2)], [-0.4, 1.6, -0.7], 1100),
+      C(EV.E5 + 0.2, [MON_SPOT[0] + 5.2 * Math.sin(0.65), 2.5, MON_SPOT[1] + 5.2 * Math.cos(0.65)], [-0.4, 1.7, -0.7], 1100),
+      C(EV.L6 + 0.2, [1.4, 2.4, 6.4], [-0.4, 1.1, 0.6], 1150), C(EV.E6 + 0.3, [1.6, 2.2, 6.0], [-0.4, 0.9, 0.7], 1150),
+      C(EV.L7 + 0.2, [1.1, 2.1, 5.8], [-0.5, 1.5, 1.0], 1150), C(EV.E7, [0.9, 2.1, 5.6], [-0.6, 1.6, 1.0], 1150),
+      C(EV.L8 + 0.3, [-1.05, 2.1, 5.5], [-1.15, 1.8, 1.3], 1150), C(EV.E8, [-1.1, 2.1, 5.3], [-1.15, 1.8, 1.3], 1150),
+      C(EV.L9 + 0.5, [1.8, 3.0, 9.0], [-0.9, 2.95, 0.4], 1100), C(EV.E10, [0.9, 3.1, 8.6], [-0.9, 3.0, 0.4], 1100),
+      C(EV.L11 + 0.3, [0.3, 1.15, 5.6], [-1.6, 2.5, 1.2], 1150), C(EV.E11, [0.2, 1.1, 5.4], [-1.6, 2.5, 1.2], 1150),
+      C(EV.L12 + 0.2, [1.6, 2.6, 6.4], [-1.0, 2.0, 0.2], 1100), C(EV.sebya + 0.5, [3.9, 1.95, 1.0], [0.0, 1.75, -1.3], 1250),
+      C(EV.E12 + 0.1, [3.9, 1.95, 1.0], [0.0, 1.75, -1.3], 1250), C(EV.L13 + 0.3, [0.4, 2.4, 6.0], [-1.85, 2.2, 1.2], 1150),
+      C(EV.E13, [0.5, 2.4, 5.8], [-1.85, 2.2, 1.2], 1150), C(EV.L14 + 0.35, [5.8, 3.8, 9.2], [-0.8, 2.5, -0.3], 1150),
+      C(EV.E14 + 0.1, [6.0, 3.9, 9.4], [-0.8, 2.5, -0.3], 1150), C(T_WIPE1[1], [6, 16, 12], [0, 0, -2], 1100),
+      C(T_WIPE2[0], [6, 16, 12], [0, 0, -2], 1100), C(T_WIPE2[1] - 0.2, [7.6, 4.6, 11.0], [-0.6, 2.3, -0.6], 1100),
+      C(T_FIN + 0.8, [5.6, 3.7, 8.4], [-0.7, 2.1, -0.6], 1150), C(TOTAL, [5.3, 3.6, 8.0], [-0.7, 2.1, -0.6], 1150),
+    ],
+    vil: [
+      C(T_WIPE1[0], [-16, 17, 21], [0, 0, -3], 1000), C(EV.L15 + 0.2, [-15, 15, 19], [0, 0, -3], 1000), C(EV.E15 + 0.1, [-8, 9.5, 13], [-1, 0.5, -3], 1050),
+      C(EV.L16 + 0.35, [-2.0, 2.7, 4.8], [-3.4, 1.9, -3.6], 1150), C(EV.E16 + 0.1, [-2.3, 2.6, 4.4], [-3.4, 1.9, -3.6], 1150),
+      C(EV.L17 + 0.45, [6.8, 3.7, 5.8], [4.0, 2.6, -3.8], 1100), C(EV.E17 + 0.1, [6.6, 3.6, 5.4], [4.0, 2.5, -3.8], 1100),
+      C(EV.L18 + 0.35, [5.4, 2.8, 3.7], [4.2, 1.5, -2.1], 1150), C(EV.E18, [5.2, 2.7, 3.4], [4.2, 1.5, -2.1], 1150),
+      C(EV.L19 + 0.3, [5.4, 2.5, 1.9], [3.2, 1.6, -1.5], 1150), C(EV.E19, [5.2, 2.5, 1.7], [3.2, 1.6, -1.5], 1150),
+      C(EV.ukradkoyu, [4.5, 2.35, 1.7], [4.2, 2.1, -2.6], 1300), C(EV.kivaet + 0.1, [4.5, 2.35, 1.7], [4.2, 2.1, -2.6], 1300),
+      C(EV.kivaet + 0.45, [5.3, 2.4, 1.9], [6.6, 1.95, -2.3], 1250), C(EV.petra + 0.7, [5.3, 2.4, 1.9], [6.6, 1.95, -2.3], 1250),
+      C(Math.max(EV.E20 + 0.1, EV.petra + 0.9), [5.4, 3.0, 4.8], [5.2, 1.7, -1.8], 1100), C(T_WIPE2[1], [5, 15, 9], [4, 0, -3], 1100),
+    ],
+  };
+})();
+function shake(t) { let s = 0; s += 0.12 * Math.exp(-(t - T_LAND) * 8) * (t > T_LAND ? 1 : 0); s += 0.05 * Math.exp(-(t - EV.tolk - 0.05) * 9) * (t > EV.tolk + 0.05 ? 1 : 0); return s; }
+function cameraAt(t) {
+  const v = keys(t, inVillage(t) ? CAMKEYS.vil : CAMKEYS.clear);
+  const s = shake(t), sx = s * Math.sin(t * 90), sy = s * Math.cos(t * 77);
+  setCam([v[0] + sx, v[1] + sy, v[2]], [v[3], v[4], v[5]], v[6]);
+}
+// ---------- Пыль и осколки: кубики по баллистике ----------
+function burst(L, t, t0, c, n, cols, seed, spd = 3, size = 0.16, life = 1.0) {
+  const u = t - t0; if (u < 0 || u > life) return;
+  for (let i = 0; i < n; i++) {
+    const a = hash(seed + i * 1.7) * TAU, up = 0.6 + hash(seed + i * 2.3) * 1.2, sp = spd * (0.5 + hash(seed + i * 3.1));
+    const x = c[0] + Math.cos(a) * sp * u, z = c[2] + Math.sin(a) * sp * u, y = Math.max(size / 2, c[1] + up * 3 * u - 9.8 * u * u * 0.5);
+    const s = size * (1 - u / life);
+    if (s > 0.02) box(L, MT(x, y, z), [0, 0, 0], [s, s, s], cols[i % cols.length], { n: 1, cols: {} });
+  }
+}
+// ---------- Сборка кадра ----------
+const GOSSIPS = [["grimace", "#ff5a8a", "#a0623a"], ["tongue", "#5ab4ff", "#7a4a2a"], ["grimace2", "#ffd23f", "#8f5730"], ["laugh", "#7ad85a", "#9a6a40"], ["surprised", "#c77dff", "#6d4427"], ["proud", "#ff8a3d", "#8a5a36"]];
+function gossipObjs(t) {
+  const out = [];
+  if (t < EV.L9 - 0.1 || t > EV.schitat + 1.2) return out;
+  GOSSIPS.forEach(([face, bow, fur], i) => {
+    const ti = lerp(EV.kumushek, EV.pyat + 0.3, i / 5), x = -3.4 + i * 1.25, y = 4.75, z = 0.2;
+    const pop = spr(t, ti, 0.7);
+    const cnt = inv(EV.L10, EV.E10, t) * 6, bump = t > EV.L10 && cnt > i && cnt < i + 1 ? Math.sin((cnt - i) * PI) : 0;
+    const gone = t > EV.schitat;
+    const L = [];
+    if (!gone && pop > 0.01) gossipHead(L, chain(MT(x, y + 0.25 * bump + (1 - pop) * -1.5, z), MY_(0.3 + 0.15 * wob(t, 0.8, i)), MS(Math.max(0.01, pop) * 0.95)), face, bow, fur);
+    if (gone) burst(L, t, EV.schitat + i * 0.04, [x, y, z], 10, [fur, bow, MSK], i * 11, 2.2, 0.2, 1.1);
+    out.push(OBJ(L, [x, y, z]));
+  });
+  return out;
+}
+function clearingObjs(t) {
+  const objs = [];
+  objs.push(...CLEAR_TREES);
+  const mp = monkeyPose(t), bp = bearPose(t);
+  const monB = monkeyBoxes(mp), bearB = bearBoxes(bp);
+  // зеркало падает с неба
+  const dropY = t < T_LAND ? 9 * (1 - easeIn(inv(0.15, T_LAND, t))) : 0.35 * hop(t, T_LAND, 0.35);
+  const refl = () => {
+    const R = MREF(ZM);
+    return [OBJ(monkeyBoxes(mp, R), ap(R, [mp.x, 1.2, mp.z])), OBJ(bearBoxes(bp, R), ap(R, [bp.x, 1.3, bp.z]))];
+  };
+  objs.push(mirrorObj(dropY, refl));
+  objs.push(OBJ(monB, [mp.x, 1.0 + (mp.lift || 0), mp.z]));
+  objs.push(OBJ(bearB, [bp.x, 1.3, bp.z]));
+  const dust = []; burst(dust, t, T_LAND, [0, 0.1, ZM + 0.4], 18, ["#8a5a2e", "#6cc04a", "#c9ab74"], 3, 3.2, 0.22, 0.9);
+  burst(dust, t, EV.tolk + 0.05, [BEAR_SPOT[0] + 0.5, 0.5, BEAR_SPOT[1] + 0.2], 7, ["#ffffff", "#e9e9e9"], 7, 1.6, 0.12, 0.6);
+  if (dust.length) objs.push(OBJ(dust, [0, 0.5, ZM + 1]));
+  objs.push(...gossipObjs(t));
+  return { objs, mp, bp };
+}
+function villageObjs(t) {
+  const objs = [VIL_STATIC.houses, VIL_STATIC.trees, VIL_STATIC.fences, VIL_STATIC.board, VIL_STATIC.table].flat();
+  // вывеска «ВЧЕРА» на доме Климыча
+  const sv = spr(t, EV.vchera - 0.1, 0.7);
+  if (sv > 0.01) { const L = []; box(L, chain(MT(4.0, 3.55, -4.42), MS(Math.max(0.01, sv))), [0, 0, 0], [2.0, 0.7, 0.12], "#2b1b3e", { n: 1, img: { f: SIGNS.vchera } }); objs.push(OBJ(L, [4.0, 3.55, -4.3])); }
+  for (const p of peoplePoses(t)) {
+    const L = humanBoxes(p);
+    if (p.scroll) { const M = chain(MT(p.x, 0, p.z), MY_(p.ry), MT(0, 1.32, 0.55)); box(L, M, [0, 0, 0], [0.95, 0.42, 0.05], "#fbf3dc", { n: 1, img: { f: SIGNS.vzyatki } }); box(L, M, [-0.5, 0, 0], [0.09, 0.5, 0.09], "#c9a66b", { n: 1 }); box(L, M, [0.5, 0, 0], [0.09, 0.5, 0.09], "#c9a66b", { n: 1 }); }
+    objs.push(OBJ(L, [p.x, 1.1, p.z]));
+  }
+  // мешочек с монетами: ползёт по столу к Климычу, он берёт его рукой и уносит за спину
+  const bagU = ease(inv(EV.L18 - 0.2, EV.klimych + 0.4, t));
+  if (t > EV.L18 - 0.6) {
+    const k = peoplePoses(t).find((q) => q.c === PEOPLE.klim);
+    const a = k.armR, hand = ap(chain(MT(k.x, 0, k.z), MY_(k.ry), MT(-0.41, 1.5, 0), MZ_(-(a[1] || 0)), MX_(a[0] || 0)), [0, -0.78, 0]);
+    const onTable = [lerp(2.6, 3.75, bagU), 0.89, lerp(-1.75, -2.2, bagU)];
+    const take = ease(inv(EV.nechist - 0.05, EV.nechist + 0.12, t));
+    const pos = [lerp(onTable[0], hand[0], take), lerp(onTable[1], hand[1] - 0.2, take), lerp(onTable[2], hand[2], take)];
+    const L = []; bagBoxes(L, chain(MT(pos[0], pos[1], pos[2]), MS(lerp(1, 0.85, take)))); objs.push(OBJ(L, [pos[0], pos[1] + 0.2, pos[2] + (take > 0.5 ? -0.3 : 0.1)]));
+  }
+  return objs;
+}
+let VIL_STATIC = null;
+function initVillage() {
+  VIL_STATIC = {
+    houses: [houseObj(4.0, -6.0, 4.6, 3.0, 2.9, "#c0392b"), houseObj(-9.5, -8.5, 4.0, 3.0, 2.6, "#2f6fc0"), houseObj(10.5, -8.0, 4.2, 3.2, 2.7, "#3e9a4a"), houseObj(-11, 4.5, 3.6, 3.0, 2.5, "#d4b13a", "f", 1.57), houseObj(12, 3.5, 3.6, 3.0, 2.6, "#8e5bb5", "f", -1.57)],
+    trees: [[-6.5, -11, 4, 0], [0.5, -11.5, 5, 1], [7.5, -12, 4, 0], [-14, -3, 4, 1], [14.5, -3.5, 5, 0], [-11, 7, 3, 1], [8, 6.5, 4, 0]].map((a) => treeObj(...a)),
+    fences: [fenceObj(-14, -7, -5.5), fenceObj(7, 14, -5.0)],
+    board: [boardObj(BOARD[0], BOARD[1])],
+    table: [tableObj(TABLE[0], TABLE[1])],
+  };
+}
+
+// ---------- Проба: каждый герой крупно во всех позах подряд (PROBE=cast PROBE_PAGE=N) ----------
+// страницы 0–2: Мартышка через весь ролик, 3: Мишка, 4: Климыч, 5: чтец, 6: Пётр
+function probeCast() {
+  const g = cv.getContext("2d");
+  reset(g); g.fillStyle = "#cfe9f5"; g.fillRect(0, 0, W, H);
+  const page = CFG.probePage, cols = 6, rows = 3, cw = W / cols, ch = H / rows;
+  const N = cols * rows;
+  let times;
+  if (page <= 2) times = Array.from({ length: N }, (_, i) => lerp(0.3, TOTAL - 0.1, (page * N + i) / (3 * N - 1)));
+  else if (page === 3) times = Array.from({ length: N }, (_, i) => lerp(EV.L1, TOTAL - 0.1, i / (N - 1)));
+  else times = Array.from({ length: N }, (_, i) => lerp(EV.L15, EV.E20 + 0.3, i / (N - 1)));
+  times.forEach((t, i) => {
+    const cx = (i % cols) * cw, cy = Math.floor(i / cols) * ch;
+    g.save(); g.beginPath(); g.rect(cx + 2, cy + 2, cw - 4, ch - 4); g.clip();
+    g.fillStyle = "#e6f4fa"; g.fillRect(cx, cy, cw, ch);
+    CAM.cx = cx + cw / 2; CAM.cy = cy + ch * 0.55;
+    let boxes, at, view;
+    if (page <= 2) { const p = monkeyPose(t); boxes = monkeyBoxes({ ...p, x: 0, z: 0, ry: 0.5 }); at = [0, 0.9 + (p.lift || 0), 0]; view = 3.0; }
+    else if (page === 3) { const p = bearPose(t); boxes = bearBoxes({ ...p, x: 0, z: 0, ry: 0.5 }); at = [0, 1.4, 0]; view = 4.6; }
+    else { const P = peoplePoses(t); const want = page === 4 ? PEOPLE.klim : page === 5 ? PEOPLE.reader : PEOPLE.petr; const p = P.find((q) => q.c === want) || P[0]; boxes = humanBoxes({ ...p, x: 0, z: 0, ry: 0.5 + (p.ry - (page === 4 ? 0 : p.ry)) }); if (p.scroll) { const M = chain(MY_(0.5), MT(0, 1.32, 0.55)); box(boxes, M, [0, 0, 0], [0.95, 0.42, 0.05], "#fbf3dc", { n: 1 }); } at = [0, 1.2, 0]; view = 3.8; }
+    setCam([view * 0.45, at[1] + 0.6, view], at, 300);
+    // пол
+    g.fillStyle = "#9ccf7a"; const q = [[-1.5, 0, -1.5], [1.5, 0, -1.5], [1.5, 0, 1.5], [-1.5, 0, 1.5]].map(proj); g.beginPath(); q.forEach((p, k) => (k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.fill();
+    drawObjects(g, [OBJ(boxes, at)]);
+    g.restore();
+    g.fillStyle = "#c00"; g.font = "bold 26px sans-serif"; g.fillText(`${t.toFixed(2)}`, cx + 10, cy + 32);
+  });
+  CAM.cx = W / 2; CAM.cy = H / 2;
+}
+
+// ---------- Кадр: небо → земля → тени → объекты → значки → интерфейс ----------
+const cv = document.getElementById("scene");
+const g = cv.getContext("2d", { alpha: false });
+function render(t) {
+  reset(g);
+  CAM.cx = W / 2; CAM.cy = H / 2;
+  cameraAt(t);
+  const vil = inVillage(t);
+  const mood = vil ? ease(inv(EV.L17 - 0.1, EV.vchera + 0.3, t)) * 0.85 : 0;
+  FOG = mood > 0 ? [lerp(185, 200, mood) | 0, lerp(228, 150, mood) | 0, lerp(250, 140, mood) | 0] : [185, 228, 250];
+  sky(g, mood);
+  if (vil) {
+    drawTerrain(g, VIL.terrain);
+    for (const p of peoplePoses(t)) groundShadow(g, p.x, p.z, 0.4, 0.3, 0.25);
+    groundShadow(g, TABLE[0], TABLE[1], 1.2, 0.65, 0.2);
+    drawObjects(g, villageObjs(t));
+    if (mood > 0) { g.fillStyle = `rgba(40,20,70,${0.22 * mood})`; g.fillRect(0, 0, W, H); }
+    // значки
+    const kq = [KLIM[0] + 0.8, 2.6, KLIM[1] + 0.3];
+    if (t > EV.L18 && t < EV.E18 + 0.4) { pixIcon(g, [7.7, 2.75, -3.3], "…", 1, win(t, EV.L18, EV.E18 + 0.4, 0.2, 0.2)); pixIcon(g, [8.6, 2.75, -2.5], "…", 1, win(t, EV.znayut - 0.3, EV.E18 + 0.4, 0.2, 0.2)); }
+    if (t > EV.petra - 0.1) pixIcon(g, [PETR[0], 3.0 + 0.1 * spr(t, EV.petra), PETR[1]], "?", 1.2, clamp((t - EV.petra + 0.1) / 0.15));
+    if (t > EV.nechist - 0.1 && t < EV.E18 + 0.3) pixIcon(g, kq, "!", 1, win(t, EV.nechist - 0.1, EV.E18 + 0.3, 0.1, 0.2));
+  } else {
+    drawTerrain(g, CLEAR.terrain);
+    const mp = monkeyPose(t), bp = bearPose(t);
+    const lift = Math.max(0, mp.lift || 0);
+    groundShadow(g, mp.x, mp.z, 0.36 / (1 + lift), 0.3 / (1 + lift), 0.24);
+    groundShadow(g, bp.x, bp.z, 0.7, 0.55, 0.26);
+    groundShadow(g, 0, ZM, 2.1, 0.45, 0.2 * clamp((t - 0.6) / 0.5));
+    const { objs } = clearingObjs(t);
+    drawObjects(g, objs);
+    // значки
+    if (t > EV.tolk && t < EV.L3 + 0.2) pixIcon(g, [bp.x, 3.25, bp.z], "!", 1, win(t, EV.tolk, EV.L3 + 0.2, 0.08, 0.25));
+    if (t > EV.L10 - 0.1 && t < EV.schitat + 0.05) {
+      for (let i = 0; i < 6; i++) { const c = inv(EV.L10, EV.E10, t) * 6; if (c > i) { const a = spr(t, lerp(EV.L10, EV.E10, i / 6), 0.5); badge(g, [-3.4 + i * 1.25, 5.7, 0.2], i + 1, a); } }
+    }
+    if (t > EV.L14 - 0.1 && t < EV.E14 + 1.2) adviceBubble(g, [bp.x + 0.3, 3.5, bp.z], spr(t, EV.L14 - 0.1, 0.6), clamp((t - EV.popustu) / 0.9));
+  }
+  cloudWipe(g, inv(T_WIPE1[0], T_WIPE1[1], t));
+  cloudWipe(g, inv(T_WIPE2[0], T_WIPE2[1], t));
+  reset(g);
+  drawTitle(g, t, 1.25, EV.L1 + 0.35);
+  drawTitle(g, t, T_FIN, TOTAL + 5);
+  drawDialog(g, t);
+}
+// номер на портрете кумушки
+function badge(g, p, n, a) {
+  const q = screenAt(p); if (!q.ok || a <= 0) return;
+  const s = Math.round(q.k * 0.5 * Math.min(1.2, a));
+  g.globalAlpha = clamp(a);
+  g.fillStyle = "#1c1c1c"; g.fillRect(Math.round(q.x - s / 2) - 4, Math.round(q.y - s / 2) - 4, s + 8, s + 8);
+  g.fillStyle = "#ffe14d"; g.fillRect(Math.round(q.x - s / 2), Math.round(q.y - s / 2), s, s);
+  g.fillStyle = "#1c1c1c"; g.font = FONT(Math.round(s * 0.7)); g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(n), Math.round(q.x), Math.round(q.y + s * 0.04));
+  g.textAlign = "left"; g.globalAlpha = 1;
+}
+const PQ = new URLSearchParams(location.search);
+const T_Q = PQ.has("t") ? +PQ.get("t") : 0;
+let LAST_T = T_Q;
+const seek = (t) => (CFG.probe ? probeCast(t) : render(t));
+window.addEventListener("hf-seek", (e) => { LAST_T = e.detail.time; seek(LAST_T); });
+let READY = false;
+function boot() { makeSigns(); initVillage(); READY = true; seek(LAST_T); }
+if (document.fonts && document.fonts.load) document.fonts.load("40px AB").then(() => document.fonts.ready).then(boot, boot); else boot();
+
+const tl = gsap.timeline({ paused: true });
+tl.to({ v: 0 }, { v: 1, duration: TOTAL, ease: "none", onUpdate() { const t = tl.time(); if (READY && Math.abs(t - LAST_T) > 1e-6) { LAST_T = t; seek(t); } } }, 0);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+
+    </script>
+  </body>
+</html>
