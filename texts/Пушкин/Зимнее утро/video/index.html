@@ -1,0 +1,1137 @@
+<!doctype html>
+<!-- Собрано build.py из template.tpl и src/*.js — правьте их, не этот файл. -->
+<html lang="ru" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/motion.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #9fb8ff; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #9fb8ff; }
+      #scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #fontwarm { position: absolute; left: 0; top: 0; width: 8px; height: 8px; overflow: hidden; opacity: 0; white-space: nowrap; }
+      @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 700; src: url("assets/fonts/mplusr-700.woff2") format("woff2"); }
+      @font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; src: url("assets/fonts/mplusr-800.woff2") format("woff2"); }
+      .f7 { font-family: "M PLUS Rounded 1c"; font-weight: 700; }
+      .f8 { font-family: "M PLUS Rounded 1c"; font-weight: 800; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="80.120" data-width="1920" data-height="1080">
+      <canvas id="scene" width="1920" height="1080" data-layout-allow-overflow></canvas>
+      <div id="fontwarm" data-layout-allow-overflow><span class="f7">Зимнее утро А. С. Пушкин 1829 была в сети вечор ✓ 08:01 Мороз и солнце; день чудесный! Ещё ты дремлешь, друг прелестный — Пора, красавица, проснись: Открой сомкнуты негой взоры Навстречу северной Авроры, Звездою севера явись! Вечор, ты помнишь, вьюга злилась, На мутном небе мгла носилась; Луна, как бледное пятно, Сквозь тучи мрачные желтела, И ты печальная сидела — А нынче… погляди в окно: Под голубыми небесами Великолепными коврами, Блестя на солнце, снег лежит; Прозрачный лес один чернеет, И ель сквозь иней зеленеет, И речка подо льдом блестит. Вся комната янтарным блеском Озарена. Весёлым треском Трещит затопленная печь. Приятно думать у лежанки. Но знаешь: не велеть ли в санки Кобылку бурую запречь? Скользя по утреннему снегу, Друг милый, предадимся бегу Нетерпеливого коня И навестим поля пустые, Леса, недавно столь густые, И берег, милый для меня.</span><span class="f8">Зимнее утро МОРОЗ! ТРЕСК! Опрос Да! Конечно, да! Мороз и солнце; день чудесный! Ещё ты дремлешь, друг прелестный — Пора, красавица, проснись: Открой сомкнуты негой взоры Навстречу северной Авроры, Звездою севера явись! Вечор, ты помнишь, вьюга злилась, На мутном небе мгла носилась; Луна, как бледное пятно, Сквозь тучи мрачные желтела, И ты печальная сидела — А нынче… погляди в окно: Под голубыми небесами Великолепными коврами, Блестя на солнце, снег лежит; Прозрачный лес один чернеет, И ель сквозь иней зеленеет, И речка подо льдом блестит. Вся комната янтарным блеском Озарена. Весёлым треском Трещит затопленная печь. Приятно думать у лежанки. Но знаешь: не велеть ли в санки Кобылку бурую запречь? Скользя по утреннему снегу, Друг милый, предадимся бегу Нетерпеливого коня И навестим поля пустые, Леса, недавно столь густые, И берег, милый для меня.</span></div>
+      <audio id="voice" class="clip" src="assets/voice.mp3" data-start="3.600" data-duration="71.120" data-track-index="10" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="80.120" data-track-index="11" data-volume="1"></audio>
+    </div>
+    <script>const CFG = {"v0":3.6,"total":80.12,"ev":{"V0":3.6,"total":80.12,"L1":3.69,"L2":7.12,"L3":9.69,"L4":12.26,"L5":14.61,"L6":16.84,"L7":19.89,"L8":22.91,"L9":25.34,"L10":27.46,"L11":29.81,"L12":31.95,"L13":34.99,"L14":36.77,"L15":38.74,"L16":41.34,"L17":43.48,"L18":45.72,"L19":48.57,"L20":50.88,"L21":53.23,"L22":55.3,"L23":57.35,"L24":59.64,"L25":62.39,"L26":64.36,"L27":66.7,"L28":68.2,"L29":70.07,"L30":72.77,"E1":6.59,"E2":9.15,"E3":11.75,"E4":14.23,"E5":16.56,"E6":18.54,"E7":22.48,"E8":24.87,"E9":27.2,"E10":29.4,"E11":31.45,"E12":33.81,"E13":36.63,"E14":38.48,"E15":40.91,"E16":43.22,"E17":45.39,"E18":47.32,"E19":50.82,"E20":53.14,"E21":54.82,"E22":56.82,"E23":59.55,"E24":61.04,"E25":64.31,"E26":66.42,"E27":67.95,"E28":70.01,"E29":72.4,"E30":74.5,"moroz":3.69,"solnce":4.34,"dremlesh":7.53,"pora":9.69,"prosnis":11.03,"otkroy":12.26,"vzory":13.74,"avrory":15.89,"zvezdoyu":16.84,"yavis":18.15,"vechor":19.89,"vyuga":21.49,"mgla":23.75,"luna":25.34,"pyatno":26.6,"zheltela":28.96,"pechalnaya":30.21,"nynche":32.02,"okno":33.39,"nebesami":35.78,"kovrami":37.69,"blestya":38.74,"les":42.03,"el":43.61,"rechka":45.82,"blestit":46.78,"komnata":48.88,"yantarnym":49.53,"ozarena":50.88,"treskom":52.47,"treshit":53.23,"pech":54.42,"dumat":55.65,"lezhanki":56.15,"znaesh":57.41,"sanki":58.94,"kobylku":59.64,"zaprech":60.55,"skolzya":62.39,"snegu":63.65,"predadimsya":65.22,"konya":67.49,"polya":68.84,"lesa":70.07,"bereg":72.84,"menya":74.16,"fin":75.85},"lines":[{"n":1,"st":1,"text":"Мороз и солнце; день чудесный!","s":3.69,"e":6.59,"words":[{"w":"Мороз","s":3.69,"e":4.23},{"w":"и","s":4.23,"e":4.34},{"w":"солнце;","s":4.34,"e":5.12},{"w":"день","s":5.29,"e":5.72},{"w":"чудесный!","s":5.72,"e":6.59}]},{"n":2,"st":1,"text":"Ещё ты дремлешь, друг прелестный —","s":7.12,"e":9.15,"words":[{"w":"Ещё","s":7.12,"e":7.4},{"w":"ты","s":7.4,"e":7.53},{"w":"дремлешь,","s":7.53,"e":8.13},{"w":"друг","s":8.2,"e":8.47},{"w":"прелестный","s":8.47,"e":9.15},{"w":"—","s":8.47,"e":9.15}]},{"n":3,"st":1,"text":"Пора, красавица, проснись:","s":9.69,"e":11.75,"words":[{"w":"Пора,","s":9.69,"e":10.09},{"w":"красавица,","s":10.15,"e":10.88},{"w":"проснись:","s":11.03,"e":11.75}]},{"n":4,"st":1,"text":"Открой сомкнуты негой взоры","s":12.26,"e":14.23,"words":[{"w":"Открой","s":12.26,"e":12.68},{"w":"сомкнуты","s":12.68,"e":13.48},{"w":"негой","s":13.48,"e":13.74},{"w":"взоры","s":13.74,"e":14.23}]},{"n":5,"st":1,"text":"Навстречу северной Авроры,","s":14.61,"e":16.56,"words":[{"w":"Навстречу","s":14.61,"e":15.22},{"w":"северной","s":15.22,"e":15.82},{"w":"Авроры,","s":15.89,"e":16.56}]},{"n":6,"st":1,"text":"Звездою севера явись!","s":16.84,"e":18.54,"words":[{"w":"Звездою","s":16.84,"e":17.46},{"w":"севера","s":17.46,"e":18.15},{"w":"явись!","s":18.15,"e":18.54}]},{"n":7,"st":2,"text":"Вечор, ты помнишь, вьюга злилась,","s":19.89,"e":22.48,"words":[{"w":"Вечор,","s":19.89,"e":20.58},{"w":"ты","s":20.69,"e":20.79},{"w":"помнишь,","s":20.79,"e":21.38},{"w":"вьюга","s":21.49,"e":21.97},{"w":"злилась,","s":21.97,"e":22.48}]},{"n":8,"st":2,"text":"На мутном небе мгла носилась;","s":22.91,"e":24.87,"words":[{"w":"На","s":22.91,"e":23.02},{"w":"мутном","s":23.02,"e":23.48},{"w":"небе","s":23.48,"e":23.75},{"w":"мгла","s":23.75,"e":24.18},{"w":"носилась;","s":24.18,"e":24.87}]},{"n":9,"st":2,"text":"Луна, как бледное пятно,","s":25.34,"e":27.2,"words":[{"w":"Луна,","s":25.34,"e":25.83},{"w":"как","s":25.88,"e":26.07},{"w":"бледное","s":26.07,"e":26.6},{"w":"пятно,","s":26.6,"e":27.2}]},{"n":10,"st":2,"text":"Сквозь тучи мрачные желтела,","s":27.46,"e":29.4,"words":[{"w":"Сквозь","s":27.46,"e":27.82},{"w":"тучи","s":27.82,"e":28.13},{"w":"мрачные","s":28.13,"e":28.96},{"w":"желтела,","s":28.96,"e":29.4}]},{"n":11,"st":2,"text":"И ты печальная сидела —","s":29.81,"e":31.45,"words":[{"w":"И","s":29.81,"e":29.89},{"w":"ты","s":29.89,"e":30.21},{"w":"печальная","s":30.21,"e":30.88},{"w":"сидела","s":30.88,"e":31.45},{"w":"—","s":30.88,"e":31.45}]},{"n":12,"st":2,"text":"А нынче… погляди в окно:","s":31.95,"e":33.81,"words":[{"w":"А","s":31.95,"e":32.02},{"w":"нынче…","s":32.02,"e":32.64},{"w":"погляди","s":32.99,"e":33.35},{"w":"в","s":33.35,"e":33.39},{"w":"окно:","s":33.39,"e":33.81}]},{"n":13,"st":3,"text":"Под голубыми небесами","s":34.99,"e":36.63,"words":[{"w":"Под","s":34.99,"e":35.1},{"w":"голубыми","s":35.1,"e":35.78},{"w":"небесами","s":35.78,"e":36.63}]},{"n":14,"st":3,"text":"Великолепными коврами,","s":36.77,"e":38.48,"words":[{"w":"Великолепными","s":36.77,"e":37.69},{"w":"коврами,","s":37.69,"e":38.48}]},{"n":15,"st":3,"text":"Блестя на солнце, снег лежит;","s":38.74,"e":40.91,"words":[{"w":"Блестя","s":38.74,"e":39.28},{"w":"на","s":39.28,"e":39.41},{"w":"солнце,","s":39.41,"e":39.95},{"w":"снег","s":39.95,"e":40.44},{"w":"лежит;","s":40.44,"e":40.91}]},{"n":16,"st":3,"text":"Прозрачный лес один чернеет,","s":41.34,"e":43.22,"words":[{"w":"Прозрачный","s":41.34,"e":42.03},{"w":"лес","s":42.03,"e":42.3},{"w":"один","s":42.3,"e":42.55},{"w":"чернеет,","s":42.55,"e":43.22}]},{"n":17,"st":3,"text":"И ель сквозь иней зеленеет,","s":43.48,"e":45.39,"words":[{"w":"И","s":43.48,"e":43.61},{"w":"ель","s":43.61,"e":43.95},{"w":"сквозь","s":43.95,"e":44.37},{"w":"иней","s":44.42,"e":44.73},{"w":"зеленеет,","s":44.73,"e":45.39}]},{"n":18,"st":3,"text":"И речка подо льдом блестит.","s":45.72,"e":47.32,"words":[{"w":"И","s":45.72,"e":45.82},{"w":"речка","s":45.82,"e":46.24},{"w":"подо","s":46.24,"e":46.5},{"w":"льдом","s":46.5,"e":46.78},{"w":"блестит.","s":46.78,"e":47.32}]},{"n":19,"st":4,"text":"Вся комната янтарным блеском","s":48.57,"e":50.82,"words":[{"w":"Вся","s":48.57,"e":48.88},{"w":"комната","s":48.88,"e":49.53},{"w":"янтарным","s":49.53,"e":50.2},{"w":"блеском","s":50.2,"e":50.82}]},{"n":20,"st":4,"text":"Озарена. Весёлым треском","s":50.88,"e":53.14,"words":[{"w":"Озарена.","s":50.88,"e":51.49},{"w":"Весёлым","s":51.97,"e":52.47},{"w":"треском","s":52.47,"e":53.14}]},{"n":21,"st":4,"text":"Трещит затопленная печь.","s":53.23,"e":54.82,"words":[{"w":"Трещит","s":53.23,"e":53.66},{"w":"затопленная","s":53.66,"e":54.42},{"w":"печь.","s":54.42,"e":54.82}]},{"n":22,"st":4,"text":"Приятно думать у лежанки.","s":55.3,"e":56.82,"words":[{"w":"Приятно","s":55.3,"e":55.65},{"w":"думать","s":55.65,"e":56.08},{"w":"у","s":56.08,"e":56.15},{"w":"лежанки.","s":56.15,"e":56.82}]},{"n":23,"st":4,"text":"Но знаешь: не велеть ли в санки","s":57.35,"e":59.55,"words":[{"w":"Но","s":57.35,"e":57.41},{"w":"знаешь:","s":57.41,"e":57.98},{"w":"не","s":58.31,"e":58.42},{"w":"велеть","s":58.42,"e":58.76},{"w":"ли","s":58.76,"e":58.9},{"w":"в","s":58.9,"e":58.94},{"w":"санки","s":58.94,"e":59.55}]},{"n":24,"st":4,"text":"Кобылку бурую запречь?","s":59.64,"e":61.04,"words":[{"w":"Кобылку","s":59.64,"e":60.17},{"w":"бурую","s":60.17,"e":60.55},{"w":"запречь?","s":60.55,"e":61.04}]},{"n":25,"st":5,"text":"Скользя по утреннему снегу,","s":62.39,"e":64.31,"words":[{"w":"Скользя","s":62.39,"e":62.95},{"w":"по","s":62.95,"e":63.07},{"w":"утреннему","s":63.07,"e":63.65},{"w":"снегу,","s":63.65,"e":64.31}]},{"n":26,"st":5,"text":"Друг милый, предадимся бегу","s":64.36,"e":66.42,"words":[{"w":"Друг","s":64.36,"e":64.69},{"w":"милый,","s":64.69,"e":65.12},{"w":"предадимся","s":65.22,"e":65.91},{"w":"бегу","s":65.91,"e":66.42}]},{"n":27,"st":5,"text":"Нетерпеливого коня","s":66.7,"e":67.95,"words":[{"w":"Нетерпеливого","s":66.7,"e":67.49},{"w":"коня","s":67.49,"e":67.95}]},{"n":28,"st":5,"text":"И навестим поля пустые,","s":68.2,"e":70.01,"words":[{"w":"И","s":68.2,"e":68.28},{"w":"навестим","s":68.28,"e":68.84},{"w":"поля","s":68.84,"e":69.26},{"w":"пустые,","s":69.26,"e":70.01}]},{"n":29,"st":5,"text":"Леса, недавно столь густые,","s":70.07,"e":72.4,"words":[{"w":"Леса,","s":70.07,"e":70.64},{"w":"недавно","s":70.64,"e":71.25},{"w":"столь","s":71.25,"e":71.66},{"w":"густые,","s":71.66,"e":72.4}]},{"n":30,"st":5,"text":"И берег, милый для меня.","s":72.77,"e":74.5,"words":[{"w":"И","s":72.77,"e":72.84},{"w":"берег,","s":72.84,"e":73.46},{"w":"милый","s":73.62,"e":73.99},{"w":"для","s":73.99,"e":74.16},{"w":"меня.","s":74.16,"e":74.5}]}],"probe":"","probePage":0};</script>
+    <script>
+// ---------- Общие функции: время, пружины, случайность по зерну ----------
+const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
+const EV = CFG.ev;
+const TOTAL = CFG.total;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const inv = (a, b, v) => clamp((v - a) / (b - a));
+const ease = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeOut = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const easeIn = (u) => Math.pow(clamp(u), 3);
+const easeIO = (u) => { u = clamp(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const hash2 = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7 + 17.13) * 43758.5453; return s - Math.floor(s); };
+function rng(seed) { let s = (Math.floor(seed * 9301 + 49297) % 233280) || 1; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+// пружина Motion → u(0…1) с перелётом; кадр детерминирован
+function makeSpring(stiffness, damping) {
+  try {
+    const gen = Motion.spring({ keyframes: [0, 1], stiffness, damping, mass: 1 });
+    const N = 160, arr = [];
+    for (let i = 0; i <= N; i++) arr.push(gen.next(i * 1400 / N).value);
+    return (u) => { u = clamp(u); const f = u * N, i = Math.floor(f); return i >= N ? arr[N] : lerp(arr[i], arr[i + 1], f - i); };
+  } catch (e) { return (u) => { u = clamp(u); return 1 - Math.cos(u * 9) * Math.exp(-u * 6); }; }
+}
+const SPRING = makeSpring(260, 14);
+const SOFT = makeSpring(140, 18);
+const spr = (t, t0, k = 1) => (t <= t0 ? 0 : SPRING((t - t0) / (1.4 * k)));
+const sprS = (t, t0, k = 1) => (t <= t0 ? 0 : SOFT((t - t0) / (1.4 * k)));
+const win = (t, a, b, fi = 0.3, fo = 0.3) => Math.min(ease(inv(a, a + fi, t)), 1 - ease(inv(b - fo, b, t)));
+const wob = (t, f, ph = 0) => Math.sin(t * f * TAU + ph);
+function reset(g) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.filter = "none"; g.shadowBlur = 0; g.shadowColor = "transparent"; g.lineCap = "round"; g.lineJoin = "round"; }
+function mk(w, h) { const c = document.createElement("canvas"); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; }
+// кусочно-линейная интерпольация по ключам [[t, v], …] со сглаживанием
+function keys(t, ks, fn = easeIO) {
+  if (t <= ks[0][0]) return ks[0][1];
+  for (let i = 1; i < ks.length; i++) if (t <= ks[i][0]) return lerp(ks[i - 1][1], ks[i][1], fn(inv(ks[i - 1][0], ks[i][0], t)));
+  return ks[ks.length - 1][1];
+}
+// стикеры живут «на двойках»: 15 фаз в секунду, как анимированные стикеры мессенджера
+const FPS_D = 15;
+const qt = (t) => Math.floor(t * FPS_D + 1e-6) / FPS_D;
+const FONT = '"M PLUS Rounded 1c", sans-serif';
+const font = (px, w = 700) => `${w} ${px}px ${FONT}`;
+function rr(g, x, y, w, h, r) { const c = (v) => Math.max(0, Math.min(v, Math.abs(w) / 2, Math.abs(h) / 2)); g.beginPath(); g.roundRect(x, y, w, h, Array.isArray(r) ? r.map(c) : c(r)); }
+// окно жизни элемента: появление пружиной и уход
+const pop = (t, a, b, k = 1) => (t < a || t > b + 0.22 ? 0 : Math.min(spr(t, a, k), 1 - easeIn(inv(b, b + 0.22, t))));
+
+// ---------- Стикер: рисунок + белая вырубка по контуру + мягкая тень ----------
+// Рисунок делается в своём холсте с центром (0,0), белая обводка — штамп силуэта по кругу.
+const _stkCache = new Map();
+const _pool = new Map();
+function poolCanvas(S, slot) {
+  const k = S + ":" + slot;
+  if (!_pool.has(k)) _pool.set(k, mk(S, S));
+  const c = _pool.get(k); const cg = c.getContext("2d"); reset(cg); cg.clearRect(0, 0, S, S);
+  return c;
+}
+function stickerImg(key, size, draw, R = 12) {
+  if (key && _stkCache.has(key)) return _stkCache.get(key);
+  const S = Math.ceil(size + 2 * R + 10);
+  const a = key ? mk(S, S) : poolCanvas(S, "a"), ag = a.getContext("2d");
+  reset(ag); ag.translate(S / 2, S / 2); draw(ag); reset(ag);
+  const s = key ? mk(S, S) : poolCanvas(S, "s"), sg = s.getContext("2d");
+  sg.drawImage(a, 0, 0); sg.globalCompositeOperation = "source-in"; sg.fillStyle = "#ffffff"; sg.fillRect(0, 0, S, S); reset(sg);
+  const o = key ? mk(S, S) : poolCanvas(S, "o"), og = o.getContext("2d");
+  for (const r of [R, R * 0.66, R * 0.33]) for (let i = 0; i < 24; i++) { const an = (i / 24) * TAU; og.drawImage(s, Math.cos(an) * r, Math.sin(an) * r); }
+  og.drawImage(a, 0, 0);
+  if (key) _stkCache.set(key, o);
+  return o;
+}
+// нарисовать стикер сразу (кадр анимированного стикера живёт до следующего вызова)
+function stk(g, key, size, draw, x, y, scale = 1, rot = 0, alpha = 1, R = 12) {
+  if (scale <= 0.002 || alpha <= 0.002) return;
+  const img = stickerImg(key, size, draw, R);
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(scale, scale); g.globalAlpha *= alpha;
+  g.shadowColor = "rgba(40,30,110,0.30)"; g.shadowBlur = 28; g.shadowOffsetY = 14;
+  g.drawImage(img, -img.width / 2, -img.height / 2);
+  g.restore();
+}
+// анимированный стикер «на двойках»: кадр цикла кэшируется по номеру фазы
+function stkLoop(g, name, size, period, drawAt, t, x, y, scale = 1, rot = 0, alpha = 1, R = 12) {
+  const n = Math.max(1, Math.round(period * FPS_D));
+  const i = Math.floor(t * FPS_D + 1e-6) % n;
+  stk(g, name + "@" + i, size, (c) => drawAt(c, i / n), x, y, scale, rot, alpha, R);
+}
+// общие кисти плоской стикерной графики
+function fillC(g, col) { g.fillStyle = col; g.fill(); }
+function strokeC(g, col, w) { g.strokeStyle = col; g.lineWidth = w; g.stroke(); }
+function circ(g, x, y, r) { g.beginPath(); g.arc(x, y, r, 0, TAU); }
+function ellp(g, x, y, rx, ry, a = 0) { g.beginPath(); g.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a, 0, TAU); }
+// блик: светлая дуга сверху-слева, как на виниловой наклейке
+function gloss(g, x, y, rx, ry, a = 0.35) { g.save(); g.globalAlpha *= a; ellp(g, x, y, rx, ry, -0.5); fillC(g, "#ffffff"); g.restore(); }
+// искра-звёздочка (блеск снега, звезда севера)
+function spark(g, x, y, r, col = "#ffffff") {
+  g.beginPath(); g.moveTo(x, y - r); g.quadraticCurveTo(x, y, x + r, y); g.quadraticCurveTo(x, y, x, y + r); g.quadraticCurveTo(x, y, x - r, y); g.quadraticCurveTo(x, y, x, y - r);
+  fillC(g, col);
+}
+// надпись-наклейка внутри стикера: жирный текст с контрастной обводкой
+function stkText(g, txt, x, y, px, fill, stroke, w = 12) {
+  g.font = font(px, 800); g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+  g.strokeStyle = stroke; g.lineWidth = w; g.strokeText(txt, x, y); g.fillStyle = fill; g.fillText(txt, x, y);
+}
+
+// ---------- Герои в стикерной технике: плоские заливки, мягкие блики, без чёрного контура ----------
+const SKIN = "#f7cfae", SKIN2 = "#e9b089", HAIR = "#3b2417", HAIR2 = "#5a3820", GHAIR = "#6b3a22", GHAIR2 = "#8a4f2c";
+const COAT = "#2e3f7a", COAT2 = "#22306a", SHAWL = "#fbf7f2", SHAWL2 = "#e4dcef", DRESS = "#c58be0", DRESS2 = "#a66cc6";
+const MARE = "#8a4f2a", MARE2 = "#6d3b1d", MANE = "#2f1c12", HOOF = "#2a1a12";
+
+// Пушкин анфас: кудри, бакенбарды. o.blink 0…1, o.mouth: "smile" | "open" | "think", o.lx — взгляд по x
+function pushkinHead(g, o = {}) {
+  const bl = o.blink || 0, lx = o.lx || 0;
+  // затылочная масса кудрей
+  ellp(g, 0, -10, 112, 118); fillC(g, HAIR);
+  ellp(g, -112, 4, 22, 30); fillC(g, SKIN2); ellp(g, 112, 4, 22, 30); fillC(g, SKIN2); // уши
+  ellp(g, 0, 18, 92, 104); fillC(g, SKIN); // лицо
+  // бакенбарды вдоль щёк
+  for (const s of [-1, 1]) {
+    g.beginPath(); g.moveTo(s * 92, -30); g.quadraticCurveTo(s * 104, 40, s * 74, 104); g.quadraticCurveTo(s * 62, 70, s * 72, -20); g.closePath(); fillC(g, HAIR);
+  }
+  // кудри шапкой: кольца с бликом
+  const R = rng(7);
+  for (let i = 0; i < 15; i++) {
+    const a = PI + (i / 14) * PI, rr2 = 98 + R() * 10;
+    const x = Math.cos(a) * rr2 * 1.05, y = -18 + Math.sin(a) * rr2 * 0.92;
+    circ(g, x, y, 25 + R() * 8); fillC(g, i % 2 ? HAIR : HAIR2);
+    g.beginPath(); g.arc(x - 3, y - 3, 12, PI * 1.1, PI * 1.8); strokeC(g, "rgba(255,220,180,0.35)", 4);
+  }
+  // чёлка-завитки на лбу
+  for (const [x, y, r] of [[-40, -64, 22], [-6, -72, 24], [30, -66, 22], [58, -52, 18]]) { circ(g, x, y, r); fillC(g, HAIR2); }
+  // глаза
+  for (const s of [-1, 1]) {
+    const ex = s * 36, ey = 14;
+    ellp(g, ex, ey, 19, 22 * (1 - bl * 0.92)); fillC(g, "#ffffff");
+    if (bl < 0.8) { circ(g, ex + lx * 7, ey + 3, 10.5); fillC(g, "#2b1a10"); circ(g, ex + lx * 7 + 4, ey - 2, 3.6); fillC(g, "#ffffff"); }
+    g.beginPath(); g.moveTo(ex - 22, ey - 34 + (o.mouth === "think" ? -4 * s : 0)); g.quadraticCurveTo(ex, ey - 44, ex + 22, ey - 33); strokeC(g, HAIR, 8);
+  }
+  // нос и румянец
+  ellp(g, 4, 50, 12, 15); fillC(g, SKIN2);
+  g.save(); g.globalAlpha = 0.4; circ(g, -58, 62, 17); fillC(g, "#ff8f8f"); circ(g, 62, 62, 17); fillC(g, "#ff8f8f"); g.restore();
+  // рот
+  if (o.mouth === "open") {
+    g.beginPath(); g.moveTo(-30, 76); g.quadraticCurveTo(4, 120, 34, 74); g.quadraticCurveTo(4, 86, -30, 76); fillC(g, "#8a2a2a");
+    g.beginPath(); g.moveTo(-24, 79); g.quadraticCurveTo(4, 88, 28, 78); g.lineTo(26, 86); g.quadraticCurveTo(4, 94, -22, 86); fillC(g, "#ffffff");
+  } else if (o.mouth === "think") {
+    g.beginPath(); g.moveTo(-14, 84); g.quadraticCurveTo(6, 78, 24, 86); strokeC(g, "#8a3a2a", 6);
+  } else {
+    g.beginPath(); g.moveTo(-28, 78); g.quadraticCurveTo(4, 104, 32, 76); strokeC(g, "#8a3a2a", 7);
+  }
+}
+
+// красавица анфас: пробор, локоны по бокам, лента. o.eyes 0 (закрыты) … 1 (открыты), o.sad, o.lx
+function girlHead(g, o = {}) {
+  const op = o.eyes === undefined ? 1 : o.eyes, lx = o.lx || 0;
+  // волосы сзади
+  g.beginPath(); g.moveTo(-104, -20); g.quadraticCurveTo(-120, 110, -80, 150); g.lineTo(80, 150); g.quadraticCurveTo(120, 110, 104, -20); g.closePath(); fillC(g, GHAIR);
+  ellp(g, 0, -14, 104, 110); fillC(g, GHAIR);
+  ellp(g, 0, 18, 84, 98); fillC(g, SKIN);
+  // пробор и пряди
+  g.beginPath(); g.moveTo(0, -102); g.quadraticCurveTo(-70, -92, -88, 10); g.quadraticCurveTo(-66, -40, -4, -70); g.closePath(); fillC(g, GHAIR);
+  g.beginPath(); g.moveTo(0, -102); g.quadraticCurveTo(70, -92, 88, 10); g.quadraticCurveTo(66, -40, 4, -70); g.closePath(); fillC(g, GHAIR);
+  g.beginPath(); g.moveTo(-40, -92); g.quadraticCurveTo(-60, -70, -70, -36); strokeC(g, GHAIR2, 5);
+  // локоны-спирали у висков
+  for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { circ(g, s * (94 + k * 4), 24 + k * 30, 17 - k * 2); fillC(g, k % 2 ? GHAIR2 : GHAIR); }
+  // лента
+  g.beginPath(); g.moveTo(-82, -50); g.quadraticCurveTo(0, -118, 82, -50); strokeC(g, "#ff5c93", 13);
+  // глаза
+  for (const s of [-1, 1]) {
+    const ex = s * 33, ey = 18;
+    if (op > 0.12) {
+      ellp(g, ex, ey, 18, 21 * op); fillC(g, "#ffffff");
+      circ(g, ex + lx * 6, ey + 2, 11 * Math.min(1, op + 0.2)); fillC(g, "#3a2a5a"); circ(g, ex + lx * 6 + 4, ey - 3, 3.6); fillC(g, "#ffffff");
+      g.beginPath(); g.moveTo(ex - 20, ey - 18 * op); g.quadraticCurveTo(ex, ey - 26 * op - 2, ex + 21, ey - 17 * op); strokeC(g, "#2a1a20", 5);
+      g.beginPath(); g.moveTo(ex + s * 18, ey - 16 * op); g.lineTo(ex + s * 27, ey - 24 * op); strokeC(g, "#2a1a20", 4);
+    } else {
+      g.beginPath(); g.moveTo(ex - 18, ey); g.quadraticCurveTo(ex, ey + 12, ex + 18, ey); strokeC(g, "#2a1a20", 5);
+      g.beginPath(); g.moveTo(ex + s * 14, ey + 5); g.lineTo(ex + s * 22, ey + 11); strokeC(g, "#2a1a20", 3.5);
+    }
+    // брови
+    const sad = o.sad ? 1 : 0;
+    g.beginPath(); g.moveTo(ex - 18, ey - 36 - sad * s * 6); g.quadraticCurveTo(ex, ey - 44, ex + 18, ey - 36 + sad * s * 6); strokeC(g, GHAIR, 5);
+  }
+  g.save(); g.globalAlpha = 0.45; circ(g, -54, 60, 15); fillC(g, "#ff8fae"); circ(g, 54, 60, 15); fillC(g, "#ff8fae"); g.restore();
+  ellp(g, 0, 48, 6, 7); fillC(g, SKIN2);
+  if (o.sad) { g.beginPath(); g.moveTo(-14, 82); g.quadraticCurveTo(0, 74, 14, 82); strokeC(g, "#b04a5a", 5); }
+  else if (o.yawn) { ellp(g, 0, 80, 12, 15 * o.yawn); fillC(g, "#b04a5a"); }
+  else { g.beginPath(); g.moveTo(-18, 76); g.quadraticCurveTo(0, 90, 18, 76); strokeC(g, "#b04a5a", 5); }
+}
+
+// ---------- Бурая кобылка, вид сбоку, морда вправо ----------
+// mode: "gallop" (ph — фаза 0…1), "stomp" (передняя правая бьёт копытом, остальные стоят), "stand"
+// (0,0) — точка земли под серединой брюха. Ступни на земле в "stand"/"stomp" ровно на y=0.
+function mareLeg(g, hx, hy, a1, a2, L1, L2, front, col) {
+  const kx = hx - Math.sin(a1) * L1, ky = hy + Math.cos(a1) * L1;
+  const fx = kx - Math.sin(a2) * L2, fy = ky + Math.cos(a2) * L2;
+  g.lineCap = "round";
+  g.beginPath(); g.moveTo(hx, hy); g.lineTo(kx, ky); strokeC(g, col, front ? 26 : 30);
+  g.beginPath(); g.moveTo(kx, ky); g.lineTo(fx, fy - 6); strokeC(g, col, 17);
+  // копыто: ровная подошва
+  g.save(); g.translate(fx, fy); g.rotate(-a2 * 0.5);
+  g.beginPath(); g.moveTo(-12, -14); g.lineTo(12, -14); g.lineTo(15, 0); g.lineTo(-13, 0); g.closePath(); fillC(g, HOOF);
+  g.restore();
+  return [fx, fy];
+}
+function marePose(mode, ph) {
+  // углы: от вертикали вниз, плюс — назад (к хвосту, влево)
+  if (mode === "gallop") {
+    const s = (o) => Math.sin((ph + o) * TAU), c = (o) => Math.max(0, Math.sin((ph + o) * TAU + 1.2));
+    return {
+      body: Math.sin(ph * TAU * 2) * 5, tilt: Math.sin(ph * TAU) * 0.04,
+      // дальняя пара (рисуется темнее) и ближняя пара
+      legs: [
+        { front: false, far: true, a1: 0.25 + 0.55 * s(0.22), bend: 0.9 * c(0.22) },
+        { front: true, far: true, a1: -0.15 + 0.6 * s(0.68), bend: 1.4 * c(0.68) },
+        { front: false, far: false, a1: 0.25 + 0.55 * s(0), bend: 0.9 * c(0) },
+        { front: true, far: false, a1: -0.15 + 0.6 * s(0.45), bend: 1.4 * c(0.45) },
+      ], head: Math.sin(ph * TAU) * 0.08, tail: 0.5 + 0.15 * Math.sin(ph * TAU),
+    };
+  }
+  const k = mode === "stomp" ? Math.max(0, Math.sin(ph * TAU)) : 0;
+  return {
+    body: 0, tilt: 0,
+    legs: [
+      { front: false, far: true, a1: 0.12, bend: 0 }, { front: true, far: true, a1: 0.02, bend: 0 },
+      { front: false, far: false, a1: 0.08, bend: 0 }, { front: true, far: false, a1: -0.95 * k, bend: 1.25 * k },
+    ], head: -0.1 * k + 0.05, tail: 0.25,
+  };
+}
+function mare(g, mode = "stand", ph = 0, harness = true, settle = 0) {
+  let P = marePose(mode, ph);
+  if (mode === "gallop" && settle > 0) { // плавно из галопа в стойку: ноги под тело, копыта к земле
+    const S = marePose("stand", 0), k = clamp(settle);
+    P = { body: lerp(P.body, S.body, k), tilt: lerp(P.tilt, S.tilt, k), head: lerp(P.head, S.head, k), tail: lerp(P.tail, S.tail, k),
+      legs: P.legs.map((l, i) => ({ ...l, a1: lerp(l.a1, S.legs[i].a1, k), bend: lerp(l.bend, S.legs[i].bend, k) })) };
+  }
+  const snap = mode === "gallop" ? clamp(settle) : 1;
+  const L1 = 62, L2 = 66, hipY = -150 + P.body;
+  g.save(); g.rotate(P.tilt);
+  // точки крепления ног: задние у крупа, передние у груди
+  const legAt = (l) => [l.front ? 70 : -78, hipY + (l.front ? 8 : 0)];
+  const drawLeg = (l) => {
+    const [hx, hy] = legAt(l);
+    const a1 = l.a1, a2 = l.front ? a1 + l.bend : a1 - 0.55 - l.bend * 0.7;
+    const LL1 = l.front ? L1 : L1 + 6, LL2 = l.front ? L2 + 14 : L2;
+    let sh = hy + LL1 * Math.cos(a1) + LL2 * Math.cos(a2);
+    // для стойки подгоняем к земле: подошва ровно на y=0
+    const dy = -sh * snap;
+    mareLeg(g, hx + (l.far ? 24 : 0), hy + dy, a1, a2, LL1, LL2, l.front, l.far ? MARE2 : MARE);
+  };
+  P.legs.filter((l) => l.far).forEach(drawLeg);
+  // хвост
+  g.save(); g.translate(-112, hipY - 20); g.rotate(P.tail);
+  g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-50, 10, -60, 80); g.quadraticCurveTo(-30, 50, 6, 18); g.closePath(); fillC(g, MANE); g.restore();
+  // туловище
+  ellp(g, -4, hipY - 18, 128, 56); fillC(g, MARE);
+  ellp(g, -70, hipY - 30, 52, 48); fillC(g, MARE); ellp(g, 64, hipY - 22, 54, 52); fillC(g, MARE);
+  gloss(g, -30, hipY - 52, 70, 14, 0.18);
+  // шея (наклонена вперёд) и голова мордой вниз-вперёд
+  g.save(); g.translate(70, hipY - 46); g.rotate(0.5 + P.head);
+  g.beginPath(); g.moveTo(-40, 34); g.quadraticCurveTo(-34, -50, -14, -104); g.lineTo(30, -100); g.quadraticCurveTo(40, -30, 44, 30); g.closePath(); fillC(g, MARE);
+  // грива по гребню шеи
+  g.beginPath(); g.moveTo(-40, 30); g.quadraticCurveTo(-50, -50, -20, -118); g.quadraticCurveTo(-26, -50, -22, 30); g.closePath(); fillC(g, MANE);
+  g.save(); g.translate(6, -104); g.rotate(0.35);
+  ellp(g, 0, 0, 36, 31); fillC(g, MARE); ellp(g, 50, 8, 44, 25); fillC(g, MARE); ellp(g, 82, 12, 20, 19); fillC(g, MARE2);
+  circ(g, 88, 6, 4.5); fillC(g, "#1a0e08");
+  circ(g, 8, -8, 8); fillC(g, "#1a0e08"); circ(g, 11, -11, 2.6); fillC(g, "#ffffff");
+  g.beginPath(); g.moveTo(-18, -20); g.lineTo(-22, -58); g.lineTo(2, -28); fillC(g, MARE2); // ухо
+  g.beginPath(); g.moveTo(-30, -24); g.quadraticCurveTo(-6, -40, 10, -26); g.quadraticCurveTo(-10, -20, -30, -24); fillC(g, MANE); // чёлка
+  g.restore();
+  g.restore();
+  // ближние ноги
+  P.legs.filter((l) => !l.far).forEach(drawLeg);
+  if (harness) {
+    // дуга над холкой с колокольчиком и хомут
+    g.save(); g.translate(78, hipY - 44); g.rotate(0.5);
+    ellp(g, 0, 0, 44, 18); fillC(g, "#d0453e"); // хомут у основания шеи
+    g.beginPath(); g.ellipse(0, -10, 40, 78, 0, PI * 1.05, PI * 1.95); strokeC(g, "#e7a33a", 12); // дуга
+    g.beginPath(); g.ellipse(0, -10, 40, 78, 0, PI * 1.05, PI * 1.95); strokeC(g, "#d0453e", 4);
+    circ(g, 0, -80, 11); fillC(g, "#ffd23c"); circ(g, 0, -73, 3.5); fillC(g, "#a2620f");
+    g.restore();
+  }
+  g.restore();
+}
+
+// ---------- Сани с седоками, вид сбоку вправо. (0,0) — снег под серединой полозьев ----------
+function sleigh(g, t = 0, rein = 0) {
+  // полозья с завитком спереди
+  g.lineCap = "round";
+  g.beginPath(); g.moveTo(-150, -8); g.lineTo(130, -8); g.quadraticCurveTo(190, -10, 186, -60); g.quadraticCurveTo(180, -90, 154, -76); strokeC(g, "#e7a33a", 12);
+  for (const x of [-110, 0, 100]) { g.beginPath(); g.moveTo(x, -8); g.lineTo(x, -40); strokeC(g, "#e7a33a", 9); }
+  // дальний седок — красавица в белой шубке и шапке
+  g.save(); g.translate(-82, -150);
+  ellp(g, 0, 40, 44, 52); fillC(g, SHAWL); ellp(g, 0, 40, 44, 52); strokeC(g, SHAWL2, 4);
+  g.save(); g.scale(0.36, 0.36); g.translate(0, -120); girlHead(g, { eyes: 1, lx: 0.6 }); g.restore();
+  g.save(); g.translate(0, -88); ellp(g, 0, 0, 44, 22); fillC(g, "#ffffff"); circ(g, 0, -20, 14); fillC(g, "#ff5c93"); g.restore();
+  // руки в рукавах сходятся в муфту над полостью
+  g.beginPath(); g.moveTo(-34, 14); g.quadraticCurveTo(-30, 46, 4, 42); strokeC(g, SHAWL2, 18);
+  g.beginPath(); g.moveTo(34, 14); g.quadraticCurveTo(46, 40, 30, 42); strokeC(g, SHAWL2, 18);
+  ellp(g, 18, 40, 28, 18); fillC(g, "#c9a27a"); ellp(g, 18, 40, 28, 18); strokeC(g, "#f2e6d8", 5); // муфта
+  g.restore();
+  // кузов саней
+  g.beginPath(); g.moveTo(-160, -40); g.lineTo(-170, -180); g.quadraticCurveTo(-150, -200, -120, -178); g.lineTo(-100, -96); g.lineTo(90, -96); g.quadraticCurveTo(140, -98, 150, -136); g.quadraticCurveTo(170, -150, 172, -110); g.quadraticCurveTo(170, -50, 110, -40); g.closePath(); fillC(g, "#d63b4a");
+  g.beginPath(); g.moveTo(-150, -70); g.quadraticCurveTo(-20, -60, 120, -72); strokeC(g, "#ffd23c", 7);
+  for (const x of [-120, -40, 40]) { g.beginPath(); g.arc(x, -66, 14, PI, TAU); strokeC(g, "#ffd23c", 5); }
+  gloss(g, -60, -86, 80, 8, 0.25);
+  // ближний седок — Пушкин в цилиндре, держит вожжи обеими руками перед собой
+  g.save(); g.translate(30, -150);
+  ellp(g, 0, 40, 46, 58); fillC(g, COAT); // туловище
+  g.beginPath(); g.moveTo(-12, -6); g.lineTo(4, 40); g.lineTo(18, -6); fillC(g, "#ffffff"); // ворот
+  g.beginPath(); g.moveTo(-26, 0); g.quadraticCurveTo(0, 18, 26, 0); strokeC(g, "#d0453e", 12); // шарф
+  // дальняя рука: кисть выглядывает рядом с ближней (поводья)
+  g.beginPath(); g.moveTo(20, 16); g.quadraticCurveTo(44, 40, 54 + rein * 4, 30); strokeC(g, COAT2, 20);
+  circ(g, 60 + rein * 4, 28, 11); fillC(g, SKIN2);
+  g.save(); g.scale(0.4, 0.4); g.translate(0, -118); pushkinHead(g, { mouth: "open", lx: 0.7 }); g.restore();
+  // цилиндр
+  g.save(); g.translate(0, -88); g.rotate(-0.08);
+  rr(g, -32, -62, 64, 62, 6); fillC(g, "#1f2238"); rr(g, -46, -6, 92, 12, 6); fillC(g, "#1f2238"); rr(g, -32, -22, 64, 9, 3); fillC(g, "#d0453e");
+  g.restore();
+  // ближняя рука
+  g.beginPath(); g.moveTo(-10, 24); g.quadraticCurveTo(26, 66, 74 + rein * 4, 44); strokeC(g, COAT, 24);
+  circ(g, 80 + rein * 4, 42, 12); fillC(g, SKIN);
+  g.restore();
+  // меховая полость поверх ног
+  g.beginPath(); g.moveTo(-104, -96); g.quadraticCurveTo(-30, -126, 90, -100); g.lineTo(96, -92); g.lineTo(-104, -90); g.closePath(); fillC(g, "#7a4a2a");
+  g.beginPath(); g.moveTo(-104, -96); g.quadraticCurveTo(-30, -126, 90, -100); strokeC(g, "#f2e6d8", 8);
+  return [112 + rein * 4, -108]; // точка рук для вожжей (в координатах саней)
+}
+
+// упряжка целиком: кобылка перед санями, вожжи от рук к удилам
+function team(g, t, ph, opts = {}) {
+  g.save(); g.translate(-170, 0); const hands = sleigh(g, t, Math.sin(ph * TAU)); g.restore();
+  // оглобли
+  g.lineCap = "round"; g.beginPath(); g.moveTo(-20, -60); g.lineTo(200, -128 + Math.sin(ph * TAU * 2) * 3); strokeC(g, "#e7a33a", 9);
+  g.save(); g.translate(260, 0); mare(g, opts.mode || "gallop", ph, true, opts.settle || 0); g.restore();
+  // вожжи
+  g.beginPath(); g.moveTo(-170 + hands[0], hands[1]); g.quadraticCurveTo(120, -150, 380, -238 + Math.sin(ph * TAU * 2) * 4); strokeC(g, "#3a2414", 4);
+}
+
+// ---------- Стикеры к строкам. Каждый рисует в своих координатах с центром (0,0), размер ~ 360 ----------
+// u — фаза цикла 0…1 (анимированные стикеры «на двойках»)
+
+function stSun(g, u) { // солнце в тёмных очках, лучи вращаются
+  g.save(); g.rotate(u * TAU / 8);
+  for (let i = 0; i < 10; i++) { g.save(); g.rotate((i * TAU) / 10); g.beginPath(); g.moveTo(-22, -110); g.lineTo(0, -168 - (i % 2) * 14); g.lineTo(22, -110); g.closePath(); fillC(g, i % 2 ? "#ffb21e" : "#ffc93c"); g.restore(); }
+  g.restore();
+  circ(g, 0, 0, 112); fillC(g, "#ffd23c"); gloss(g, -40, -54, 46, 22, 0.35);
+  g.beginPath(); g.moveTo(-86, -22); g.lineTo(-12, -22); g.quadraticCurveTo(-10, 30, -50, 32); g.quadraticCurveTo(-88, 30, -86, -22); fillC(g, "#1d1f33");
+  g.beginPath(); g.moveTo(12, -22); g.lineTo(86, -22); g.quadraticCurveTo(88, 30, 50, 32); g.quadraticCurveTo(10, 30, 12, -22); fillC(g, "#1d1f33");
+  g.beginPath(); g.moveTo(-14, -18); g.lineTo(14, -18); strokeC(g, "#1d1f33", 9);
+  g.beginPath(); g.moveTo(-70, -10); g.lineTo(-46, -10); strokeC(g, "rgba(255,255,255,0.75)", 6); g.beginPath(); g.moveTo(28, -10); g.lineTo(52, -10); strokeC(g, "rgba(255,255,255,0.75)", 6);
+  g.beginPath(); g.moveTo(-40, 60); g.quadraticCurveTo(0, 96 + Math.sin(u * TAU) * 6, 40, 60); strokeC(g, "#8a3a12", 10);
+  g.save(); g.globalAlpha = 0.5; circ(g, -78, 52, 16); fillC(g, "#ff7a4a"); circ(g, 78, 52, 16); fillC(g, "#ff7a4a"); g.restore();
+}
+function stFrost(g, u) { // снежинка-«Мороз» с румянцем и надписью
+  g.save(); g.rotate(Math.sin(u * TAU) * 0.12);
+  for (let i = 0; i < 6; i++) {
+    g.save(); g.rotate((i * TAU) / 6);
+    g.lineCap = "round"; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -138); g.moveTo(0, -92); g.lineTo(-34, -124); g.moveTo(0, -92); g.lineTo(34, -124); g.moveTo(0, -50); g.lineTo(-24, -72); g.moveTo(0, -50); g.lineTo(24, -72);
+    strokeC(g, "#5fc3ff", 24); g.restore();
+  }
+  g.restore();
+  circ(g, 0, 0, 62); fillC(g, "#dff4ff"); gloss(g, -18, -24, 24, 10, 0.6);
+  circ(g, -20, -6, 8); fillC(g, "#1d1f33"); circ(g, 20, -6, 8); fillC(g, "#1d1f33");
+  g.beginPath(); g.moveTo(-16, 18); g.quadraticCurveTo(0, 30, 16, 18); strokeC(g, "#1d1f33", 6);
+  g.save(); g.globalAlpha = 0.75; circ(g, -36, 12, 10); fillC(g, "#ff8aa8"); circ(g, 36, 12, 10); fillC(g, "#ff8aa8"); g.restore();
+  stkText(g, "МОРОЗ!", 0, 168, 58, "#2a6fd6", "#ffffff", 14);
+}
+function stSleeper(g, u) { // красавица спит под одеялом
+  ellp(g, -40, -10, 150, 70, -0.08); fillC(g, "#ffffff"); ellp(g, -40, -10, 150, 70, -0.08); strokeC(g, "#e3e0f2", 5); // подушка
+  g.save(); g.translate(-70, -36); g.rotate(-0.32); g.scale(0.62, 0.62); girlHead(g, { eyes: 0 }); g.restore();
+  g.beginPath(); g.moveTo(-190, 40); g.quadraticCurveTo(-40, -10, 190, 30); g.quadraticCurveTo(200, 140, 120, 150); g.lineTo(-170, 150); g.quadraticCurveTo(-210, 100, -190, 40); fillC(g, "#8f7af0");
+  g.save(); g.globalAlpha = 0.55; for (let i = 0; i < 6; i++) { circ(g, -150 + i * 60, 90 + (i % 2) * 24, 9); fillC(g, "#ffffff"); } g.restore();
+  g.beginPath(); g.moveTo(-190, 40); g.quadraticCurveTo(-40, -10, 190, 30); strokeC(g, "#b9acff", 12);
+  for (let k = 0; k < 3; k++) { const p = (u + k / 3) % 1; g.save(); g.globalAlpha = Math.sin(p * PI); stkText(g, "z", 70 + p * 90, -60 - p * 120, 40 + k * 8, "#5a4bd6", "#ffffff", 9); g.restore(); }
+}
+function stAlarm(g, u) { // будильник звенит
+  const sh = Math.sin(u * TAU * 3) * 0.16;
+  g.save(); g.rotate(sh);
+  for (const s of [-1, 1]) { g.save(); g.translate(s * 74, -104); g.rotate(s * 0.5); ellp(g, 0, 0, 46, 30); fillC(g, "#ffb21e"); gloss(g, -10, -10, 20, 8, 0.4); g.restore(); }
+  g.beginPath(); g.moveTo(0, -142); g.lineTo(0, -112); strokeC(g, "#d0453e", 10);
+  for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 70, 100); g.lineTo(s * 96, 140); strokeC(g, "#d0453e", 14); }
+  circ(g, 0, 0, 120); fillC(g, "#ff5a5f"); circ(g, 0, 0, 96); fillC(g, "#ffffff");
+  for (let i = 0; i < 12; i++) { g.save(); g.rotate((i * TAU) / 12); g.beginPath(); g.moveTo(0, -84); g.lineTo(0, -72); strokeC(g, "#1d1f33", i % 3 ? 4 : 8); g.restore(); }
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -60); strokeC(g, "#1d1f33", 9); g.beginPath(); g.moveTo(0, 0); g.lineTo(40, 6); strokeC(g, "#1d1f33", 9); circ(g, 0, 0, 9); fillC(g, "#d0453e");
+  gloss(g, -46, -50, 30, 12, 0.5);
+  g.restore();
+  // звон: дуги
+  for (const s of [-1, 1]) for (let k = 0; k < 2; k++) { g.beginPath(); g.arc(0, -20, 150 + k * 24, s < 0 ? PI * 1.12 : -0.4, s < 0 ? PI * 1.4 : -0.12); strokeC(g, `rgba(29,31,51,${(0.8 - k * 0.3) * (0.6 + 0.4 * Math.sin(u * TAU * 6))})`, 8); }
+}
+function stEyes(g, open) { // сонные глаза открываются
+  for (const s of [-1, 1]) {
+    g.save(); g.translate(s * 92, 0);
+    ellp(g, 0, 0, 80, 96); fillC(g, "#ffffff");
+    circ(g, 6, 12, 46); fillC(g, "#5b4bd6"); circ(g, 6, 12, 26); fillC(g, "#1d1f33"); circ(g, 22, -6, 12); fillC(g, "#ffffff"); circ(g, -10, 30, 6); fillC(g, "#ffffff");
+    // веко сверху
+    const lid = lerp(96, -92, open);
+    g.save(); ellp(g, 0, 0, 80, 96); g.clip(); g.fillStyle = "#f7cfae"; g.fillRect(-90, -110, 180, lid + 110); g.restore();
+    g.beginPath(); g.ellipse(0, lid * 0.98, 80, 18 * (0.3 + open), 0, 0, PI); strokeC(g, "#1d1f33", 9);
+    for (let k = -2; k <= 2; k++) { const x = k * 26; g.beginPath(); g.moveTo(x, lid + 8); g.lineTo(x * 1.25, lid + 30 - open * 50); strokeC(g, "#1d1f33", 6); }
+    ellp(g, 0, 0, 80, 96); strokeC(g, "#1d1f33", 8);
+    g.restore();
+  }
+}
+function stDawn(g, u, rise) { // заря-Аврора: солнце встаёт над снегом в розовом небе
+  g.save(); rr(g, -170, -150, 340, 300, 60); g.clip();
+  const sky = g.createLinearGradient(0, -150, 0, 150); sky.addColorStop(0, "#7d6bff"); sky.addColorStop(0.55, "#ff8fc2"); sky.addColorStop(1, "#ffd08a");
+  g.fillStyle = sky; g.fillRect(-170, -150, 340, 300);
+  const sy = lerp(90, -10, rise);
+  g.save(); g.globalAlpha = 0.5; circ(g, 0, sy, 110); fillC(g, "#ffe9a8"); g.restore();
+  circ(g, 0, sy, 62); fillC(g, "#fff2b0");
+  for (let i = 0; i < 3; i++) { ellp(g, -90 + i * 90 + Math.sin(u * TAU + i) * 22, -80 + i * 22, 60, 16); fillC(g, "rgba(255,255,255,0.75)"); }
+  for (let i = 0; i < 8; i++) { g.save(); g.translate(0, sy); g.rotate((i * TAU) / 8 + u * 0.8); g.globalAlpha = 0.35 + 0.25 * Math.sin(u * TAU * 2 + i); rr(g, -6, -150, 12, 60, 6); fillC(g, "#fff2b0"); g.restore(); }
+  g.beginPath(); g.moveTo(-170, 70); g.quadraticCurveTo(-60, 30, 40, 66); g.quadraticCurveTo(110, 50, 170, 62); g.lineTo(170, 150); g.lineTo(-170, 150); fillC(g, "#ffffff");
+  g.beginPath(); g.moveTo(-170, 100); g.quadraticCurveTo(0, 80, 170, 104); g.lineTo(170, 150); g.lineTo(-170, 150); fillC(g, "#e6ecff");
+  g.restore();
+}
+function stStar(g, u) { // звезда севера
+  g.save(); g.rotate(u * TAU / 5);
+  g.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 58 : 132, a = (i * TAU) / 10 - PI / 2; g[i ? "lineTo" : "moveTo"](Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); fillC(g, "#ffd23c");
+  g.lineJoin = "round"; strokeC(g, "#ffb21e", 8); gloss(g, -24, -40, 30, 12, 0.55);
+  g.restore();
+  for (let k = 0; k < 4; k++) { const a = (k / 4) * TAU + u * TAU, r = 150 + Math.sin(u * TAU * 2 + k) * 12; spark(g, Math.cos(a) * r, Math.sin(a) * r, 16 + 8 * Math.sin(u * TAU * 3 + k), "#bfe8ff"); }
+}
+function stWindow(g, open) { // окно: шторы разъезжаются, за ним солнце и снег
+  rr(g, -150, -170, 300, 330, 30); fillC(g, "#e9d2a8");
+  g.save(); rr(g, -126, -146, 252, 282, 18); g.clip();
+  const sky = g.createLinearGradient(0, -146, 0, 136); sky.addColorStop(0, "#3d8fe8"); sky.addColorStop(1, "#cfeeff"); g.fillStyle = sky; g.fillRect(-126, -146, 252, 282);
+  circ(g, 50, -70, 34); fillC(g, "#ffe066");
+  g.beginPath(); g.moveTo(-126, 60); g.quadraticCurveTo(0, 20, 126, 56); g.lineTo(126, 140); g.lineTo(-126, 140); fillC(g, "#ffffff");
+  for (const x of [-80, -50, 70]) { g.beginPath(); g.moveTo(x, 50); g.lineTo(x + 2, -10); strokeC(g, "#2b2f45", 5); }
+  const w = lerp(130, 18, open);
+  for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 126, -146); g.lineTo(s * (126 - w), -146); g.quadraticCurveTo(s * (126 - w * 0.7), 0, s * (126 - w * 1.05), 136); g.lineTo(s * 126, 136); fillC(g, "#ff6f91"); }
+  g.restore();
+  rr(g, -8, -146, 16, 282, 4); fillC(g, "#e9d2a8"); rr(g, -126, -20, 252, 14, 4); fillC(g, "#e9d2a8");
+}
+function stAmber(g, u) { // янтарный свет: окно, тёплые лучи и блики на полу
+  rr(g, -170, -150, 340, 300, 50); fillC(g, "#ffb347");
+  g.save(); rr(g, -170, -150, 340, 300, 50); g.clip();
+  const gl = g.createRadialGradient(-40, -60, 10, -40, -60, 260); gl.addColorStop(0, "#fff4c2"); gl.addColorStop(1, "rgba(255,150,40,0)"); g.fillStyle = gl; g.fillRect(-170, -150, 340, 300);
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-90 + i * 30, -100); g.lineTo(-40 + i * 70, 150); g.lineTo(-10 + i * 70, 150); g.lineTo(-74 + i * 30, -100); fillC(g, `rgba(255,255,230,${0.25 + 0.1 * Math.sin(u * TAU + i)})`); }
+  rr(g, -120, -120, 110, 90, 10); fillC(g, "#fff8de"); rr(g, -68, -120, 8, 90, 2); fillC(g, "#e09a3a"); rr(g, -120, -79, 110, 8, 2); fillC(g, "#e09a3a");
+  for (let i = 0; i < 7; i++) spark(g, -130 + hash(i) * 280, -100 + hash(i + 9) * 220, 8 + 8 * Math.abs(Math.sin(u * TAU + i)), "#fffbe6");
+  g.restore();
+}
+function stStove(g, u, flare) { // русская печь с огнём; flare — вспышка треска
+  rr(g, -150, -170, 300, 330, 34); fillC(g, "#fbf4ea"); gloss(g, -70, -130, 60, 14, 0.5);
+  for (let i = 0; i < 4; i++) { rr(g, -130 + (i % 2) * 40, -120 + i * 34, 90, 12, 6); fillC(g, "#efe2d0"); }
+  rr(g, -40, -230, 80, 70, 10); fillC(g, "#e9dccb"); // труба
+  g.beginPath(); g.moveTo(-88, 120); g.lineTo(-88, 40); g.quadraticCurveTo(0, -30, 88, 40); g.lineTo(88, 120); g.closePath(); fillC(g, "#3a2418");
+  const R = rng(Math.floor(u * 8) + 3);
+  for (let i = 0; i < 5; i++) { const x = -56 + i * 28, h = 46 + R() * 30 + flare * 30; g.beginPath(); g.moveTo(x - 22, 118); g.quadraticCurveTo(x - 20, 118 - h * 0.6, x + R() * 8, 118 - h); g.quadraticCurveTo(x + 20, 118 - h * 0.5, x + 22, 118); fillC(g, i % 2 ? "#ff7a1a" : "#ffb21e"); }
+  for (let i = 0; i < 3; i++) { const x = -40 + i * 40; g.beginPath(); g.moveTo(x - 10, 118); g.quadraticCurveTo(x, 70 - flare * 14, x + 10, 118); fillC(g, "#fff1a8"); }
+  rr(g, -100, 118, 200, 16, 6); fillC(g, "#6b4a32");
+  // искры треска
+  const n = 6 + Math.round(flare * 8);
+  for (let i = 0; i < n; i++) { const p = (u * 2 + hash(i)) % 1, a = -PI / 2 + (hash(i + 5) - 0.5) * 2.2; spark(g, Math.cos(a) * (40 + p * 150), 60 + Math.sin(a) * (40 + p * 150), 10 * (1 - p) + 3, "#ffd23c"); }
+}
+function stThink(g, u) { // Пушкин мечтает у лежанки: облачко мысли с санками
+  g.save(); g.translate(-60, 60); g.scale(0.62, 0.62); pushkinHead(g, { mouth: "smile", lx: 0.8, blink: 0.25 }); g.restore();
+  for (const [x, y, r] of [[40, -10, 12], [66, -40, 18]]) { circ(g, x, y, r); fillC(g, "#ffffff"); circ(g, x, y, r); strokeC(g, "#d9def5", 4); }
+  g.save(); g.translate(110, -120 + Math.sin(u * TAU) * 6);
+  for (const [x, y, r] of [[-60, 0, 48], [-10, -30, 58], [50, -10, 52], [70, 30, 40], [0, 34, 50], [-56, 36, 38]]) { circ(g, x, y, r); fillC(g, "#ffffff"); }
+  g.save(); g.translate(4, 16); g.scale(0.22, 0.22); team(g, u, u); g.restore();
+  g.restore();
+}
+function stMare(g, u) { // бурая кобылка в упряжи бьёт копытом
+  g.save(); g.translate(-20, 150); g.scale(0.78, 0.78); mare(g, "stomp", u); g.restore();
+  ellp(g, -20, 152, 170, 14); fillC(g, "rgba(40,30,90,0.18)");
+  const kk = Math.max(0, Math.sin(u * TAU)); if (kk < 0.25 && Math.cos(u * TAU) > 0) for (let i = 0; i < 4; i++) spark(g, 30 + i * 18, 146 - hash(i) * 26, 9, "#ffffff");
+}
+function stHeart(g, u) {
+  const b = 1 + 0.08 * Math.max(0, Math.sin(u * TAU * 2));
+  g.save(); g.scale(b, b);
+  g.beginPath(); g.moveTo(0, 120); g.bezierCurveTo(-170, 10, -120, -130, 0, -60); g.bezierCurveTo(120, -130, 170, 10, 0, 120); fillC(g, "#ff4f8b");
+  gloss(g, -60, -50, 34, 16, 0.5); g.restore();
+}
+function stPin(g, col = "#ff4f8b") { // метка на карте
+  g.beginPath(); g.moveTo(0, 60); g.bezierCurveTo(-60, -10, -50, -70, 0, -70); g.bezierCurveTo(50, -70, 60, -10, 0, 60); fillC(g, col);
+  circ(g, 0, -24, 20); fillC(g, "#ffffff");
+}
+function stTresk(g, u) { // надпись-взрыв «ТРЕСК!»
+  g.beginPath(); for (let i = 0; i < 16; i++) { const r = i % 2 ? 80 : 130 + hash(i) * 20, a = (i * TAU) / 16; g[i ? "lineTo" : "moveTo"](Math.cos(a) * r * 1.5, Math.sin(a) * r * 0.8); } g.closePath(); fillC(g, "#ffd23c");
+  stkText(g, "ТРЕСК!", 0, 4, 64, "#e2402f", "#ffffff", 12);
+}
+
+// ---------- Интерфейс мессенджера: обои, шапка, пузыри, опрос, экран блокировки ----------
+const BLUE1 = "#4a95ff", BLUE2 = "#2f6ff0", INK = "#151826", GREY = "#8a90a6";
+const CH_R = 1840, CH_L = 700;           // колонка чата: пузыри Пушкина прижаты вправо
+const BUB_PX = 48, BUB_H = 92, BUB_GAP = 18;
+
+// обои: градиент (warm 0…1 — янтарный вечер у печки) и дудл-узор, который медленно плывёт
+function wallpaper(g, t, warm = 0) {
+  const gr = g.createLinearGradient(0, 0, W, H);
+  const c = (a, b) => { const A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16); const m = (s) => Math.round(lerp((A >> s) & 255, (B >> s) & 255, warm)); return `rgb(${m(16)},${m(8)},${m(0)})`; };
+  gr.addColorStop(0, c("#8ec5ff", "#ffcf7a")); gr.addColorStop(0.55, c("#b8a6ff", "#ff9f5a")); gr.addColorStop(1, c("#ffb3d1", "#ff7a6b"));
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.save(); g.globalAlpha = 0.2; g.strokeStyle = "#ffffff"; g.lineWidth = 4; g.lineCap = "round";
+  const off = (t * 14) % 180;
+  for (let y = -180; y < H + 180; y += 180) for (let x = -180; x < W + 180; x += 180) {
+    const X = x + off, Y = y + off * 0.5, k = (Math.round(x / 180) + Math.round(y / 180)) & 1;
+    if (k) { for (let i = 0; i < 3; i++) { g.beginPath(); const a = (i * PI) / 3; g.moveTo(X + 40 + Math.cos(a) * 22, Y + 40 + Math.sin(a) * 22); g.lineTo(X + 40 - Math.cos(a) * 22, Y + 40 - Math.sin(a) * 22); g.stroke(); } }
+    else { g.beginPath(); g.arc(X + 120, Y + 120, 16, 0, TAU); g.stroke(); for (let i = 0; i < 4; i++) { const a = (i * PI) / 2; g.beginPath(); g.moveTo(X + 120 + Math.cos(a) * 26, Y + 120 + Math.sin(a) * 26); g.lineTo(X + 120 + Math.cos(a) * 36, Y + 120 + Math.sin(a) * 36); g.stroke(); } }
+  }
+  g.restore();
+}
+
+// аватар красавицы в круге
+function avatarGirl(g, x, y, r, eyes = 1) {
+  g.save(); circ(g, x, y, r); g.clip();
+  const gr = g.createLinearGradient(x - r, y - r, x + r, y + r); gr.addColorStop(0, "#ffd0e1"); gr.addColorStop(1, "#c9b8ff"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  g.translate(x, y + r * 0.2); const s = r / 125; g.scale(s, s); ellp(g, 0, 190, 150, 90); fillC(g, SHAWL); girlHead(g, { eyes });
+  g.restore();
+}
+function avatarPushkin(g, x, y, r) {
+  g.save(); circ(g, x, y, r); g.clip();
+  const gr = g.createLinearGradient(x - r, y - r, x + r, y + r); gr.addColorStop(0, "#9fd0ff"); gr.addColorStop(1, "#5b7cff"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  g.translate(x, y + r * 0.22); const s = r / 128; g.scale(s, s); ellp(g, 0, 200, 150, 90); fillC(g, COAT); pushkinHead(g, { mouth: "smile" });
+  g.restore();
+}
+// снежинка-значок рядом с именем
+function iconFlake(g, x, y, r, col = "#5fc3ff") {
+  g.save(); g.translate(x, y); g.lineCap = "round";
+  for (let i = 0; i < 3; i++) { g.save(); g.rotate((i * PI) / 3); g.beginPath(); g.moveTo(0, -r); g.lineTo(0, r); strokeC(g, col, r * 0.28); g.restore(); }
+  g.restore();
+}
+
+// шапка чата. status: строка, online 0…1 (зелёная точка), typing 0…1
+function header(g, t, st) {
+  g.save();
+  g.fillStyle = "rgba(255,255,255,0.86)"; g.fillRect(0, 0, W, 124);
+  g.fillStyle = "rgba(20,24,60,0.06)"; g.fillRect(0, 124, W, 3);
+  g.font = font(64, 800); g.fillStyle = BLUE2; g.textBaseline = "middle"; g.textAlign = "left"; g.fillText("‹", 44, 56);
+  avatarGirl(g, 160, 62, 46, st.eyes);
+  if (st.online > 0) { circ(g, 196, 96, 13 * st.online); fillC(g, "#ffffff"); circ(g, 196, 96, 9 * st.online); fillC(g, "#2ecc71"); }
+  g.font = font(40, 800); g.fillStyle = INK; g.fillText("Красавица", 228, 44);
+  const nw = g.measureText("Красавица").width; iconFlake(g, 228 + nw + 26, 44, 15);
+  g.font = font(28, 700);
+  if (st.typing > 0) {
+    g.fillStyle = BLUE2; g.fillText("печатает", 228, 90);
+    const tw = g.measureText("печатает").width;
+    for (let i = 0; i < 3; i++) { circ(g, 228 + tw + 14 + i * 14, 94, 4); fillC(g, `rgba(47,111,240,${0.35 + 0.65 * Math.max(0, Math.sin(t * 8 - i))})`); }
+  } else if (st.online > 0.5) { g.fillStyle = "#22a35a"; g.fillText("в сети", 228, 90); }
+  else {
+    g.fillStyle = GREY; g.fillText("была в сети ", 228, 90);
+    const tw = g.measureText("была в сети ").width; g.font = font(28, 800); g.fillStyle = BLUE2; g.fillText("вечор", 228 + tw, 90);
+  }
+  // плашка с названием стиха — всегда на виду
+  g.font = font(30, 800); const lab = "А. С. Пушкин · «Зимнее утро»"; const lw = g.measureText(lab).width;
+  g.save(); g.translate(W - 70 - lw / 2, 62); g.rotate(0.02);
+  rr(g, -lw / 2 - 26, -30, lw + 52, 60, 30); fillC(g, "#ff4f8b"); g.fillStyle = "#ffffff"; g.textAlign = "center"; g.fillText(lab, 0, 2);
+  g.restore();
+  g.restore();
+}
+
+// пузырь сообщения Пушкина (справа). k — появление 0…1 (пружина), read — синие галочки, hl — подсветка текущей строки
+function bubbleW(g, text) { g.font = font(BUB_PX, 700); text = text.replace(/…/g, "..."); return g.measureText(text).width + 60 + 118; }
+const shown = (s) => s.replace(/…/g, "...");
+function bubble(g, text, yb, k, o = {}) {
+  if (k <= 0.001) return;
+  text = shown(text);
+  g.font = font(BUB_PX, 700);
+  const tw = g.measureText(text).width, w = tw + 60 + 118, x = CH_R - w;
+  g.save();
+  g.translate(CH_R, yb); g.scale(lerp(0.6, 1, k), lerp(0.6, 1, k)); g.translate(-CH_R, -yb); g.globalAlpha *= clamp(k * 1.6);
+  g.shadowColor = "rgba(30,40,140,0.25)"; g.shadowBlur = 20; g.shadowOffsetY = 8;
+  rr(g, x, yb - BUB_H, w, BUB_H, [40, 40, 12, 40]);
+  const gr = g.createLinearGradient(0, yb - BUB_H, 0, yb); gr.addColorStop(0, BLUE1); gr.addColorStop(1, BLUE2); g.fillStyle = gr; g.fill();
+  g.shadowColor = "transparent";
+  if (o.hl > 0) { rr(g, x - 6, yb - BUB_H - 6, w + 12, BUB_H + 12, [46, 46, 16, 46]); strokeC(g, `rgba(255,255,255,${0.85 * o.hl})`, 6); }
+  g.fillStyle = "#ffffff"; g.textBaseline = "middle"; g.textAlign = "left"; g.fillText(text, x + 30, yb - BUB_H / 2 + 2);
+  g.font = font(22, 700); g.fillStyle = "rgba(255,255,255,0.8)"; g.fillText(o.time || "08:01", x + 30 + tw + 22, yb - 26);
+  // галочки
+  const cx = x + w - 34, cy = yb - 26; g.lineCap = "round";
+  g.beginPath(); g.moveTo(cx - 12, cy); g.lineTo(cx - 6, cy + 6); g.lineTo(cx + 4, cy - 6); strokeC(g, o.read ? "#b9f3ff" : "rgba(255,255,255,0.8)", 3.5);
+  if (o.read) { g.beginPath(); g.moveTo(cx - 2, cy + 4); g.lineTo(cx + 0, cy + 6); g.lineTo(cx + 10, cy - 6); strokeC(g, "#b9f3ff", 3.5); }
+  // реакция на пузыре
+  if (o.react > 0) {
+    const rx = x - 4, ry = yb + 4, s = o.react;
+    g.save(); g.translate(rx, ry); g.scale(s, s);
+    rr(g, -44, -28, 88, 56, 28); fillC(g, "#ffffff"); g.shadowColor = "transparent";
+    stkText(g, "zZ", 0, 2, 30, "#5a4bd6", "#ffffff", 0.1);
+    g.restore();
+  }
+  g.restore();
+}
+// входящее сообщение (слева в колонке) — стикер или ответ
+function bubbleIn(g, yb, k, w, h, draw) {
+  if (k <= 0.001) return;
+  const x = CH_L;
+  g.save(); g.translate(x, yb); g.scale(lerp(0.6, 1, k), lerp(0.6, 1, k)); g.translate(-x, -yb); g.globalAlpha *= clamp(k * 1.6);
+  g.shadowColor = "rgba(30,40,140,0.2)"; g.shadowBlur = 20; g.shadowOffsetY = 8;
+  rr(g, x, yb - h, w, h, [40, 40, 40, 12]); fillC(g, "#ffffff"); g.shadowColor = "transparent";
+  draw(g, x, yb - h, w, h);
+  g.restore();
+}
+function typingIn(g, t, yb, k) {
+  bubbleIn(g, yb, k, 150, 74, (c, x, y, w, h) => { for (let i = 0; i < 3; i++) { circ(c, x + 44 + i * 30, y + h / 2, 9); fillC(c, `rgba(140,148,170,${0.35 + 0.65 * Math.max(0, Math.sin(t * 9 - i * 0.9))})`); } });
+}
+
+// вложение-фото в чате: миниатюра сцены с подписью
+function photoBubble(g, yb, k, w, h, label, drawThumb) {
+  if (k <= 0.001) return;
+  const x = CH_R - w;
+  g.save(); g.translate(CH_R, yb); g.scale(lerp(0.6, 1, k), lerp(0.6, 1, k)); g.translate(-CH_R, -yb); g.globalAlpha *= clamp(k * 1.6);
+  g.shadowColor = "rgba(30,40,140,0.25)"; g.shadowBlur = 20; g.shadowOffsetY = 8;
+  rr(g, x, yb - h, w, h, [36, 36, 12, 36]); fillC(g, BLUE2); g.shadowColor = "transparent";
+  g.save(); rr(g, x + 10, yb - h + 10, w - 20, h - 20, 28); g.clip(); g.translate(x + 10, yb - h + 10); drawThumb(g, w - 20, h - 20); g.restore();
+  g.font = font(24, 800); const lw = g.measureText(label).width;
+  rr(g, x + 24, yb - h + 24, lw + 32, 42, 21); fillC(g, "rgba(10,14,40,0.55)"); g.fillStyle = "#ffffff"; g.textBaseline = "middle"; g.textAlign = "left"; g.fillText(label, x + 40, yb - h + 46);
+  g.restore();
+}
+
+// опрос: варианты с полосками; vote 0…1 — голоса набегают
+function pollCard(g, yb, k, vote) {
+  if (k <= 0.001) return;
+  const w = 720, h = 330, x = CH_R - w;
+  g.save(); g.translate(CH_R, yb); g.scale(lerp(0.6, 1, k), lerp(0.6, 1, k)); g.translate(-CH_R, -yb); g.globalAlpha *= clamp(k * 1.6);
+  g.shadowColor = "rgba(30,40,140,0.25)"; g.shadowBlur = 20; g.shadowOffsetY = 8;
+  rr(g, x, yb - h, w, h, [36, 36, 12, 36]); const gr = g.createLinearGradient(0, yb - h, 0, yb); gr.addColorStop(0, BLUE1); gr.addColorStop(1, BLUE2); g.fillStyle = gr; g.fill(); g.shadowColor = "transparent";
+  g.textBaseline = "middle"; g.textAlign = "left";
+  g.font = font(26, 800); g.fillStyle = "rgba(255,255,255,0.8)"; g.fillText("ОПРОС", x + 34, yb - h + 42);
+  g.font = font(36, 800); g.fillStyle = "#ffffff"; g.fillText("Запрягаем?", x + 34, yb - h + 92);
+  const opts = [["Да!", 0.35], ["Конечно, да!", 0.65]];
+  opts.forEach(([lab, share], i) => {
+    const y = yb - h + 150 + i * 80, p = clamp(vote) * share;
+    rr(g, x + 30, y, w - 60, 60, 30); fillC(g, "rgba(255,255,255,0.18)");
+    if (p > 0.005) { rr(g, x + 30, y, Math.max(60, (w - 60) * p / 0.65), 60, 30); fillC(g, "rgba(255,255,255,0.42)"); }
+    g.font = font(32, 800); g.fillStyle = "#ffffff"; g.fillText(lab, x + 56, y + 31);
+    g.textAlign = "right"; g.fillText(Math.round(p * 100) + "%", x + w - 56, y + 31); g.textAlign = "left";
+  });
+  g.restore();
+}
+
+// подпись строки поверх раскрытого вложения: текущая крупно, предыдущая бледнее
+function caption(g, cur, prev, kc, kp) {
+  cur = cur && shown(cur); prev = prev && shown(prev);
+  g.save(); g.textAlign = "center"; g.textBaseline = "middle";
+  const y = 990;
+  if (prev && kp > 0.01) {
+    g.font = font(36, 700); const w = g.measureText(prev).width + 60;
+    g.globalAlpha = kp * 0.8; rr(g, W / 2 - w / 2, y - 132, w, 58, 29); fillC(g, "rgba(10,14,40,0.45)"); g.fillStyle = "#ffffff"; g.fillText(prev, W / 2, y - 102);
+  }
+  if (cur && kc > 0.01) {
+    g.font = font(54, 800); const w = g.measureText(cur).width + 90;
+    g.globalAlpha = clamp(kc * 1.5); g.translate(W / 2, y); g.scale(lerp(0.8, 1, kc), lerp(0.8, 1, kc));
+    g.shadowColor = "rgba(20,30,120,0.35)"; g.shadowBlur = 24; g.shadowOffsetY = 10;
+    rr(g, -w / 2, -48, w, 96, 48); const gr = g.createLinearGradient(0, -48, 0, 48); gr.addColorStop(0, BLUE1); gr.addColorStop(1, BLUE2); g.fillStyle = gr; g.fill();
+    g.shadowColor = "transparent"; g.fillStyle = "#ffffff"; g.fillText(cur, 0, 3);
+  }
+  g.restore();
+}
+
+// ---------- Вложения на весь экран и экран блокировки ----------
+
+// падающий снег: детерминированные частицы; wind — снос по x, n — плотность
+function snowfall(g, t, n, wind, spd, sizeK = 1, alpha = 0.9, w = W, h = H) {
+  g.save(); g.fillStyle = "#ffffff";
+  for (let i = 0; i < n; i++) {
+    const r = (2 + hash(i) * 5) * sizeK, sp = spd * (0.6 + hash(i + 3) * 0.8);
+    const y = ((hash(i + 7) * (h + 100) + t * sp) % (h + 100)) - 50;
+    const x = ((hash(i + 11) * (w + 400) + t * wind * (0.7 + hash(i + 5) * 0.6) + Math.sin(t * 1.3 + i) * 30) % (w + 400) + (w + 400)) % (w + 400) - 200;
+    g.globalAlpha = alpha * (0.5 + hash(i + 13) * 0.5); circ(g, x, y, r); g.fill();
+  }
+  g.restore();
+}
+
+// экран блокировки: часы, дата, уведомление. note 0…1 — баннер выезжает, tap 0…1 — касание
+function lockScreen(g, t, note, tap) {
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#3b4fd8"); gr.addColorStop(0.6, "#8d7bff"); gr.addColorStop(1, "#ffb0d0"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  // холмы и ёлки на заставке телефона
+  g.beginPath(); g.moveTo(0, 860); g.quadraticCurveTo(480, 760, 980, 850); g.quadraticCurveTo(1460, 930, 1920, 820); g.lineTo(1920, 1080); g.lineTo(0, 1080); fillC(g, "#f1f4ff");
+  g.beginPath(); g.moveTo(0, 960); g.quadraticCurveTo(700, 900, 1920, 980); g.lineTo(1920, 1080); g.lineTo(0, 1080); fillC(g, "#dfe6ff");
+  for (const [x, s] of [[180, 1], [300, 0.7], [1600, 0.9], [1740, 1.2]]) { g.beginPath(); g.moveTo(x, 860 - 220 * s); g.lineTo(x + 80 * s, 870); g.lineTo(x - 80 * s, 870); fillC(g, "#2f6b5a"); g.beginPath(); g.moveTo(x, 860 - 220 * s); g.lineTo(x + 30 * s, 860 - 150 * s); g.lineTo(x - 30 * s, 860 - 150 * s); fillC(g, "#ffffff"); }
+  snowfall(g, t, 120, 30, 70);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#ffffff";
+  g.font = font(34, 800); g.fillText("3 ноября 1829", W / 2, 170);
+  g.font = font(220, 800); g.fillText("08:01", W / 2, 320);
+  // уведомление
+  if (note > 0.001) {
+    const y = lerp(-200, 520, note), w = 980, h = 170, x = W / 2 - w / 2;
+    g.save(); g.translate(W / 2, y + h / 2); const s = 1 - 0.04 * tap; g.scale(s, s); g.translate(-W / 2, -(y + h / 2));
+    g.shadowColor = "rgba(20,20,80,0.3)"; g.shadowBlur = 40; g.shadowOffsetY = 16;
+    rr(g, x, y, w, h, 44); fillC(g, "rgba(255,255,255,0.92)"); g.shadowColor = "transparent";
+    avatarPushkin(g, x + 92, y + h / 2, 58);
+    g.textAlign = "left"; g.font = font(34, 800); g.fillStyle = INK; g.fillText("А. С. Пушкин", x + 180, y + 52);
+    g.font = font(52, 800); g.fillStyle = BLUE2; g.fillText("Зимнее утро", x + 180, y + 112);
+    g.font = font(26, 700); g.fillStyle = GREY; g.textAlign = "right"; g.fillText("1829 · сейчас", x + w - 40, y + 52);
+    g.restore();
+  }
+  if (tap > 0.001 && tap < 1) { g.save(); g.globalAlpha = 1 - tap; circ(g, W / 2 + 120, 610, 40 + tap * 80); fillC(g, "rgba(255,255,255,0.6)"); g.restore(); }
+}
+
+// ---- Вчерашний вечер: вьюга, мгла, бледная луна, красавица грустит у окна. cam: {x, y, z} ----
+function sadGirl(g, t, part = "all") {
+  if (part !== "arms") {
+  // плечи и шаль
+  g.beginPath(); g.moveTo(-210, 230); g.quadraticCurveTo(-200, 40, 0, 20); g.quadraticCurveTo(200, 40, 210, 230); g.closePath(); fillC(g, DRESS);
+  g.beginPath(); g.moveTo(-190, 120); g.quadraticCurveTo(0, 0, 190, 120); g.lineTo(150, 170); g.quadraticCurveTo(0, 80, -150, 170); g.closePath(); fillC(g, SHAWL2);
+  // голова чуть наклонена, взгляд в окно (вправо), подбородок на руках
+  g.save(); g.translate(8, -96 + Math.sin(t * 0.8) * 3); g.rotate(0.12); g.scale(0.9, 0.9); girlHead(g, { eyes: 0.75, sad: 1, lx: 1 }); g.restore();
+  }
+  if (part === "body") return;
+  // руки сложены на подоконнике: обе видны, кисти под подбородком
+  g.beginPath(); g.moveTo(-200, 150); g.quadraticCurveTo(-150, 220, -30, 210); strokeC(g, DRESS2, 58);
+  g.beginPath(); g.moveTo(200, 150); g.quadraticCurveTo(150, 226, 30, 214); strokeC(g, DRESS, 58);
+  ellp(g, -26, 200, 34, 26); fillC(g, SKIN); ellp(g, 26, 206, 34, 26); fillC(g, SKIN2);
+}
+function blizzardScene(g, t, cam, moon) {
+  g.save();
+  g.translate(W / 2, H / 2); g.scale(cam.z, cam.z); g.translate(-W / 2 - cam.x, -H / 2 - cam.y);
+  // комната: тёмные обои
+  g.fillStyle = "#2a2346"; g.fillRect(-400, -400, W + 800, H + 800);
+  g.save(); g.globalAlpha = 0.12; for (let x = -400; x < W + 400; x += 90) { g.fillStyle = "#8f7af0"; g.fillRect(x, -400, 30, H + 800); } g.restore();
+  // окно
+  const WX = 700, WY = 110, WW = 1060, WH = 700;
+  g.save(); rr(g, WX, WY, WW, WH, 24); g.clip();
+  const sk = g.createLinearGradient(0, WY, 0, WY + WH); sk.addColorStop(0, "#1b2240"); sk.addColorStop(1, "#4a5178"); g.fillStyle = sk; g.fillRect(WX, WY, WW, WH);
+  // бледная луна сквозь тучи
+  const mx = WX + 760, my = WY + 190;
+  g.save(); g.globalAlpha = 0.25 + 0.75 * moon; const mg = g.createRadialGradient(mx, my, 10, mx, my, 220); mg.addColorStop(0, "rgba(255,240,170,0.7)"); mg.addColorStop(1, "rgba(255,240,170,0)"); g.fillStyle = mg; g.fillRect(mx - 240, my - 240, 480, 480);
+  circ(g, mx, my, 76); fillC(g, "#f2e39a"); circ(g, mx - 22, my - 14, 14); fillC(g, "rgba(200,180,90,0.5)"); circ(g, mx + 24, my + 22, 10); fillC(g, "rgba(200,180,90,0.5)"); g.restore();
+  // мрачные тучи едут и закрывают луну
+  for (let i = 0; i < 7; i++) {
+    const x = ((i * 300 + t * (40 + i * 8)) % (WW + 600)) + WX - 300, y = WY + 60 + (i % 3) * 110;
+    g.save(); g.globalAlpha = 0.85; for (const [dx, dy, r] of [[0, 0, 90], [80, -30, 110], [170, 0, 90], [90, 30, 100]]) { circ(g, x + dx, y + dy, r); fillC(g, i % 2 ? "#2c3256" : "#363d66"); } g.restore();
+  }
+  // мгла: полосы тумана
+  for (let i = 0; i < 4; i++) { g.save(); g.globalAlpha = 0.22; ellp(g, WX + ((t * 60 + i * 400) % (WW + 600)) - 300, WY + 300 + i * 90, 420, 40); fillC(g, "#c9cfe8"); g.restore(); }
+  // ветка ели у окна качается
+  g.save(); g.translate(WX + 40, WY + 520); g.rotate(Math.sin(t * 3) * 0.08);
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(380, -60); strokeC(g, "#1d2b2a", 12); for (let k = 0; k < 9; k++) { g.beginPath(); g.moveTo(40 * k, -6 * k); g.lineTo(40 * k + 30, -6 * k + 50); g.moveTo(40 * k, -6 * k); g.lineTo(40 * k + 30, -6 * k - 50); strokeC(g, "#243d3a", 9); }
+  g.restore();
+  // вьюга: косой снег с завихрениями
+  g.translate(WX, WY); snowfall(g, t, 320, 520, 380, 1.1, 0.9, WW, WH);
+  for (let i = 0; i < 6; i++) { const cx = (hash(i) * WW + t * 300) % WW, cy = hash(i + 4) * WH; g.save(); g.globalAlpha = 0.35; g.beginPath(); g.arc(cx, cy, 50 + i * 6, t * 4 + i, t * 4 + i + 4); strokeC(g, "#ffffff", 4); g.restore(); }
+  g.restore();
+  // рама
+  rr(g, WX - 20, WY - 20, WW + 40, WH + 40, 34); strokeC(g, "#e9d2a8", 26);
+  g.fillStyle = "#e9d2a8"; g.fillRect(WX + WW / 2 - 9, WY, 18, WH); g.fillRect(WX, WY + WH * 0.45, WW, 18);
+  // подоконник
+  rr(g, 380, WY + WH + 10, 1460, 60, 14); fillC(g, "#c79a6a"); rr(g, 380, WY + WH + 10, 1460, 16, 8); fillC(g, "#e4b98a");
+  // свеча на подоконнике — мерцает
+  rr(g, 1660, WY + WH - 70, 36, 82, 8); fillC(g, "#f4efe6");
+  const fl = 1 + 0.15 * Math.sin(t * 17) + 0.1 * Math.sin(t * 23);
+  ellp(g, 1678, WY + WH - 96, 13 * fl, 26 * fl); fillC(g, "#ffb21e"); ellp(g, 1678, WY + WH - 90, 6, 12); fillC(g, "#fff2b0");
+  // красавица: руки на подоконнике
+  g.save(); g.translate(520, WY + WH - 150); sadGirl(g, t, "body"); g.restore();
+  // стол у окна: красавица сидит за ним, руки лежат на столешнице
+  rr(g, 250, WY + WH + 50, 560, 400, 16); fillC(g, "#8a5a3a"); rr(g, 236, WY + WH + 40, 588, 34, 12); fillC(g, "#b07a4e"); rr(g, 236, WY + WH + 40, 588, 10, 6); fillC(g, "#cf9a68");
+  g.save(); g.translate(520, WY + WH - 150); sadGirl(g, t, "arms"); g.restore();
+  g.restore();
+}
+
+// ---- Утро за окном: небо, снег коврами, прозрачный лес, ель в инее, речка подо льдом ----
+// cam.y — панорама по миру высотой 1700 (0 — небо, 620 — снег и лес, 620 — речка)
+function morningScene(g, t, cam, sparkle) {
+  g.save(); g.translate(W / 2, H / 2); g.scale(cam.z, cam.z); g.translate(-W / 2 - cam.x, -H / 2 - cam.y);
+  const sk = g.createLinearGradient(0, -200, 0, 900); sk.addColorStop(0, "#1f6fe0"); sk.addColorStop(0.6, "#64b4ff"); sk.addColorStop(1, "#dff3ff"); g.fillStyle = sk; g.fillRect(-500, -500, W + 1000, 1500);
+  // солнце с лучами
+  g.save(); g.translate(1450, 170); g.rotate(t * 0.1);
+  for (let i = 0; i < 14; i++) { g.save(); g.rotate((i * TAU) / 14); g.beginPath(); g.moveTo(-26, 130); g.lineTo(0, 260 + (i % 2) * 50); g.lineTo(26, 130); fillC(g, "rgba(255,236,150,0.55)"); g.restore(); }
+  g.restore(); circ(g, 1450, 170, 110); fillC(g, "#ffe066"); gloss(g, 1410, 130, 44, 20, 0.5);
+  // облачка
+  for (let i = 0; i < 3; i++) { const x = ((200 + i * 600 + t * 18) % 2400) - 200, y = 120 + i * 70; for (const [dx, dy, r] of [[0, 0, 50], [60, -20, 64], [130, 0, 50]]) { circ(g, x + dx, y + dy, r); fillC(g, "#ffffff"); } }
+  // снежные холмы-ковры с узором
+  const hill = (y0, amp, col, ph) => { g.beginPath(); g.moveTo(-500, y0); for (let x = -500; x <= W + 500; x += 40) g.lineTo(x, y0 - amp * Math.sin(x * 0.003 + ph)); g.lineTo(W + 500, 2000); g.lineTo(-500, 2000); g.closePath(); fillC(g, col); };
+  hill(700, 50, "#e8f1ff", 0.5);
+  // прозрачный лес чернеет: голые деревья тонкими линиями
+  for (let i = 0; i < 46; i++) {
+    const x = -300 + i * 56 + hash(i) * 30, y = 700 - 50 * Math.sin(x * 0.003 + 0.5) + 6, h = 150 + hash(i + 3) * 120, sw = Math.sin(t * 1.2 + i) * 0.03;
+    g.save(); g.translate(x, y); g.rotate(sw); g.lineCap = "round";
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -h); strokeC(g, "#1d2238", 7);
+    for (let k = 0; k < 5; k++) { const yy = -h * (0.35 + k * 0.13), d = k % 2 ? 1 : -1; g.beginPath(); g.moveTo(0, yy); g.lineTo(d * h * 0.22, yy - h * 0.18); strokeC(g, "#1d2238", 3.5); }
+    g.restore();
+  }
+  hill(780, 40, "#ffffff", 2.1);
+  // узор «ковра» на снегу: ромбы
+  g.save(); g.globalAlpha = 0.16; g.strokeStyle = "#8fb6ff"; g.lineWidth = 3;
+  for (let y = 840; y < 1200; y += 70) for (let x = -300; x < W + 300; x += 120) { g.beginPath(); g.moveTo(x, y - 24); g.lineTo(x + 40, y); g.lineTo(x, y + 24); g.lineTo(x - 40, y); g.closePath(); g.stroke(); }
+  g.restore();
+  // ель сквозь иней зеленеет
+  g.save(); g.translate(300, 1150); const es = 1;
+  for (let k = 0; k < 5; k++) { const y = -k * 110, w = 230 - k * 40; g.beginPath(); g.moveTo(-w, y); g.lineTo(0, y - 170); g.lineTo(w, y); g.closePath(); fillC(g, k % 2 ? "#2f8a5c" : "#267a50"); g.beginPath(); g.moveTo(-w, y); g.quadraticCurveTo(0, y - 40, w, y); g.lineTo(w * 0.7, y - 14); g.quadraticCurveTo(0, y - 50, -w * 0.7, y - 14); g.closePath(); fillC(g, "#f4fbff"); }
+  rr(g, -26, 0, 52, 80, 8); fillC(g, "#6b4226");
+  for (let i = 0; i < 22; i++) spark(g, -180 + hash(i) * 360, -500 + hash(i + 2) * 520, 6 + 6 * Math.abs(Math.sin(t * 3 + i)), "#ffffff");
+  g.restore();
+  // речка подо льдом блестит: лёд с трещинками, бегущие блики, камыш у берега
+  g.save(); g.beginPath(); g.moveTo(-500, 1270); g.bezierCurveTo(400, 1220, 1200, 1330, W + 500, 1250); g.lineTo(W + 500, 1430); g.bezierCurveTo(1200, 1500, 400, 1380, -500, 1450); g.closePath();
+  const ig = g.createLinearGradient(0, 1230, 0, 1460); ig.addColorStop(0, "#b9e8ff"); ig.addColorStop(0.5, "#7cc6f2"); ig.addColorStop(1, "#4d9fe0"); g.fillStyle = ig; g.fill(); g.clip();
+  g.strokeStyle = "rgba(255,255,255,0.7)"; g.lineWidth = 3; g.lineCap = "round";
+  for (let i = 0; i < 16; i++) { const x = hash(i + 300) * W, y = 1280 + hash(i + 301) * 150; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 40, y + 16); g.lineTo(x + 70, y + 8); g.moveTo(x + 40, y + 16); g.lineTo(x + 52, y + 40); g.stroke(); }
+  for (let i = 0; i < 9; i++) { const x = ((i * 280 + t * 200) % (W + 800)) - 400; g.save(); g.globalAlpha = 0.85; g.translate(x, 1340); g.rotate(-0.5); g.fillStyle = "#ffffff"; g.fillRect(-14, -140, 28, 280); g.fillRect(36, -140, 9, 280); g.restore(); }
+  for (let i = 0; i < 14; i++) { const x = hash(i + 320) * W, y = 1270 + hash(i + 321) * 170, a = Math.max(0, Math.sin(t * 5 + i * 2.1)); spark(g, x, y, 6 + 22 * a, "#ffffff"); }
+  g.restore();
+  // ближний берег: сугробы с голубой тенью и камыш кучками
+  for (let i = 0; i < 7; i++) { const x = -200 + i * 360, y = 1540 + (i % 2) * 40; ellp(g, x, y + 22, 280, 80); fillC(g, "#cfe0fb"); ellp(g, x - 24, y, 260, 66); fillC(g, "#ffffff"); gloss(g, x - 80, y - 30, 90, 14, 0.6); }
+  // блеск снега
+  for (let i = 0; i < 70; i++) { const x = hash(i + 40) * W, y = 800 + hash(i + 80) * 760; const a = Math.max(0, Math.sin(t * 4 + i * 1.7)); if (y > 1250 && y < 1420) continue; spark(g, x, y, (5 + 14 * a) * sparkle, "#ffffff"); }
+  g.restore();
+}
+
+// ---- Карта: геопозиция, санки мчатся по маршруту через поля, лес, к берегу ----
+const ROUTE = [[300, 760], [700, 700], [1100, 760], [1500, 640], [1900, 720], [2300, 620], [2700, 700], [2980, 660]];
+const MAP_W = 3560;
+// длина пути по маршруту: фаза галопа = пройденный путь / длина шага (копыта не скользят)
+const ROUTE_LUT = (() => { const a = [0]; let p = routeAt(0); for (let i = 1; i <= 1000; i++) { const q = routeAt(i / 1000); a.push(a[i - 1] + Math.hypot(q[0] - p[0], q[1] - p[1])); p = q; } return a; })();
+const routeLen = (u) => { const f = clamp(u) * 1000, i = Math.floor(f); return i >= 1000 ? ROUTE_LUT[1000] : lerp(ROUTE_LUT[i], ROUTE_LUT[i + 1], f - i); };
+const STRIDE = 250;
+function routeAt(u) {
+  const n = ROUTE.length - 1, f = clamp(u) * n, i = Math.min(n - 1, Math.floor(f)), k = f - i;
+  const a = ROUTE[i], b = ROUTE[i + 1], p0 = ROUTE[Math.max(0, i - 1)], p3 = ROUTE[Math.min(n, i + 2)];
+  const cr = (x0, x1, x2, x3) => 0.5 * (2 * x1 + (-x0 + x2) * k + (2 * x0 - 5 * x1 + 4 * x2 - x3) * k * k + (-x0 + 3 * x1 - 3 * x2 + x3) * k * k * k);
+  return [cr(p0[0], a[0], b[0], p3[0]), cr(p0[1], a[1], b[1], p3[1])];
+}
+function mapScene(g, t, prog, pins, camX) {
+  g.save(); g.translate(-camX, 0);
+  g.fillStyle = "#eef4ff"; g.fillRect(camX - 10, 0, W + 20, H);
+  // поля пустые: прямоугольники с бороздами под снегом
+  for (const [x, y, w, h] of [[200, 820, 520, 220], [760, 300, 460, 260], [1150, 840, 520, 200]]) { rr(g, x, y, w, h, 30); fillC(g, "#f9fbff"); g.save(); rr(g, x, y, w, h, 30); g.clip(); g.globalAlpha = 0.25; for (let k = 0; k < 12; k++) { g.beginPath(); g.moveTo(x + k * 50, y); g.lineTo(x + k * 50 - 60, y + h); strokeC(g, "#b7c8ef", 4); } g.restore(); }
+  // леса
+  // холмики со снежной тенью
+  for (let i = 0; i < 14; i++) { const x = hash(i + 200) * 3200, y = 80 + hash(i + 201) * 950; ellp(g, x, y, 170, 60); fillC(g, "rgba(150,175,235,0.18)"); ellp(g, x - 20, y - 12, 150, 44); fillC(g, "#f8fbff"); }
+  // лес: ёлки и голые деревья значками, рисуем сверху вниз (дальние раньше)
+  const trees = [];
+  for (let i = 0; i < 70; i++) trees.push([1560 + hash(i) * 1000, 120 + hash(i + 1) * 430, i % 3]);
+  for (let i = 0; i < 30; i++) trees.push([1620 + hash(i + 70) * 900, 860 + hash(i + 71) * 180, i % 2]);
+  for (let i = 0; i < 16; i++) trees.push([60 + hash(i + 120) * 1300, 100 + hash(i + 121) * 120, 0]);
+  trees.sort((a, b) => a[1] - b[1]);
+  for (const [x, y, k] of trees) {
+    ellp(g, x + 8, y + 4, 34, 10); fillC(g, "rgba(40,60,120,0.16)");
+    if (k === 2) { g.lineCap = "round"; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y - 74); g.moveTo(x, y - 40); g.lineTo(x - 18, y - 58); g.moveTo(x, y - 52); g.lineTo(x + 16, y - 70); strokeC(g, "#1f2338", 5); }
+    else { g.beginPath(); g.moveTo(x, y - 86); g.lineTo(x + 34, y - 6); g.lineTo(x - 34, y - 6); g.closePath(); fillC(g, k ? "#2f8a5c" : "#267a50"); g.beginPath(); g.moveTo(x, y - 86); g.lineTo(x + 16, y - 50); g.quadraticCurveTo(x, y - 58, x - 16, y - 50); g.closePath(); fillC(g, "#ffffff"); rr(g, x - 5, y - 8, 10, 12, 2); fillC(g, "#6b4226"); }
+  }
+  // река и берег
+  g.beginPath(); g.moveTo(3260, -50); g.bezierCurveTo(3160, 300, 3460, 600, 3310, 1150); g.lineTo(3560, 1150); g.bezierCurveTo(3710, 600, 3410, 300, 3510, -50); g.closePath(); fillC(g, "#9fdcff");
+  for (let i = 0; i < 6; i++) { g.save(); g.globalAlpha = 0.7; g.translate(3370 + Math.sin(i) * 60, 120 + i * 170); g.rotate(-0.6); g.fillStyle = "#ffffff"; g.fillRect(-6, -40, 12, 80); g.restore(); }
+  // изба в начале пути
+  g.save(); g.translate(240, 640); rr(g, -60, -40, 120, 80, 8); fillC(g, "#a3653a"); g.beginPath(); g.moveTo(-80, -40); g.lineTo(0, -110); g.lineTo(80, -40); fillC(g, "#ffffff"); rr(g, -18, -20, 36, 30, 4); fillC(g, "#ffd23c"); g.restore();
+  // маршрут пунктиром и пройденная часть
+  g.lineCap = "round"; g.setLineDash([2, 26]);
+  g.beginPath(); for (let i = 0; i <= 100; i++) { const p = routeAt(i / 100); g[i ? "lineTo" : "moveTo"](p[0], p[1]); } strokeC(g, "#7f8bd6", 14);
+  g.setLineDash([]);
+  g.beginPath(); for (let i = 0; i <= 100 * prog; i++) { const p = routeAt(i / 100); g[i ? "lineTo" : "moveTo"](p[0], p[1]); } strokeC(g, "#2f6ff0", 14);
+  // метки
+  const P = [[860, 420, "поля", "#2f6ff0"], [1960, 290, "леса", "#22a35a"], [3140, 270, "берег", "#ff4f8b"]];
+  P.forEach(([x, y, lab, col], i) => {
+    const k = pins[i]; if (k <= 0.001) return;
+    g.save(); g.translate(x, y); g.scale(k, k);
+    stk(g, "pin" + i, 140, (c) => { stPin(c, col); if (i === 2) { c.save(); c.translate(0, -24); c.scale(0.12, 0.12); stHeart(c, 0); c.restore(); } }, 0, -40, 1, 0, 1, 8);
+    g.font = font(34, 800); const w = g.measureText(lab).width + 36; rr(g, -w / 2, 40, w, 50, 25); fillC(g, "#ffffff"); g.fillStyle = col; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(lab, 0, 66);
+    g.restore();
+  });
+  // санки по маршруту: снежная пыль позади
+  const p = routeAt(prog), q = routeAt(Math.min(1, prog + 0.006)), q0 = routeAt(Math.max(0, prog - 0.006));
+  for (let i = 0; i < 18; i++) { const d = (t * 3 + hash(i)) % 1; g.save(); g.globalAlpha = 0.7 * (1 - d); circ(g, p[0] - 140 - d * 160, p[1] - 10 - d * 50 + hash(i + 3) * 30, 8 + d * 18); fillC(g, "#ffffff"); g.restore(); }
+  g.save(); g.translate(p[0], p[1]); g.rotate(clamp(Math.atan2(q[1] - q0[1], q[0] - q0[0]), -0.25, 0.25) * 0.6); g.scale(0.62, 0.62);
+  ellp(g, 0, 0, 420, 24); fillC(g, "rgba(40,50,120,0.18)");
+  team(g, t, (routeLen(prog) / STRIDE) % 1, { mode: "gallop", settle: ease(inv(0.972, 1.0, prog)) });
+  g.restore();
+  g.restore();
+}
+
+// ---------- Режиссура: что в чате, когда раскрываются вложения, какие стикеры под слова ----------
+const LN = CFG.lines; // [{n, st, text, s, e, words}]
+const L = (n) => LN[n - 1].s, E = (n) => LN[n - 1].e;
+const V0 = CFG.v0;
+const T_OPEN = V0 - 0.75;                       // чат раскрывается из уведомления
+const P1 = { show: E(6) + 0.15, open: L(7) - 0.45, close: Math.max(E(11) + 0.05, L(12) - 0.45) };            // фото «вчера»
+const P2 = { show: EV.okno + 0.15, open: Math.max(EV.okno + 0.6, L(13) - 0.4), close: E(18) + 0.35 };          // живое фото утра
+const POLL = { show: E(24) - 0.05, vote: E(24) + 0.3 };
+const GEO = { show: E(24) + 0.75, open: Math.max(E(24) + 1.15, L(25) - 0.35), close: E(30) + 0.2 };          // геопозиция
+const HEART_IN = E(30) + 0.55, CARD = EV.fin;
+
+// история чата: элементы в порядке отправки
+const ITEMS = [];
+for (let n = 1; n <= 6; n++) ITEMS.push({ kind: "line", n, t: L(n) - 0.08, h: BUB_H });
+ITEMS.push({ kind: "photo", id: 1, t: P1.show, h: 330, w: 560 });
+for (let n = 7; n <= 12; n++) ITEMS.push({ kind: "line", n, t: L(n) - 0.08, h: BUB_H });
+ITEMS.push({ kind: "photo", id: 2, t: P2.show, h: 330, w: 560 });
+for (let n = 13; n <= 24; n++) ITEMS.push({ kind: "line", n, t: L(n) - 0.08, h: BUB_H });
+ITEMS.push({ kind: "poll", t: POLL.show, h: 330 });
+ITEMS.push({ kind: "geo", t: GEO.show, h: 330, w: 560 });
+for (let n = 25; n <= 30; n++) ITEMS.push({ kind: "line", n, t: L(n) - 0.08, h: BUB_H });
+ITEMS.push({ kind: "heart", t: HEART_IN, h: 220 });
+const BOTTOM = 1046;
+
+// стикеры на левой «сцене»: [появление, уход, рисунок]
+const STAGE = [
+  { a: T_OPEN + 0.35, b: EV.moroz - 0.25, key: null, size: 320, draw: (g, u, t) => { g.save(); g.rotate(Math.sin(t * 9) * 0.12); g.scale(1.1, 1.1); pushkinHead(g, { mouth: "open" }); g.restore(); }, x: 360, y: 600, s: 1.0 },
+  { a: EV.solnce - 0.1, b: L(2) - 0.1, key: "sun", size: 380, per: 2, draw: stSun, x: 380, y: 560, s: 1.2 },
+  { a: EV.moroz - 0.05, b: L(2) - 0.15, over: true, key: "frost", size: 380, per: 2, draw: stFrost, x: 250, y: 850, s: 0.72, r: -0.15 },
+  { a: L(2) - 0.05, b: L(3) - 0.1, key: "sleep", size: 420, per: 1.6, draw: stSleeper, x: 360, y: 600, s: 1.15 },
+  { a: EV.pora - 0.05, b: L(4) - 0.1, key: "alarm", size: 380, per: 0.6, draw: stAlarm, x: 360, y: 590, s: 1.15 },
+  { a: L(4) - 0.05, b: L(5) - 0.1, key: null, size: 400, draw: (g, u, t) => stEyes(g, ease(inv(EV.otkroy, EV.vzory + 0.3, t))), x: 360, y: 600, s: 1.15 },
+  { a: L(5) - 0.05, b: L(6) - 0.1, key: null, size: 380, draw: (g, u, t) => stDawn(g, (t * 0.5) % 1, easeOut(inv(L(5), L(6) + 0.2, t))), x: 360, y: 600, s: 1.25 },
+  { a: L(6) - 0.05, b: P1.open, key: "star", size: 380, per: 2.5, draw: stStar, x: 360, y: 600, s: 1.15 },
+  { a: L(12) + 0.1, b: P2.open, key: null, size: 360, draw: (g, u, t) => stWindow(g, easeOut(inv(EV.okno - 0.2, EV.okno + 0.6, t))), x: 360, y: 600, s: 1.25 },
+  { a: L(19) - 0.05, b: EV.ozarena - 0.1, key: "amber", size: 380, per: 2, draw: stAmber, x: 360, y: 600, s: 1.2 },
+  { a: EV.ozarena - 0.05, b: L(22) - 0.1, key: null, size: 420, draw: (g, u, t) => stStove(g, (t * 1.3) % 1, Math.max(win(t, EV.treskom - 0.1, EV.treskom + 0.7, 0.1, 0.4), win(t, EV.treshit - 0.1, EV.pech + 0.6, 0.1, 0.4))), x: 360, y: 640, s: 1.12 },
+  { a: EV.treshit - 0.05, b: EV.pech + 0.5, over: true, key: "tresk", size: 400, per: 1, draw: stTresk, x: 470, y: 330, s: 0.8, r: -0.12 },
+  { a: L(22) - 0.05, b: L(23) - 0.1, key: null, size: 440, draw: (g, u, t) => stThink(g, (t * 0.8) % 1), x: 380, y: 620, s: 1.1 },
+  { a: L(23) - 0.05, b: GEO.open, key: "mare", size: 440, per: 0.8, draw: stMare, x: 370, y: 610, s: 1.15 },
+];
+{ let prevB = -1; for (const st of STAGE) { if (st.over) continue; if (prevB > 0) st.a = Math.max(st.a, prevB + 0.24); prevB = st.b; } }
+
+// камера по вложениям — по словам строк
+function camBlizzard(t) {
+  return {
+    x: keys(t, [[L(7), 0], [EV.mgla, 160], [EV.luna, 480], [E(10), 470], [EV.pechalnaya - 0.2, -400], [P1.close, -400]]),
+    y: keys(t, [[L(7), 0], [EV.mgla, -200], [EV.luna, -230], [E(10), -220], [EV.pechalnaya - 0.2, 200], [P1.close, 200]]),
+    z: keys(t, [[L(7), 1.0], [EV.mgla, 1.2], [EV.luna, 1.55], [E(10), 1.45], [EV.pechalnaya - 0.2, 1.55], [P1.close, 1.6]]),
+  };
+}
+function camMorning(t) {
+  return {
+    x: keys(t, [[L(13), 0], [EV.les - 0.3, 0], [EV.les + 0.2, 160], [EV.el - 0.3, 140], [EV.el + 0.2, -560], [EV.rechka - 0.3, -520], [EV.rechka + 0.3, -260]]),
+    y: keys(t, [[P2.open, -160], [L(13) + 0.6, -60], [EV.kovrami, 300], [EV.blestya, 360], [EV.les - 0.3, 330], [EV.les + 0.2, 140], [EV.el - 0.3, 160], [EV.el + 0.2, 380], [EV.rechka - 0.3, 360], [EV.rechka + 0.3, 800]]),
+    z: keys(t, [[P2.open, 1], [EV.blestya, 1.08], [EV.les + 0.2, 1.25], [EV.el + 0.2, 1.2], [EV.rechka - 0.3, 1.25], [EV.rechka + 0.3, 1.3]]),
+  };
+}
+
+// раскрытие вложения: прямоугольник от миниатюры к экрану
+function expandRect(k, from) {
+  return { x: lerp(from.x, 0, k), y: lerp(from.y, 0, k), w: lerp(from.w, W, k), h: lerp(from.h, H, k), r: lerp(30, 0, k) };
+}
+function drawFull(g, rect, fn) {
+  g.save(); rr(g, rect.x, rect.y, rect.w, rect.h, rect.r); g.clip();
+  g.translate(rect.x, rect.y); g.scale(rect.w / W, rect.h / H); fn(g);
+  g.restore();
+}
+function curLine(t, a, b) { // номер строки, которая звучит или только что прозвучала, из диапазона a…b
+  let cur = 0; for (let n = a; n <= b; n++) if (t >= L(n) - 0.08) cur = n; return cur;
+}
+function captionFor(g, t, a, b) {
+  const n = curLine(t, a, b); if (!n) return;
+  const kc = spr(t, L(n) - 0.08, 0.7), prev = n > a ? LN[n - 2].text : null;
+  caption(g, LN[n - 1].text, prev, kc, 1);
+}
+function topPill(g, txt, k, live) {
+  if (k <= 0.01) return;
+  g.save(); g.globalAlpha = clamp((k - 0.55) * 2.2); g.font = font(30, 800); const w = g.measureText(txt).width + (live ? 90 : 60);
+  rr(g, 40, 34, w, 64, 32); fillC(g, "rgba(10,14,40,0.55)");
+  g.fillStyle = "#ffffff"; g.textBaseline = "middle"; g.textAlign = "left"; g.fillText(txt, live ? 100 : 70, 67);
+  if (live) { circ(g, 72, 66, 11); fillC(g, `rgba(255,70,90,${0.55 + 0.45 * Math.sin(NOW * 6)})`); }
+  g.restore();
+}
+
+// миниатюры вложений (тот же рисунок, что и на весь экран)
+const THUMB = {
+  1: (g, w, h, t) => { g.save(); g.scale(w / W, h / H); blizzardScene(g, t, { x: 0, y: 0, z: 1 }, 0.4); g.restore(); },
+  2: (g, w, h, t) => { g.save(); g.scale(w / W, h / H); morningScene(g, t, { x: 0, y: -60, z: 1 }, 1); g.restore(); },
+  geo: (g, w, h, t) => { g.save(); g.scale(w / W, h / H); mapScene(g, t, 0, [0, 0, 0], 0); g.restore(); },
+};
+
+// положения элементов чата: нижняя кромка каждого (стек снизу, новые толкают старые вверх)
+function layout(t) {
+  const out = []; let y = BOTTOM;
+  for (let i = ITEMS.length - 1; i >= 0; i--) {
+    const it = ITEMS[i]; if (t < it.t) continue;
+    const k = spr(t, it.t, 0.8);
+    out.push({ it, yb: y, k });
+    y -= (it.h + BUB_GAP) * clamp(k * 1.2);
+    if (y < -400) break;
+  }
+  return out;
+}
+
+function drawChat(g, t) {
+  const warm = ease(inv(EV.yantarnym - 0.2, EV.ozarena, t)) * (1 - ease(inv(GEO.open, GEO.open + 0.6, t)));
+  wallpaper(g, t, warm);
+  // сцена стикеров слева
+  for (const s of STAGE) {
+    if (t < s.a || t > s.b + 0.4) continue;
+    const k = pop(t, s.a, s.b, 0.8); if (k <= 0) continue;
+    const wig = Math.sin(t * 2.2 + s.a) * 0.04 + (s.r || 0);
+    if (s.key) stkLoop(g, s.key, s.size, s.per, (c, u) => s.draw(c, u, t), t, s.x, s.y + Math.sin(t * 1.6 + s.a) * 8, s.s * k, wig);
+    else stk(g, null, s.size, (c) => s.draw(c, (t % 2) / 2, t), s.x, s.y + Math.sin(t * 1.6 + s.a) * 8, s.s * k, wig);
+  }
+  // вибрация на «Пора, красавица, проснись»
+  const shake = win(t, EV.pora - 0.05, EV.pora + 0.5, 0.05, 0.2) * Math.sin(t * 70) * 10;
+  g.save(); g.translate(shake, 0);
+  const cur = curLine(t, 1, 30);
+  for (const { it, yb, k } of layout(t)) {
+    if (yb < 120) continue;
+    if (it.kind === "line") {
+      const n = it.n, hl = n === cur && t < E(n) + 0.4 ? win(t, L(n) - 0.1, E(n) + 0.4, 0.15, 0.3) : 0;
+      bubble(g, LN[n - 1].text, yb, k, { read: t > EV.yavis || n > 6, hl, react: n === 2 ? spr(t, EV.dremlesh + 0.2, 0.6) : 0, time: n <= 6 ? "08:01" : n <= 18 ? "08:02" : "08:03" });
+    } else if (it.kind === "photo") {
+      photoBubble(g, yb, k, it.w, it.h, it.id === 1 ? "вчера, 21:40" : "сейчас · живое фото", (c, w, h) => THUMB[it.id](c, w, h, t));
+    } else if (it.kind === "geo") {
+      photoBubble(g, yb, k, it.w, it.h, "Геопозиция · в реальном времени", (c, w, h) => THUMB.geo(c, w, h, t));
+    } else if (it.kind === "poll") {
+      pollCard(g, yb, k, easeOut(inv(POLL.vote, POLL.vote + 0.7, t)));
+    } else if (it.kind === "heart") {
+      bubbleIn(g, yb, k, 240, 210, (c, x, y, w, h) => { stk(c, null, 300, (cc) => stHeart(cc, (t * 0.8) % 1), x + w / 2, y + h / 2 + 6, 0.62); });
+    }
+  }
+  // «печатает…» у собеседницы перед ответом
+  if (t > HEART_IN - 0.9 && t < HEART_IN) typingIn(g, t, BOTTOM, spr(t, HEART_IN - 0.9, 0.5));
+  g.restore();
+  const online = ease(inv(EV.yavis - 0.1, EV.yavis + 0.3, t));
+  const typing = (t > EV.znaesh && t < EV.zaprech + 0.3) || (t > HEART_IN - 0.9 && t < HEART_IN) ? 1 : 0;
+  g.save(); g.translate(shake * 0.5, 0);
+  header(g, t, { online, typing, eyes: t < EV.otkroy ? 0 : ease(inv(EV.otkroy, EV.vzory + 0.3, t)) });
+  g.restore();
+}
+
+// где лежит миниатюра вложения в чате прямо сейчас (для раскрытия)
+function thumbRect(t, kind, id) {
+  for (const { it, yb } of layout(t)) if (it.kind === kind && (it.id === id || kind === "geo")) return { x: CH_R - it.w + 10, y: yb - it.h + 10, w: it.w - 20, h: it.h - 20 };
+  return { x: CH_R - 560, y: BOTTOM - 330, w: 540, h: 310 };
+}
+function fullK(t, P) { return Math.min(SOFT(clamp((t - P.open) / 0.7)), 1 - easeIO(inv(P.close, P.close + 0.55, t))); }
+
+function drawFinalCard(g, t) {
+  const k = spr(t, CARD, 1);
+  if (k <= 0.001) return;
+  g.save(); g.globalAlpha = clamp(k * 2) * 0.62; g.fillStyle = "#1a1640"; g.fillRect(0, 0, W, H); g.restore();
+  g.save(); g.translate(W / 2, 560); g.scale(lerp(0.5, 1, k), lerp(0.5, 1, k)); g.globalAlpha = clamp(k * 1.8);
+  g.shadowColor = "rgba(20,20,80,0.35)"; g.shadowBlur = 50; g.shadowOffsetY = 20;
+  rr(g, -620, -260, 1240, 520, 70); fillC(g, "#ffffff"); g.shadowColor = "transparent";
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.font = font(160, 800); const gr = g.createLinearGradient(-500, -120, 500, 60); gr.addColorStop(0, "#3d7bff"); gr.addColorStop(1, "#b05cff");
+  g.fillStyle = gr; g.fillText("Зимнее утро", 0, -50);
+  g.font = font(60, 800); g.fillStyle = INK; g.fillText("А. С. Пушкин · 1829", 0, 110);
+  g.restore();
+  stkLoop(g, "sunC", 380, 2, stSun, t, W / 2 - 600, 300, 0.62 * k, -0.2);
+  stkLoop(g, "frostC", 380, 2, stFrost, t, W / 2 + 620, 800, 0.5 * k, 0.15);
+  stk(g, "teamC", 760, (c) => { c.scale(0.8, 0.8); c.translate(-40, 150); team(c, 0, 0.3); }, W / 2 + 470, 330, 0.55 * k, 0.04);
+}
+
+function drawFrame(g, t) {
+  if (t < V0 - 0.2) {
+    // экран блокировки → касание уведомления → чат вырастает из баннера
+    lockScreen(g, t, spr(t, 0.45, 0.9), clamp((t - (T_OPEN - 0.35)) / 0.5));
+    if (t > T_OPEN) {
+      const k = SOFT(clamp((t - T_OPEN) / 0.6));
+      const from = { x: W / 2 - 490, y: 520, w: 980, h: 170 };
+      const r = expandRect(k, from);
+      drawFull(g, r, (c) => drawChat(c, t));
+    }
+    return;
+  }
+  drawChat(g, t);
+  // вложения на весь экран
+  const k1 = t > P1.open - 0.01 && t < P1.close + 0.6 ? fullK(t, P1) : 0;
+  if (k1 > 0.001) {
+    drawFull(g, expandRect(k1, thumbRect(t, "photo", 1)), (c) => blizzardScene(c, t, camBlizzard(t), win(t, EV.luna - 0.3, E(10) + 0.5, 0.4, 0.6)));
+    topPill(g, "Фото · вчера, 21:40", k1, false); if (k1 > 0.6 && t < P1.close) captionFor(g, t, 7, 11);
+  }
+  const k2 = t > P2.open - 0.01 && t < P2.close + 0.6 ? fullK(t, P2) : 0;
+  if (k2 > 0.001) {
+    drawFull(g, expandRect(k2, thumbRect(t, "photo", 2)), (c) => morningScene(c, t, camMorning(t), 1));
+    topPill(g, "Живое фото · сейчас", k2, true); if (k2 > 0.6 && t < P2.close) captionFor(g, t, 13, 18);
+  }
+  const k3 = t > GEO.open - 0.01 && t < GEO.close + 0.6 ? fullK(t, GEO) : 0;
+  if (k3 > 0.001) {
+    const u = inv(L(25) - 0.2, E(30) + 0.1, t), A = 0.06, B = 0.07, AR = 1 - A / 2 - B / 2;
+    const prog = clamp((u < A ? (u * u) / (2 * A) : u < 1 - B ? A / 2 + (u - A) : A / 2 + (1 - B - A) + B / 2 - ((1 - u) * (1 - u)) / (2 * B)) / AR);
+    const p = routeAt(prog), camX = clamp(p[0] - 760, 0, MAP_W - W);
+    const pins = [spr(t, EV.polya, 0.7), spr(t, EV.lesa, 0.7), spr(t, EV.bereg, 0.7)];
+    drawFull(g, expandRect(k3, thumbRect(t, "geo")), (c) => mapScene(c, t, prog, pins, camX));
+    topPill(g, "Геопозиция · в реальном времени", k3, true); if (k3 > 0.6 && t < GEO.close) captionFor(g, t, 25, 30);
+  }
+  drawFinalCard(g, t);
+}
+
+// ---------- Проба: герои во всех позах подряд (PROBE=cast python3 build.py) ----------
+// страница 0 — упряжка в галопе по фазам, 1 — кобылка бьёт копытом, 2 — грустная красавица и стикеры-герои
+function probeCast(t) {
+  const g = cv.getContext("2d"); reset(g); g.fillStyle = "#c9d6ff"; g.fillRect(0, 0, W, H);
+  const page = CFG.probePage;
+  g.font = font(26, 800); g.fillStyle = INK; g.textAlign = "left"; g.textBaseline = "top";
+  if (page === 0) {
+    for (let i = 0; i < 8; i++) { const x = 250 + (i % 4) * 470, y = 380 + Math.floor(i / 4) * 480, ph = i / 8;
+      g.fillText("галоп " + ph.toFixed(2), x - 220, y - 330); g.save(); g.translate(x, y); g.scale(0.55, 0.55); team(g, t, ph); g.restore(); g.fillStyle = "#fff"; g.fillRect(x - 230, y, 460, 3); g.fillStyle = INK; }
+  } else if (page === 1) {
+    for (let i = 0; i < 8; i++) { const x = 240 + (i % 4) * 470, y = 440 + Math.floor(i / 4) * 480, ph = i / 8;
+      g.fillText("копыто " + ph.toFixed(2), x - 200, y - 380); g.save(); g.translate(x, y); g.scale(0.9, 0.9); mare(g, "stomp", ph); g.restore(); g.fillStyle = "#fff"; g.fillRect(x - 200, y, 420, 3); g.fillStyle = INK; }
+  } else {
+    g.save(); g.translate(330, 700); sadGirl(g, t); g.restore();
+    stk(g, null, 420, (c) => stSleeper(c, 0.3), 900, 300, 1);
+    stk(g, null, 440, (c) => stThink(c, 0.3), 1500, 300, 1);
+    stk(g, null, 440, (c) => stMare(c, 0.25), 900, 800, 1);
+    stk(g, null, 400, (c) => stEyes(c, 0.5), 1500, 800, 0.9);
+  }
+}
+
+// ---------- Кадр: вся картинка — функция времени t ----------
+const cv = document.getElementById("scene");
+const gMain = cv.getContext("2d", { alpha: false });
+let NOW = 0;
+function render(t) { NOW = t; reset(gMain); drawFrame(gMain, t); reset(gMain); }
+const PQ = new URLSearchParams(location.search);
+const T_Q = PQ.has("t") ? +PQ.get("t") : 0;
+let LAST_T = T_Q;
+const seek = (t) => (CFG.probe ? probeCast(t) : render(t));
+window.addEventListener("hf-seek", (e) => { LAST_T = e.detail.time; seek(LAST_T); });
+let READY = false;
+function boot() { READY = true; seek(LAST_T); }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else boot();
+
+const tl = gsap.timeline({ paused: true });
+tl.to({ v: 0 }, { v: 1, duration: TOTAL, ease: "none", onUpdate() { const t = tl.time(); if (READY && Math.abs(t - LAST_T) > 1e-6) { LAST_T = t; seek(t); } } }, 0);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+
+    </script>
+  </body>
+</html>
