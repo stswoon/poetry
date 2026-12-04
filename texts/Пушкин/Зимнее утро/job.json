@@ -1,0 +1,17 @@
+{
+  "video": "Зимнее утро - Пушкин - v1.mp4",
+  "thumb": "cover.png",
+  "title": "Зимнее утро - Пушкин",
+  "descriptionFile": "desc.txt",
+  "category": "Культура",
+  "playlists": [
+    "класс 3",
+    "класс 5"
+  ],
+  "platforms": [
+    "vk",
+    "rutube",
+    "youtube"
+  ],
+  "publish": true
+}
