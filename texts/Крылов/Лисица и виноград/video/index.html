@@ -1,0 +1,1041 @@
+<!doctype html>
+<!-- Собрано build.py из template.tpl и src/*.js — правьте их, не этот файл. -->
+<html lang="ru" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/motion.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #ffe1a8; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #ffe1a8; }
+      #scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #fontwarm { position: absolute; left: -9999px; top: 0; }
+      @font-face { font-family: "AB"; font-weight: 400; src: url("assets/fonts/arial-black.ttf") format("truetype"); }
+      @font-face { font-family: "TB"; font-weight: 400; src: url("assets/fonts/trebuchet-bold.ttf") format("truetype"); }
+      .f1 { font-family: "AB"; }
+      .f2 { font-family: "TB"; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="42.800" data-width="1920" data-height="1080">
+      <canvas id="scene" width="1920" height="1080" data-layout-allow-overflow></canvas>
+      <div id="fontwarm" data-layout-allow-overflow><span class="f1">ЛИСИЦА И ВИНОГРАД И. А. КРЫЛОВ · 1808 ПОПЫТКА 0123456789:/ УРОВЕНЬ НЕ ПРОЙДЕН ВЫСОКО! КЛАЦ! ПРЫГ! ×16</span><span class="f2">Голодная кума-Лиса залезла в сад; В нём винограду кисти рделись. У кумушки глаза и зубы разгорелись; А кисти сочные, как яхонты горят; Лишь то беда, висят они высоко: Отколь и как она к ним ни зайдёт, Хоть видит око, Да зуб неймёт. Пробившись попусту час целой, Пошла и говорит с досадою: «Ну, что́ ж! На взгляд-то он хорош, Да зелен — ягодки нет зрелой: Тотчас оскомину набьёшь». И. А. Крылов · 1808</span></div>
+      <audio id="voice" class="clip" src="assets/voice.mp3" data-start="3.200" data-duration="34.000" data-track-index="10" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="42.800" data-track-index="11" data-volume="1"></audio>
+    </div>
+    <script>const CFG = {"v0":3.2,"total":42.8,"ev":{"V0":3.2,"total":42.8,"L1":3.2,"L2":6.48,"L3":9.28,"L4":12.6,"L5":16.06,"L6":19.08,"L7":21.49,"L8":22.74,"L9":24.67,"L10":27.06,"L11":30.77,"L12":32.49,"L13":35.06,"E1":5.94,"E2":8.79,"E3":12.11,"E4":15.45,"E5":18.55,"E6":21.18,"E7":22.56,"E8":23.81,"E9":26.75,"E10":30.33,"E11":32.11,"E12":34.55,"E13":36.99,"golodnaya":3.2,"zalezla":4.93,"sad":5.73,"kisti":7.66,"rdelis":8.14,"glaza":10.05,"zuby":10.8,"razgorelis":11.39,"sochnye":13.22,"yahonty":14.43,"goryat":15.09,"beda":16.72,"visyat":17.22,"vysoko":17.93,"otkol":19.08,"kak":19.61,"zaydet":20.6,"vidit":21.68,"oko":22.12,"zub":22.93,"neymet":23.19,"probivshis":24.67,"popustu":25.38,"chas":25.9,"tseloy":26.24,"poshla":27.06,"govorit":27.72,"dosadoyu":28.38,"nu":29.56,"chto":29.7,"vzglyad":30.91,"horosh":31.56,"zelen":32.68,"yagodki":33.29,"zreloy":34.1,"totchas":35.06,"oskominu":35.58,"nabesh":36.32,"run":0.9,"j0":4.71,"j0l":5.51,"stop":7.61,"pop":6.6,"j1":19.02,"j1l":19.76,"flip1":19.8,"j2":20.28,"j2l":21.02,"j3":22.68,"clack":23.18,"j3l":23.73,"ff0":24.57,"ff1":26.55,"getup":26.98,"flip2":27.72,"huff":29.56,"glance":30.79,"bubble":32.44,"shiver":35.58,"leave":36.74,"sit":37.74,"stamp":37.34,"fin":38.99},"lines":[{"n":1,"st":1,"text":"Голодная кума-Лиса залезла в сад;","s":3.2,"e":5.94,"words":[{"w":"Голодная","s":3.2,"e":4.02},{"w":"кума-Лиса","s":4.02,"e":4.88},{"w":"залезла","s":4.93,"e":5.49},{"w":"в","s":5.63,"e":5.73},{"w":"сад;","s":5.73,"e":5.94}]},{"n":2,"st":1,"text":"В нём винограду кисти рделись.","s":6.48,"e":8.79,"words":[{"w":"В","s":6.48,"e":6.54},{"w":"нём","s":6.54,"e":6.72},{"w":"винограду","s":6.72,"e":7.52},{"w":"кисти","s":7.66,"e":8.12},{"w":"рделись.","s":8.14,"e":8.79}]},{"n":3,"st":1,"text":"У кумушки глаза и зубы разгорелись;","s":9.28,"e":12.11,"words":[{"w":"У","s":9.28,"e":9.48},{"w":"кумушки","s":9.48,"e":10.05},{"w":"глаза","s":10.05,"e":10.62},{"w":"и","s":10.62,"e":10.69},{"w":"зубы","s":10.8,"e":11.24},{"w":"разгорелись;","s":11.39,"e":12.11}]},{"n":4,"st":1,"text":"А кисти сочные, как яхонты горят;","s":12.6,"e":15.45,"words":[{"w":"А","s":12.6,"e":12.67},{"w":"кисти","s":12.67,"e":13.22},{"w":"сочные,","s":13.22,"e":14.1},{"w":"как","s":14.1,"e":14.43},{"w":"яхонты","s":14.43,"e":15.09},{"w":"горят;","s":15.09,"e":15.45}]},{"n":5,"st":1,"text":"Лишь то беда, висят они высоко:","s":16.06,"e":18.55,"words":[{"w":"Лишь","s":16.06,"e":16.41},{"w":"то","s":16.41,"e":16.72},{"w":"беда,","s":16.72,"e":17.22},{"w":"висят","s":17.22,"e":17.65},{"w":"они","s":17.65,"e":17.93},{"w":"высоко:","s":17.93,"e":18.55}]},{"n":6,"st":1,"text":"Отколь и как она к ним ни зайдёт,","s":19.08,"e":21.18,"words":[{"w":"Отколь","s":19.08,"e":19.48},{"w":"и","s":19.48,"e":19.61},{"w":"как","s":19.61,"e":19.83},{"w":"она","s":19.83,"e":20.12},{"w":"к","s":20.12,"e":20.22},{"w":"ним","s":20.22,"e":20.42},{"w":"ни","s":20.42,"e":20.6},{"w":"зайдёт,","s":20.6,"e":21.18}]},{"n":7,"st":1,"text":"Хоть видит око,","s":21.49,"e":22.56,"words":[{"w":"Хоть","s":21.49,"e":21.68},{"w":"видит","s":21.68,"e":22.12},{"w":"око,","s":22.12,"e":22.56}]},{"n":8,"st":1,"text":"Да зуб неймёт.","s":22.74,"e":23.81,"words":[{"w":"Да","s":22.74,"e":22.93},{"w":"зуб","s":22.93,"e":23.19},{"w":"неймёт.","s":23.19,"e":23.81}]},{"n":9,"st":1,"text":"Пробившись попусту час целой,","s":24.67,"e":26.75,"words":[{"w":"Пробившись","s":24.67,"e":25.38},{"w":"попусту","s":25.38,"e":25.9},{"w":"час","s":25.9,"e":26.24},{"w":"целой,","s":26.24,"e":26.75}]},{"n":10,"st":1,"text":"Пошла и говорит с досадою: «Ну, что́ ж!","s":27.06,"e":30.33,"words":[{"w":"Пошла","s":27.06,"e":27.45},{"w":"и","s":27.45,"e":27.53},{"w":"говорит","s":27.72,"e":28.2},{"w":"с","s":28.2,"e":28.38},{"w":"досадою:","s":28.38,"e":28.96},{"w":"«Ну,","s":29.56,"e":29.7},{"w":"что́","s":29.7,"e":29.98},{"w":"ж!","s":29.98,"e":30.33}]},{"n":11,"st":1,"text":"На взгляд-то он хорош,","s":30.77,"e":32.11,"words":[{"w":"На","s":30.77,"e":30.91},{"w":"взгляд-то","s":30.91,"e":31.46},{"w":"он","s":31.46,"e":31.56},{"w":"хорош,","s":31.56,"e":32.11}]},{"n":12,"st":1,"text":"Да зелен — ягодки нет зрелой:","s":32.49,"e":34.55,"words":[{"w":"Да","s":32.49,"e":32.68},{"w":"зелен","s":32.68,"e":33.14},{"w":"—","s":32.68,"e":33.14},{"w":"ягодки","s":33.29,"e":33.66},{"w":"нет","s":33.79,"e":34.03},{"w":"зрелой:","s":34.1,"e":34.55}]},{"n":13,"st":1,"text":"Тотчас оскомину набьёшь».","s":35.06,"e":36.99,"words":[{"w":"Тотчас","s":35.06,"e":35.58},{"w":"оскомину","s":35.58,"e":36.32},{"w":"набьёшь».","s":36.32,"e":36.99}]}],"probe":"","probePage":0};</script>
+    <script>
+// ---------- Общие функции: время, пружины, случайность по зерну ----------
+const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
+const EV = CFG.ev;
+const TOTAL = CFG.total;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const inv = (a, b, v) => (b === a ? (v >= b ? 1 : 0) : clamp((v - a) / (b - a)));
+const ease = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeOut = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const easeIn = (u) => Math.pow(clamp(u), 3);
+const easeIO = (u) => { u = clamp(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+function hash3(i, j, k) { let h = (i * 374761393 + j * 668265263 + k * 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+// пружина Motion → u(0…1) с перелётом; кадр детерминирован
+function makeSpring(stiffness, damping) {
+  try {
+    const gen = Motion.spring({ keyframes: [0, 1], stiffness, damping, mass: 1 });
+    const N = 160, arr = [];
+    for (let i = 0; i <= N; i++) arr.push(gen.next(i * 1400 / N).value);
+    return (u) => { u = clamp(u); const f = u * N, i = Math.floor(f); return i >= N ? arr[N] : lerp(arr[i], arr[i + 1], f - i); };
+  } catch (e) { return (u) => { u = clamp(u); return 1 - Math.cos(u * 9) * Math.exp(-u * 6); }; }
+}
+const SPRING = makeSpring(260, 14);
+const SOFT = makeSpring(140, 18);
+const spr = (t, t0, k = 1) => (t <= t0 ? 0 : SPRING((t - t0) / (1.4 * k)));
+const sprS = (t, t0, k = 1) => (t <= t0 ? 0 : SOFT((t - t0) / (1.4 * k)));
+const win = (t, a, b, fi = 0.3, fo = 0.3) => Math.min(ease(inv(a, a + fi, t)), 1 - ease(inv(b - fo, b, t)));
+const wob = (t, f, ph = 0) => Math.sin(t * f * TAU + ph);
+// прыжок: 0…1…0 параболой за время d, начиная с t0
+const hop = (t, t0, d) => { const u = (t - t0) / d; return u <= 0 || u >= 1 ? 0 : 4 * u * (1 - u); };
+function reset(g) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.filter = "none"; g.shadowBlur = 0; g.shadowColor = "transparent"; g.lineCap = "round"; g.lineJoin = "round"; }
+// кусочная интерполяция по ключам [[t, v], …] со сглаживанием; v — число или массив
+function keys(t, ks, fn = easeIO) {
+  const L = (a, b, u) => (Array.isArray(a) ? a.map((x, i) => lerp(x, b[i], u)) : lerp(a, b, u));
+  if (t <= ks[0][0]) return ks[0][1];
+  for (let i = 1; i < ks.length; i++) if (t < ks[i][0]) return L(ks[i - 1][1], ks[i][1], fn(inv(ks[i - 1][0], ks[i][0], t)));
+  return ks[ks.length - 1][1];
+}
+// ступенчатое значение по ключам: последнее с временем ≤ t
+function step(t, ks) { let v = ks[0][1]; for (const k of ks) if (t >= k[0]) v = k[1]; return v; }
+
+// ---------- Бумага: рваный край, зерно, тень от листа к листу ----------
+// Каждая деталь — отдельный кусок бумаги: контур с мелкой неровностью, заливка, фактура (multiply), светлая кромка среза,
+// мягкая тень вниз-вправо. Фактура привязана к локальным координатам куска и едет вместе с ним.
+let PAPER_TEX = null;
+const SH = { blur: 10, dx: 4, dy: 7, col: "rgba(59,34,8,0.36)" };
+function makePaperTexture(g0) {
+  const N = 384, c = document.createElement("canvas");
+  c.width = c.height = N;
+  const x = c.getContext("2d");
+  const img = x.createImageData(N, N), d = img.data;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const k = (j * N + i) * 4;
+    const n1 = hash3(i, j, 3), n2 = hash3(i >> 2, j >> 2, 7), n3 = hash3(i >> 4, j >> 3, 11);
+    const v = 255 - n1 * 20 - n2 * 12 - n3 * 10;
+    d[k] = v; d[k + 1] = v - 2; d[k + 2] = v - 6; d[k + 3] = 255;
+  }
+  x.putImageData(img, 0, 0);
+  // волокна
+  for (let f = 0; f < 140; f++) {
+    const sx = hash(f * 3.1) * N, sy = hash(f * 7.7) * N, a = hash(f * 1.9) * TAU, L = 20 + hash(f * 5.3) * 60;
+    x.strokeStyle = f % 3 ? "rgba(120,90,60,0.10)" : "rgba(255,255,255,0.35)";
+    x.lineWidth = 0.6 + hash(f * 2.2) * 0.9;
+    x.beginPath(); x.moveTo(sx, sy);
+    x.quadraticCurveTo(sx + Math.cos(a + 0.6) * L * 0.5, sy + Math.sin(a + 0.6) * L * 0.5, sx + Math.cos(a) * L, sy + Math.sin(a) * L);
+    x.stroke();
+  }
+  PAPER_TEX = g0.createPattern(c, "repeat");
+}
+function setShadow(z, k = 1) { SH.blur = 10 * z * k; SH.dx = 4 * z * k; SH.dy = 7 * z * k; }
+// неровная окружность/эллипс
+function ellPts(cx, cy, rx, ry, seed, n = 36, j = 0.018) {
+  const p = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * TAU, r = 1 + j * (hash(seed * 17.3 + i * 1.71) * 2 - 1);
+    p.push([cx + Math.cos(a) * rx * r, cy + Math.sin(a) * ry * r]);
+  }
+  return p;
+}
+// многоугольник с неровными рёбрами (рёбра режутся на кусочки ~step и чуть сдвигаются поперёк)
+function polyPts(pts, seed, step = 16, j = 1.6) {
+  const out = [];
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / step));
+    const nx = -(b[1] - a[1]) / (L || 1), ny = (b[0] - a[0]) / (L || 1);
+    for (let k = 0; k < n; k++) {
+      const u = k / n, o = k === 0 ? 0 : j * (hash(seed * 13.7 + i * 5.3 + k * 1.37) * 2 - 1);
+      out.push([lerp(a[0], b[0], u) + nx * o, lerp(a[1], b[1], u) + ny * o]);
+    }
+  }
+  return out;
+}
+// сужающаяся полоска со скруглёнными концами (звено лапы) от p0 до p1
+function capPts(x0, y0, x1, y1, w0, w1, seed) {
+  const a = Math.atan2(y1 - y0, x1 - x0), p = [], n = 7;
+  for (let i = 0; i <= n; i++) { const t = a + PI / 2 + (i / n) * PI; p.push([x0 + Math.cos(t) * w0 / 2, y0 + Math.sin(t) * w0 / 2]); }
+  for (let i = 0; i <= n; i++) { const t = a - PI / 2 + (i / n) * PI; p.push([x1 + Math.cos(t) * w1 / 2, y1 + Math.sin(t) * w1 / 2]); }
+  return p.map((q, i) => { const o = 0.8 * (hash(seed * 9.1 + i * 2.3) * 2 - 1); return [q[0] + o, q[1] + o * 0.6]; });
+}
+function tracePts(g, p) { g.beginPath(); g.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) g.lineTo(p[i][0], p[i][1]); g.closePath(); }
+// кусок бумаги: o.sh — сила тени (0 — без тени), o.tex — фактура, o.edge — светлая кромка среза
+function piece(g, p, fill, o = {}) {
+  tracePts(g, p);
+  const k = o.sh === undefined ? 1 : o.sh;
+  if (k > 0) { g.shadowColor = SH.col; g.shadowBlur = SH.blur * k; g.shadowOffsetX = SH.dx * k; g.shadowOffsetY = SH.dy * k; }
+  g.fillStyle = fill; g.fill();
+  g.shadowColor = "transparent"; g.shadowBlur = 0; g.shadowOffsetX = 0; g.shadowOffsetY = 0;
+  if (o.tex !== false && PAPER_TEX) { g.globalCompositeOperation = "multiply"; g.fillStyle = PAPER_TEX; g.fill(); g.globalCompositeOperation = "source-over"; }
+  if (o.edge !== false) { g.strokeStyle = o.edgeCol || "rgba(255,250,236,0.45)"; g.lineWidth = o.edgeW || 1.4; g.stroke(); }
+}
+// латунная кнопка-шарнир на сгибе
+function brad(g, x, y, r = 4) {
+  g.fillStyle = "#b98a3a"; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+  g.fillStyle = "rgba(255,240,190,0.85)"; g.beginPath(); g.arc(x - r * 0.3, y - r * 0.3, r * 0.4, 0, TAU); g.fill();
+}
+// текст на бумаге (буквы чёткие: целые координаты)
+function ptext(g, s, x, y, size, col, font = "AB", align = "left") {
+  g.font = `${size}px ${font}`; g.textAlign = align; g.textBaseline = "alphabetic"; g.fillStyle = col; g.fillText(s, Math.round(x), Math.round(y));
+}
+// табличка: бумажный прямоугольник с неровным краем
+function plate(g, x, y, w, h, fill, seed, o = {}) { piece(g, polyPts([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], seed, 22, 1.8), fill, o); }
+
+// ---------- Лиса из бумажных кусков на шарнирах ----------
+// Оси лисы: начало — центр туловища, смотрит вправо (+x), y вниз. Разворот задаёт face (±1) и масштаб sx (переворот
+// карточки). Цели лап — в неповёрнутых осях лисы; ближние лапы рисуются поверх туловища, дальние — под ним, порядок
+// зависит только от разворота тела, а не от головы.
+const GROUND = 890;
+const FOX = { body: "#e8742a", far: "#bf5a1e", cream: "#fff4e2", dark: "#3a2414", eye: "#2a1a10", pink: "#e86a7a" };
+const LEG = { u: 50, l: 48 };
+const ROOT = { f: [60, 8], h: [-58, 4] };
+const FARD = [-12, -6];
+const STAND_H = 104, STAND_Y = GROUND - STAND_H;
+const rotP = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
+function ik2(ax, ay, bx, by, L1, L2, bend) {
+  let dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy);
+  const dmax = L1 + L2 - 0.6, dmin = Math.abs(L1 - L2) + 2;
+  if (d > dmax) { bx = ax + dx / d * dmax; by = ay + dy / d * dmax; d = dmax; }
+  if (d < dmin) d = dmin;
+  const base = Math.atan2(by - ay, bx - ax);
+  const a1 = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1));
+  return { jx: ax + Math.cos(base + bend * a1) * L1, jy: ay + Math.sin(base + bend * a1) * L1, bx, by };
+}
+function foxLeg(g, root, tgt, bend, far, hind, id) {
+  const k = ik2(root[0], root[1], tgt[0], tgt[1], LEG.u, LEG.l, bend);
+  const col = far ? FOX.far : FOX.body;
+  const w0 = hind ? 34 : 26, w1 = hind ? 20 : 19;
+  // нижнее звено и «носок»
+  const lx = lerp(k.jx, k.bx, 0.58), ly = lerp(k.jy, k.by, 0.58);
+  piece(g, capPts(k.jx, k.jy, k.bx, k.by, w1, 15, id + 1), col, { sh: 0.7 });
+  piece(g, capPts(lx, ly, k.bx, k.by, 15.5, 15, id + 2), FOX.dark, { sh: 0, edge: false });
+  // лапка-подушечка (носок вперёд)
+  piece(g, ellPts(k.bx + 7, k.by + 3, 13, 7.5, id + 3, 18), FOX.dark, { sh: 0.5, edge: false });
+  // верхнее звено поверх
+  piece(g, capPts(root[0], root[1], k.jx, k.jy, w0, w1, id + 4), col, { sh: 0.8 });
+  if (!far) brad(g, k.jx, k.jy, 3.6);
+}
+function foxTail(g, base, ang, curl, id, maxY = 1e9) {
+  const n = 14, L = 158;
+  const wid = (s) => 9 + 27 * Math.sin(PI * Math.min(1, s * 1.08)) * (s < 0.9 ? 1 : 1 - (s - 0.9) * 4);
+  const chain = (cu) => { const c = []; let x = base[0], y = base[1], a = ang; for (let i = 0; i <= n; i++) { c.push([x, y, a]); a += cu / n; x += Math.cos(a) * L / n; y += Math.sin(a) * L / n; } return c; };
+  const low = (c) => Math.max(...c.map(([px, py], i) => py + wid(i / n) * 0.8));
+  // хвост не уходит под землю: подгибаем кончик вверх
+  let c = chain(curl);
+  if (low(c) > maxY) {   // плавно: наименьший изгиб, при котором хвост выше земли (без скачков между кадрами)
+    let a = curl, b = curl + 3.2;
+    for (let k = 0; k < 16; k++) { const m = (a + b) / 2; if (low(chain(m)) > maxY) a = m; else b = m; }
+    c = chain(b);
+  }
+  const side = (s0, s1) => {
+    const L1 = [], R1 = [];
+    for (let i = 0; i <= n; i++) {
+      const s = i / n; if (s < s0 - 1e-6 || s > s1 + 1e-6) continue;
+      const [px, py, pa] = c[i], w = Math.max(2, wid(s));
+      L1.push([px + Math.cos(pa - PI / 2) * w, py + Math.sin(pa - PI / 2) * w]);
+      R1.push([px + Math.cos(pa + PI / 2) * w, py + Math.sin(pa + PI / 2) * w]);
+    }
+    const tip = c[n];
+    if (s1 >= 1) L1.push([tip[0] + Math.cos(tip[2]) * 8, tip[1] + Math.sin(tip[2]) * 8]);
+    return L1.concat(R1.reverse());
+  };
+  piece(g, side(0, 1).map((p, i) => [p[0] + 0.9 * (hash(id + i) - 0.5), p[1] + 0.9 * (hash(id * 3 + i) - 0.5)]), FOX.body, { sh: 0.9 });
+  piece(g, side(0.71, 1), FOX.cream, { sh: 0.35 });
+}
+function star4(g, x, y, r, col) {
+  g.fillStyle = col; g.beginPath();
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU - PI / 2, rr = i % 2 ? r * 0.32 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  g.closePath(); g.fill();
+}
+function foxEye(g, h) {
+  const ex = 22, ey = -10;
+  const m = h.eye;
+  if (m === "big") {
+    piece(g, ellPts(ex + 1, ey - 1, 14, 16, 51, 22), "#ffffff", { sh: 0.3, edge: false });
+    piece(g, ellPts(ex + 3, ey, 9.5, 11, 52, 18), FOX.eye, { sh: 0, edge: false });
+    star4(g, ex + 6, ey - 4, 7 * (h.spark || 1), "#ffe27a");
+    star4(g, ex - 1, ey + 5, 3.5, "#ffffff");
+  } else if (m === "closed") {
+    g.strokeStyle = FOX.eye; g.lineWidth = 3.2; g.beginPath(); g.arc(ex, ey - 2, 7, 0.15 * PI, 0.85 * PI); g.stroke();
+  } else if (m === "squint") {
+    g.strokeStyle = FOX.eye; g.lineWidth = 3.6; g.beginPath(); g.moveTo(ex - 8, ey - 7); g.lineTo(ex + 4, ey); g.lineTo(ex - 8, ey + 5); g.stroke();
+  } else {
+    g.fillStyle = FOX.eye; g.beginPath(); g.ellipse(ex, ey, 6, 8, 0, 0, TAU); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(ex + 2, ey - 3, 2.3, 0, TAU); g.fill();
+    if (m === "half") { g.fillStyle = FOX.body; g.beginPath(); g.ellipse(ex, ey - 5, 9, 6.5, 0, 0, TAU); g.fill(); g.strokeStyle = FOX.eye; g.lineWidth = 2.2; g.beginPath(); g.moveTo(ex - 8, ey - 0.5); g.lineTo(ex + 8, ey - 0.5); g.stroke(); }
+  }
+  if (h.brow) { g.strokeStyle = FOX.eye; g.lineWidth = 3.4; g.beginPath(); g.moveTo(ex - 9, ey - 17 + h.brow * 3); g.lineTo(ex + 8, ey - 13 - h.brow * 2); g.stroke(); }
+}
+function foxHead(g, hx, hy, h) {
+  g.save(); g.translate(hx, hy); g.scale(h.look || 1, 1); g.rotate(h.rot);
+  // дальнее ухо
+  piece(g, polyPts([[6, -26], [20, -76], [34, -24]], 61, 14, 1.2), FOX.far, { sh: 0.6 });
+  piece(g, ellPts(0, 0, 37, 35, 62, 30), FOX.body, { sh: 0.9 });
+  // нижняя челюсть
+  const mo = clamp(h.mouth || 0), ja = mo * 0.5;
+  const J = (p) => { const q = rotP([p[0] - 20, p[1] - 10], ja); return [q[0] + 20, q[1] + 10]; };
+  if (mo > 0.02) {
+    piece(g, [[20, 8], [78, 4], J([74, 9]), J([26, 20])], "#5a1c1c", { sh: 0, edge: false, tex: false });
+    g.fillStyle = "#ffffff";
+    for (const tx of [44, 58, 70]) { g.beginPath(); g.moveTo(tx - 4, 6.2 - (tx - 20) * 0.06); g.lineTo(tx + 4, 5.6 - (tx - 20) * 0.06); g.lineTo(tx, 12 - (tx - 20) * 0.06); g.closePath(); g.fill(); }
+    if (h.tongue) { const t1 = J([58, 14]); piece(g, ellPts(t1[0] + 6, t1[1] + 10, 11, 16, 64, 16), FOX.pink, { sh: 0.3, edge: false }); }
+  }
+  piece(g, polyPts([J([20, 8]), J([74, 9]), J([66, 17]), J([24, 21])], 63, 12, 0.8), FOX.cream, { sh: 0.4 });
+  // морда
+  piece(g, polyPts([[14, -24], [84, -3], [80, 6], [18, 9]], 65, 14, 1.0), FOX.body, { sh: 0.6 });
+  piece(g, polyPts([[6, 2], [80, 5], [70, 12], [24, 18], [8, 12]], 66, 14, 0.9), FOX.cream, { sh: 0.25 });
+  if (h.teeth && mo < 0.05) { g.fillStyle = "#fff"; for (const tx of [48, 60]) { g.beginPath(); g.moveTo(tx - 4, 8); g.lineTo(tx + 4, 7.4); g.lineTo(tx, 14); g.closePath(); g.fill(); } }
+  // нос
+  piece(g, ellPts(83, 0, 8, 7, 67, 14), FOX.eye, { sh: 0.3, edge: false });
+  g.fillStyle = "rgba(255,255,255,0.6)"; g.beginPath(); g.arc(81, -2.5, 2.2, 0, TAU); g.fill();
+  // рот
+  if (h.sour) {
+    g.fillStyle = FOX.eye; g.beginPath(); g.ellipse(72, 13, 3.5 + h.sour * 1.5, 4 + h.sour * 2, 0, 0, TAU); g.fill();
+    g.strokeStyle = "rgba(58,36,20,0.75)"; g.lineWidth = 2;
+    for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(40 + i * 9, -9 + i * 2); g.quadraticCurveTo(43 + i * 9, -4 + i * 2, 40 + i * 9, 1 + i * 2); g.stroke(); }
+  } else if (mo <= 0.02) {
+    g.strokeStyle = FOX.eye; g.lineWidth = 2.6; g.beginPath(); g.moveTo(52, 12); g.quadraticCurveTo(60, 16 + (h.smile || 0) * 4, 68, 10); g.stroke();
+  }
+  foxEye(g, h);
+  // ближнее ухо
+  piece(g, polyPts([[-16, -24], [-6, -78], [14, -30]], 68, 14, 1.2), FOX.body, { sh: 0.7 });
+  piece(g, polyPts([[-9, -32], [-5, -66], [6, -34]], 69, 12, 0.8), FOX.dark, { sh: 0, edge: false });
+  g.restore();
+}
+function foxShadow(g, st) {
+  const lift = Math.max(0, ((st.groundY || GROUND) - STAND_H - st.y) / 260);
+  const w = (110 + (st.lie ? 50 : 0)) / (1 + lift);
+  g.fillStyle = `rgba(59,34,8,${0.2 / (1 + lift)})`;
+  g.beginPath(); g.ellipse(st.x + (st.face || 1) * 6, (st.groundY || GROUND) + 4, w, 13 / (1 + lift), 0, 0, TAU); g.fill();
+}
+function foxDraw(g, st) {
+  g.save(); g.translate(st.x, st.y); g.scale((st.face || 1) * (st.sx || 1), st.sy || 1);
+  const R = (p) => rotP(p, st.rot || 0);
+  const fN = R(ROOT.f), fF = R([ROOT.f[0] + FARD[0], ROOT.f[1] + FARD[1]]);
+  const hN = R(ROOT.h), hF = R([ROOT.h[0] + FARD[0], ROOT.h[1] + FARD[1]]);
+  const L = st.legs;
+  foxLeg(g, hF, L.hf, -1, true, true, 110);
+  foxLeg(g, fF, L.ff, 1, true, false, 120);
+  foxTail(g, R([-92, -8]), (st.rot || 0) + st.tail.a, st.tail.curl, 130, ((st.groundY || GROUND) - st.y) / (st.sy || 1) - 6);
+  g.save(); g.rotate(st.rot || 0);
+  piece(g, ellPts(0, 0, 100, 42, 140, 40, 0.012), FOX.body, { sh: 1 });
+  piece(g, polyPts([[6, 18], [44, 34], [84, 26], [98, 8], [70, 22], [36, 28]], 141, 12, 1), FOX.cream, { sh: 0.3 });
+  g.restore();
+  if (st.haunch) { const hp = R([-50, 6]); piece(g, ellPts(hp[0], hp[1], 44, 38, 142, 26), FOX.body, { sh: 0.8 }); }
+  foxLeg(g, hN, L.hn, -1, false, true, 150);
+  foxLeg(g, fN, L.fn, 1, false, false, 160);
+  const nk = R([84, -18]), hd = rotP([30, -16], st.head.rot);
+  foxHead(g, nk[0] + hd[0] * (st.head.look || 1), nk[1] + hd[1], st.head);
+  g.restore();
+}
+// ---------- Позы ----------
+function foxBase(x, y, face) {
+  return { x, y, face, rot: 0, sx: 1, sy: 1, legs: {}, head: { rot: 0.08, mouth: 0, eye: "open", look: 1 }, tail: { a: PI - 0.25, curl: -0.9 } };
+}
+const gyOf = (st) => (st.groundY || GROUND) - st.y - 10;
+// стоит на четырёх лапах; o.crouch — присел (0…1), o.up — смотрит вверх (0…1)
+function poseStand(x, face, t, o = {}) {
+  const k = o.crouch || 0, gr = o.ground || GROUND;
+  const st = foxBase(x, gr - STAND_H + 24 * k + 1.2 * Math.sin(t * TAU * 0.9), face);
+  st.groundY = gr;
+  st.rot = -0.04 + 0.1 * k;
+  const gy = gyOf(st);
+  st.legs = { fn: [ROOT.f[0] + 10 - 6 * k, gy], ff: [ROOT.f[0] - 6 - 4 * k, gy], hn: [ROOT.h[0] + 4 + 8 * k, gy], hf: [ROOT.h[0] - 12 + 6 * k, gy] };
+  const up = o.up || 0;
+  st.head.rot = lerp(0.1, -1.05, up) + 0.03 * Math.sin(t * TAU * 0.7);
+  st.tail.a = PI - 0.35 + 0.18 * Math.sin(t * TAU * (o.wag || 1.1));
+  return st;
+}
+// бег галопом: фаза растёт с пройденным путём, лапа на земле едет назад
+function poseRun(x, face, dist, t) {
+  const A = 38, stride = TAU * A, th = (dist / stride) * TAU;
+  const st = foxBase(x, STAND_Y + 6 - 10 * Math.abs(Math.sin(th)), face);
+  st.rot = 0.05 * Math.sin(th + 0.6);
+  const gy = gyOf(st), lift = 30;
+  const P = (rx, ph) => [rx + A * Math.cos(th + ph), gy - lift * Math.max(0, -Math.sin(th + ph))];
+  st.legs = { fn: P(ROOT.f[0] + 10, 0), ff: P(ROOT.f[0] - 4, 0.55), hn: P(ROOT.h[0] + 4, PI), hf: P(ROOT.h[0] - 10, PI + 0.55) };
+  st.head.rot = 0.12 + 0.05 * Math.sin(th);
+  st.tail.a = PI - 0.05 + 0.1 * Math.sin(th); st.tail.curl = -0.5;
+  return st;
+}
+// шаг рысью (диагональные пары вместе)
+function poseWalk(x, face, dist, t, o = {}) {
+  const A = 24, stride = TAU * A, th = (dist / stride) * TAU;
+  const st = foxBase(x, STAND_Y - 2 * Math.abs(Math.sin(th)), face);
+  const gy = gyOf(st), lift = 18;
+  const P = (rx, ph) => [rx + A * Math.cos(th + ph), gy - lift * Math.max(0, -Math.sin(th + ph))];
+  st.legs = { fn: P(ROOT.f[0] + 8, 0), hf: P(ROOT.h[0] - 10, 0), ff: P(ROOT.f[0] - 4, PI), hn: P(ROOT.h[0] + 4, PI) };
+  st.head.rot = o.headRot !== undefined ? o.headRot : 0.08;
+  st.tail.a = o.tailA !== undefined ? o.tailA : PI - 0.35; st.tail.curl = o.curl !== undefined ? o.curl : -0.9;
+  return st;
+}
+// полёт в прыжке: u 0…1 от отрыва до касания; тело по траектории задаёт сцена
+function poseAir(x, y, face, u, o = {}) {
+  const st = foxBase(x, y, face);
+  const d = ease(inv(0.42, 0.95, u));
+  st.rot = lerp(o.rot0 !== undefined ? o.rot0 : -0.62, o.rot1 !== undefined ? o.rot1 : 0.3, ease(inv(0.15, 0.95, u)));
+  const B = (p) => rotP(p, st.rot);
+  const mix = (a, b) => [lerp(a[0], b[0], d), lerp(a[1], b[1], d)];
+  st.legs = {
+    fn: B(mix([166, 34], [118, 96])), ff: B(mix([152, 20], [104, 88])),
+    hn: B(mix([-166, 56], [-86, 84])), hf: B(mix([-150, 72], [-74, 80])),
+  };
+  const gy = (o.ground || GROUND) - y - 10;
+  for (const k in st.legs) if (st.legs[k][1] > gy) st.legs[k][1] = gy;
+  st.head.rot = st.rot + (o.look !== undefined ? o.look : -0.3);
+  st.head.mouth = o.mouth || 0;
+  st.head.eye = o.eye || "open";
+  st.tail.a = PI + 0.12; st.tail.curl = -0.25;
+  return st;
+}
+// кувырок при падении: тело крутится, лапы врастопырку
+function poseTumble(x, y, face, a) {
+  const st = foxBase(x, y, face);
+  st.rot = a;
+  const B = (p) => rotP(p, st.rot);
+  st.legs = { fn: B([140, 60]), ff: B([120, 76]), hn: B([-140, 66]), hf: B([-118, 82]) };
+  st.head.rot = a + 0.4; st.head.eye = "squint"; st.head.mouth = 0.5;
+  st.tail.a = PI + 0.5; st.tail.curl = 0.4;
+  return st;
+}
+// лежит пластом и пыхтит
+function poseLie(x, face, t) {
+  const st = foxBase(x, GROUND - 34, face);
+  st.lie = true; st.rot = 0.02;
+  st.sy = 1 + 0.035 * Math.sin(t * TAU * 2.4);
+  const gy = gyOf(st);
+  st.legs = { fn: [168, gy], ff: [200, gy - 8], hn: [-172, gy], hf: [-202, gy - 8] };
+  st.head = { rot: 0.32, mouth: 0.55, tongue: true, eye: "half", look: 1 };
+  st.tail = { a: PI - 0.06, curl: 0.1 };
+  return st;
+}
+// сидит, нос кверху
+function poseSit(x, face, t, o = {}) {
+  const st = foxBase(x, GROUND - 62 + 1.2 * Math.sin(t * TAU * 0.8), face);
+  st.rot = -0.56; st.haunch = true;
+  const gy = gyOf(st);
+  st.legs = { fn: [72, gy], ff: [56, gy], hn: [-4, gy], hf: [24, gy] };
+  st.head.rot = o.headRot !== undefined ? o.headRot : -0.42;
+  st.head.eye = o.eye || "closed";
+  st.tail = { a: PI + 0.95, curl: 0.5 };   // хвост сам загнут вверх: без подгонки под землю, переход плавный
+  return st;
+}
+// смешивание двух поз (одинаковая структура)
+function poseMix(a, b, u) {
+  if (u <= 0) return a; if (u >= 1) return b;
+  const L = (p, q) => [lerp(p[0], q[0], u), lerp(p[1], q[1], u)];
+  const o = Object.assign({}, u < 0.5 ? a : b);
+  o.x = lerp(a.x, b.x, u); o.y = lerp(a.y, b.y, u); o.rot = lerp(a.rot, b.rot, u); o.sy = lerp(a.sy || 1, b.sy || 1, u);
+  o.legs = { fn: L(a.legs.fn, b.legs.fn), ff: L(a.legs.ff, b.legs.ff), hn: L(a.legs.hn, b.legs.hn), hf: L(a.legs.hf, b.legs.hf) };
+  o.head = Object.assign({}, u < 0.5 ? a.head : b.head, { rot: lerp(a.head.rot, b.head.rot, u), mouth: lerp(a.head.mouth || 0, b.head.mouth || 0, u) });
+  o.tail = { a: lerp(a.tail.a, b.tail.a, u), curl: lerp(a.tail.curl, b.tail.curl, u) };
+  o.haunch = u < 0.5 ? a.haunch : b.haunch; o.lie = u < 0.5 ? a.lie : b.lie;
+  return o;
+}
+
+// ---------- Мир: слои бумажной диорамы, камера с параллаксом ----------
+const CAM = { cx: 960, cy: 560, z: 1 };
+// слой с коэффициентом параллакса p: p=1 — земля и герои, p→0 — небо
+function layer(g, p, dy = 0) {
+  const z = 1 + (CAM.z - 1) * p, cx = 960 + (CAM.cx - 960) * p, cy = 560 + (CAM.cy - 560) * p;
+  g.setTransform(z, 0, 0, z, 960 - cx * z, 540 - cy * z + dy * z);
+  setShadow(Math.min(z, 2.2));
+  return z;
+}
+const toScreen = (x, y) => [(x - CAM.cx) * CAM.z + 960, (y - CAM.cy) * CAM.z + 540];
+const mixC = (a, b, u) => { const A = a.match(/\w\w/g).map((h) => parseInt(h, 16)), B = b.match(/\w\w/g).map((h) => parseInt(h, 16)); return "#" + A.map((v, i) => Math.round(lerp(v, B[i], clamp(u))).toString(16).padStart(2, "0")).join(""); };
+const POST1 = 1460, POST2 = 2060, BEAM_Y = 230, CRATE = [1250, 760, 140, 130], FENCE = [290, 480];
+const BUNCH = [[1640, 272], [1760, 266], [1880, 274]];
+const WS = {};
+function wave(x0, x1, base, amp, f, ph, seed, bottom = 3200) {
+  const p = [];
+  for (let x = x0; x <= x1; x += 40) p.push([x, base + amp * Math.sin(x * f + ph) + amp * 0.45 * Math.sin(x * f * 2.3 + ph * 1.7) + 2 * (hash(seed + x) - 0.5)]);
+  p.push([x1, bottom], [x0, bottom]);
+  return p;
+}
+function initWorld() {
+  WS.sky = [wave(-400, 2400, 330, 20, 0.004, 1, 1, 2000), wave(-400, 2400, 500, 22, 0.0035, 2.5, 2, 2000)];
+  WS.hillFar = wave(-1200, 3400, 640, 50, 0.0026, 0.6, 3);
+  WS.hillNear = wave(-1500, 3800, 748, 34, 0.0021, 2.2, 4);
+  WS.grass = []; for (let x = -1400; x <= 3600; x += 26) WS.grass.push([x, GROUND - 14 - (x / 26) % 2 * 0 - (((x + 1400) / 26) % 2 ? 0 : 16) + 2 * (hash(x) - 0.5)]);
+  WS.grass.push([3600, GROUND + 18], [-1400, GROUND + 18]);
+  WS.ground = polyPts([[-1400, GROUND], [3600, GROUND], [3600, 3200], [-1400, 3200]], 5, 60, 2);
+  WS.clouds = [[260, 170, 1], [1020, 110, 0.8], [1700, 220, 0.9], [-300, 140, 0.85], [2300, 150, 1]].map(([x, y, s], i) => ({ x, y, s, pts: polyPts([[-130, 30], [-110, -10], [-60, -30], [-10, -48], [50, -38], [100, -14], [130, 30]].map(([a, b]) => [a * s, b * s]), 20 + i, 18, 2.5) }));
+  WS.trees = [];
+  for (let i = 0; i < 9; i++) { const x = -700 + i * 470 + hash(i * 9) * 160; WS.trees.push({ x, y: 600 + 30 * Math.sin(x * 0.0026 + 0.6), r: 48 + hash(i) * 22, col: i % 2 ? "#5f9a3a" : "#6faa40" }); }
+  WS.bushes = [[640, 0.9], [980, 1.15], [2280, 1.05], [-260, 1]].map(([x, s], i) => ({ x, s, pts: ellPts(x, GROUND - 40 * s, 90 * s, 58 * s, 300 + i, 30, 0.04) }));
+  WS.pebbles = []; for (let i = 0; i < 70; i++) { const x = -1400 + i * 73 + hash(i * 5.1) * 50, y = GROUND + 34 + hash(i * 2.9) * 150, r = 7 + hash(i * 7.7) * 13; WS.pebbles.push({ pts: ellPts(x, y, r * 1.5, r, 600 + i, 12, 0.08), c: ["#7d5330", "#5a3818", "#8a6440"][i % 3] }); }
+  WS.flowers = []; for (let i = 0; i < 26; i++) WS.flowers.push({ x: -900 + i * 170 + hash(i * 3.3) * 90, h: 26 + hash(i * 1.7) * 26, c: ["#ff6f8a", "#fff3a0", "#ffffff", "#ffa64d"][i % 4] });
+}
+// небо: полосы цветной бумаги; dusk 0…1 — закат во время перемотки
+function drawSky(g, t, dusk) {
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = mixC("#ffe1a8", "#f7a77e", dusk); g.fillRect(0, 0, W, H);
+  layer(g, 0.03);
+  piece(g, WS.sky[0], mixC("#ffc98a", "#f08a6e", dusk), { sh: 0.8 });
+  piece(g, WS.sky[1], mixC("#ffad74", "#d9607a", dusk), { sh: 0.8 });
+  // солнце садится за холмы во время перемотки
+  layer(g, 0.06);
+  const sx = lerp(1560, 1380, dusk), sy = lerp(190, 600, dusk);
+  piece(g, ellPts(sx, sy, 110, 110, 31, 40), mixC("#fff1b8", "#ffc59a", dusk), { sh: 0.6 });
+  piece(g, ellPts(sx, sy, 80, 80, 32, 36), mixC("#ffe27a", "#ff8a4d", dusk), { sh: 0.5 });
+  layer(g, 0.12);
+  for (const c of WS.clouds) { g.save(); g.translate(c.x + t * 9 * c.s, c.y); piece(g, c.pts, mixC("#fff8ec", "#ffd9c8", dusk), { sh: 0.7 }); g.restore(); }
+}
+function drawHills(g, dusk, dyF = 0, dyN = 0) {
+  layer(g, 0.35, dyF);
+  piece(g, WS.hillFar, mixC("#a8c66a", "#b0a070", dusk), { sh: 1 });
+  for (const tr of WS.trees) {
+    piece(g, polyPts([[tr.x - 7, tr.y - 10], [tr.x + 7, tr.y - 10], [tr.x + 7, tr.y + 60], [tr.x - 7, tr.y + 60]], tr.x, 14, 1), "#8a5a30", { sh: 0.6 });
+    piece(g, ellPts(tr.x, tr.y - tr.r * 0.6, tr.r, tr.r * 0.92, tr.x + 1, 28, 0.03), mixC(tr.col.slice(1), "8a8a50", dusk * 0.6), { sh: 0.8 });
+  }
+  layer(g, 0.62, dyN);
+  piece(g, WS.hillNear, mixC("#7fae4b", "#8a8a50", dusk * 0.6), { sh: 1 });
+}
+function drawFence(g) {
+  const [x0, x1] = FENCE;
+  piece(g, polyPts([[x0 - 30, 770], [x1 + 30, 770], [x1 + 30, 792], [x0 - 30, 792]], 401, 20, 1.4), "#efdcba");
+  piece(g, polyPts([[x0 - 30, 830], [x1 + 30, 830], [x1 + 30, 852], [x0 - 30, 852]], 402, 20, 1.4), "#efdcba");
+  for (let i = 0; i < 3; i++) { const x = x0 + i * ((x1 - x0) / 2) - 20; piece(g, polyPts([[x, GROUND], [x, 752], [x + 20, 732], [x + 40, 752], [x + 40, GROUND]], 410 + i, 16, 1.3), "#f6e8cc"); }
+}
+function drawPergola(g) {
+  for (const x of [POST1, POST2]) piece(g, polyPts([[x, BEAM_Y + 20], [x + 34, BEAM_Y + 20], [x + 34, GROUND + 4], [x, GROUND + 4]], 420 + x, 30, 1.6), "#9a6a3a");
+  piece(g, polyPts([[POST1 + 17, 300], [POST2 + 17, 300], [POST2 + 17, 312], [POST1 + 17, 312]], 431, 30, 1), "#875a2e", { sh: 0.6 });
+  piece(g, polyPts([[POST1 - 60, BEAM_Y], [POST2 + 94, BEAM_Y], [POST2 + 94, BEAM_Y + 40], [POST1 - 60, BEAM_Y + 40]], 432, 30, 1.8), "#b07b45");
+  // лоза по столбам и балке
+  const leaf = (x, y, a, s, c, id) => { g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s); piece(g, polyPts([[0, 0], [22, -26], [52, -14], [56, 6], [26, 18]], id, 10, 1.2), c, { sh: 0.55 }); g.restore(); };
+  for (let i = 0; i < 12; i++) leaf(POST1 - 40 + i * 62, BEAM_Y + 4 + (i % 2) * 8, -0.3 + (i % 3) * 0.4 - (i % 2) * 2.6, 0.95, i % 2 ? "#4e8b2e" : "#62a33a", 440 + i);
+  for (let i = 0; i < 4; i++) { leaf(POST1 + 4, BEAM_Y + 90 + i * 150, 2.6 + (i % 2) * 0.5, 0.8, "#62a33a", 460 + i); leaf(POST2 + 30, BEAM_Y + 140 + i * 150, -0.4 - (i % 2) * 0.5, 0.8, "#4e8b2e", 470 + i); }
+}
+// гроздь: col 0 — зелёная, 1 — рубиновая; a — покачивание; glint 0…1 — блеск
+const GRAPES = [[-34, 12, 1], [-2, 8, 1], [30, 14, 1], [-18, 38, 1], [14, 38, 1], [-2, 64, 1]];
+const GRAPES_BACK = [[-18, 24], [14, 24], [-2, 48], [-36, 36], [32, 38]];
+function drawBunch(g, x, y, col, a, s, glint, id) {
+  g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s);
+  piece(g, capPts(0, -6, 2, 14, 7, 6, id), "#5a3a17", { sh: 0.4 });
+  g.save(); g.translate(4, 0); piece(g, polyPts([[0, 0], [24, -22], [50, -14], [48, 4], [22, 10]], id + 1, 10, 1), "#4e8b2e", { sh: 0.5 }); g.restore();
+  const back = mixC("6f9c30", "8a1c4a", col), front = mixC("8fbf45", "b52a5e", col), hi = mixC("e2f5b0", "f7b7cf", col);
+  for (const [gx, gy] of GRAPES_BACK) piece(g, ellPts(gx, gy + 14, 17, 17, id + gx * 3 + gy, 16, 0.03), back, { sh: 0.3, edge: false });
+  GRAPES.forEach(([gx, gy], i) => {
+    piece(g, ellPts(gx, gy + 14, 17.5, 17.5, id + 50 + i, 16, 0.03), front, { sh: 0.45 });
+    g.fillStyle = hi; g.globalAlpha = 0.85; g.beginPath(); g.ellipse(gx - 6, gy + 7, 5.5, 3.6, -0.5, 0, TAU); g.fill(); g.globalAlpha = 1;
+  });
+  if (glint > 0) for (let i = 0; i < 3; i++) { const q = GRAPES[[0, 2, 4][i]]; const k = clamp(glint * 1.4 - i * 0.2); if (k > 0) star4(g, q[0] - 6, q[1] + 6, 11 * Math.sin(k * PI), "#ffffff"); }
+  g.restore();
+}
+function drawCrate(g) {
+  const [x, y, w, h] = CRATE;
+  piece(g, polyPts([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], 480, 24, 1.4), "#c98b4b");
+  piece(g, polyPts([[x, y], [x + w, y], [x + w, y + 22], [x, y + 22]], 481, 24, 1.2), "#a96f35", { sh: 0.4 });
+  piece(g, polyPts([[x, y + h - 22], [x + w, y + h - 22], [x + w, y + h], [x, y + h]], 482, 24, 1.2), "#a96f35", { sh: 0.4 });
+  piece(g, capPts(x + 14, y + 30, x + w - 14, y + h - 30, 16, 16, 483), "#a96f35", { sh: 0.4 });
+}
+function drawGroundBack(g) {
+  for (const b of WS.bushes) piece(g, b.pts, "#5c9a33", { sh: 0.9 });
+  piece(g, WS.ground, "#6b4422", { sh: 1 });
+  for (const p of WS.pebbles) piece(g, p.pts, p.c, { sh: 0.35 });
+  piece(g, WS.grass, "#5c9a33", { sh: 0.9 });
+  for (const f of WS.flowers) {
+    g.strokeStyle = "#3f7a26"; g.lineWidth = 3; g.beginPath(); g.moveTo(f.x, GROUND - 6); g.lineTo(f.x, GROUND - f.h); g.stroke();
+    piece(g, ellPts(f.x, GROUND - f.h, 9, 9, f.x, 12, 0.08), f.c, { sh: 0.4, edge: false });
+  }
+}
+
+// ---------- Интерфейс игры и строки стиха (экранные координаты) ----------
+const LINES = CFG.lines;
+const INK = "#3b2208";
+const ACC = { "а": "á", "е": "é", "о": "ó", "А": "Á", "Е": "É", "О": "Ó" };
+const disp = (s) => s.replace(/([аеоАЕО])\u0301/g, (m, c) => ACC[c]).replace(/\u0301/g, "");
+function screenUI(g) { g.setTransform(1, 0, 0, 1, 0, 0); setShadow(1); }
+// строки: текущая полоска внизу по центру, предыдущая выше и бледнее; слова темнеют по мере чтения
+function drawStrips(g, t) {
+  screenUI(g);
+  const A = LINES.map((l) => l.s - 0.14);
+  const hideAt = EV.stamp - 0.05;
+  if (t > hideAt + 0.4) return;
+  for (let j = 0; j < LINES.length; j++) {
+    if (t < A[j]) break;
+    const l = LINES[j];
+    const n = A.filter((a, m) => m > j && a <= t).length;
+    if (n >= 3) continue;
+    const inU = spr(t, A[j], 0.45);
+    const up1 = j + 1 < A.length ? spr(t, A[j + 1], 0.45) : 0;
+    const up2 = j + 2 < A.length ? clamp((t - A[j + 2]) / 0.1) : 0;
+    const slot = up1;   // 0 — текущая, 1 — предыдущая
+    const y = lerp(996, 912, slot) + (1 - inU) * 170 - up2 * 60;
+    const sc = lerp(1, 0.8, slot);
+    let al = lerp(1, 0.78, slot) * (1 - up2) * (1 - clamp((t - hideAt) / 0.35));
+    if (al <= 0.01) continue;
+    g.save(); g.globalAlpha = al;
+    g.translate(960, y); g.rotate((j % 2 ? 0.8 : -1) * PI / 180); g.scale(sc, sc);
+    g.font = "52px TB";
+    const toks = l.words, sp = g.measureText(" ").width;
+    const widths = toks.map((w) => g.measureText(disp(w.w)).width);
+    const tw = widths.reduce((a, b) => a + b, 0) + sp * (toks.length - 1);
+    const pw = tw + 64, ph = 78;
+    plate(g, -pw / 2, -ph / 2 - 8, pw, ph, j % 2 ? "#ffe27a" : "#fff8ec", 700 + j);
+    let x = -tw / 2;
+    toks.forEach((w, i) => {
+      const k = clamp((t - w.s + 0.06) / 0.12);
+      g.fillStyle = k >= 1 ? INK : `rgba(59,34,8,${lerp(0.36, 1, k)})`;
+      g.textAlign = "left"; g.textBaseline = "middle";
+      g.fillText(disp(w.w), Math.round(x), Math.round(-6));
+      x += widths[i] + sp;
+    });
+    g.restore();
+  }
+}
+// попытки: 1, 2, 3 на прыжках, затем перемотка до 60
+function attemptsAt(t) {
+  if (t < EV.j1) return 0; if (t < EV.j2) return 1; if (t < EV.j3) return 2; if (t < EV.ff0 + 0.05) return 3;
+  return Math.min(60, 3 + Math.floor(57 * Math.pow(inv(EV.ff0 + 0.05, EV.ff1, t), 1.15)));
+}
+function lastAttemptT(t) { const n = attemptsAt(t); if (n <= 3) return [0, EV.j1, EV.j2, EV.j3][n]; let a = t; while (a > EV.ff0 && attemptsAt(a - 1 / 60) === n) a -= 1 / 60; return a; }
+function gameClock(t) {
+  if (t < EV.L5) return 0;
+  const g0 = (EV.ff0 - EV.L5) * 6;
+  if (t < EV.ff0) return (t - EV.L5) * 6;
+  return lerp(g0, 3600, Math.pow(inv(EV.ff0, EV.ff1, t), 1.6));
+}
+const fmtClock = (s) => { s = Math.floor(s); if (s >= 3600) return "1:00:00"; return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+function drawHUD(g, t) {
+  if (t < EV.L5 - 0.05 || t > EV.fin + 0.5) return;
+  screenUI(g);
+  const a = spr(t, EV.L5 - 0.05, 0.6), out = clamp((t - EV.stamp + 0.1) / 0.4);
+  const dy = (1 - a) * -220 - out * 240;
+  // попытки
+  const n = attemptsAt(t), pop = n > 0 ? 1 + 0.25 * Math.max(0, 1 - spr(t, lastAttemptT(t), 0.35)) * (t - lastAttemptT(t) < 0.4 ? 1 : 0) : 1;
+  g.save(); g.translate(70 + 160, 60 + 34 + dy); g.rotate(-1.5 * PI / 180); g.scale(pop, pop);
+  plate(g, -160, -34, 320, 68, "#d23a2a", 801);
+  ptext(g, `ПОПЫТКА ${n}`, 0, 13, 34, "#fff8ec", "AB", "center");
+  g.restore();
+  // часы и счётчик винограда
+  g.save(); g.translate(1636, 44 + dy);
+  plate(g, 0, 0, 230, 74, "#fff8ec", 802);
+  g.fillStyle = "#2f6d8a"; g.beginPath(); g.arc(40, 37, 22, 0, TAU); g.fill();
+  const ca = gameClock(t) / 60 * TAU;
+  g.strokeStyle = "#fff8ec"; g.lineWidth = 5; g.beginPath(); g.moveTo(40, 37); g.lineTo(40 + Math.sin(ca) * 14, 37 - Math.cos(ca) * 14); g.moveTo(40, 37); g.lineTo(40 + Math.sin(ca / 12) * 9, 37 - Math.cos(ca / 12) * 9); g.stroke();
+  ptext(g, fmtClock(gameClock(t)), 142, 50, 32, "#2f6d8a", "AB", "center");
+  const miss = t > EV.clack ? Math.sin((t - EV.clack) * 40) * 6 * Math.max(0, 1 - (t - EV.clack) / 0.5) : 0;
+  g.translate(miss, 88);
+  plate(g, 40, 0, 190, 66, "#fff8ec", 803);
+  piece(g, ellPts(84, 33, 16, 16, 804, 16), "#b52a5e", { sh: 0.3 });
+  g.fillStyle = "#f7b7cf"; g.beginPath(); g.ellipse(79, 27, 5, 3.4, -0.5, 0, TAU); g.fill();
+  ptext(g, "0 / 1", 160, 46, 30, "#8a1c4a", "AB", "center");
+  g.restore();
+  // перемотка ×16
+  if (t > EV.ff0 - 0.05 && t < EV.ff1 + 0.35) {
+    const k = spr(t, EV.ff0 - 0.05, 0.4) * (1 - clamp((t - EV.ff1 - 0.1) / 0.25));
+    g.save(); g.translate(960, 96); g.scale(k, k); g.rotate(1.2 * PI / 180);
+    plate(g, -150, -44, 300, 88, "#2f6d8a", 805);
+    g.fillStyle = "#ffe27a";
+    for (const ox of [-104, -64]) { g.beginPath(); g.moveTo(ox, -24); g.lineTo(ox + 36, 0); g.lineTo(ox, 24); g.closePath(); g.fill(); }
+    ptext(g, "×16", 50, 17, 48, "#fff8ec", "AB", "center");
+    g.restore();
+  }
+}
+// табличка названия
+function drawTitle(g, t, tIn, tOut, cx = 960) {
+  if (t < tIn || t > tOut + 0.6) return;
+  screenUI(g);
+  const a = spr(t, tIn, 0.7), b = easeIn(clamp((t - tOut) / 0.5));
+  const y = lerp(-320, 70, a) - b * 420;
+  const yy = a > 0.999 && b === 0 ? Math.round(y) : y;
+  g.save(); g.translate(cx, yy); g.rotate(-1.2 * PI / 180);
+  plate(g, -330, 0, 660, 178, "#fff8ec", 901);
+  plate(g, -314, 15, 628, 148, "#2f6d8a", 902, { sh: 0.4 });
+  ptext(g, "ЛИСИЦА", 0, 88, 70, "#ffe27a", "AB", "center");
+  ptext(g, "И ВИНОГРАД", 0, 146, 48, "#fff8ec", "AB", "center");
+  g.restore();
+  const a2 = spr(t, tIn + 0.25, 0.7);
+  const y2 = lerp(-200, 266, a2) - b * 520;
+  g.save(); g.translate(cx, a2 > 0.999 && b === 0 ? Math.round(y2) : y2); g.rotate(1.4 * PI / 180);
+  plate(g, -190, 0, 380, 62, "#d23a2a", 903);
+  ptext(g, "И. А. Крылов · 1808", 0, 43, 36, "#fff8ec", "TB", "center");
+  g.restore();
+}
+// штамп «уровень не пройден»
+function drawStamp(g, t) {
+  if (t < EV.stamp || t > EV.fin + 0.4) return;
+  screenUI(g);
+  const s = lerp(2.4, 1, clamp(SPRING(clamp((t - EV.stamp) / 0.5)))), out = easeIn(clamp((t - EV.fin + 0.5) / 0.4));
+  g.save(); g.translate(960, 430 - out * 700); g.rotate(-8 * PI / 180); g.scale(s, s);
+  g.globalAlpha = clamp((t - EV.stamp) / 0.08);
+  plate(g, -420, -86, 840, 172, "#fff8ec", 950);
+  g.strokeStyle = "#d23a2a"; g.lineWidth = 10; g.strokeRect(-396, -64, 792, 128);
+  ptext(g, "УРОВЕНЬ НЕ ПРОЙДЕН", 0, 19, 50, "#d23a2a", "AB", "center");
+  g.restore();
+}
+
+// ---------- Сцены: где лиса, камера и грозди в момент t ----------
+const jumpXY = (t, t0, t1, x0, y0, x1, y1, h) => { const u = inv(t0, t1, t); return [lerp(x0, x1, u), lerp(y0, y1, u) - 4 * h * u * (1 - u), u]; };
+const STAND_C = CRATE[1] - STAND_H;
+const X_STOP = 1640, X_J1 = 1760, X_J3 = 1614, X_LIE = 1700, X_HUFF = 1560, X_SIT = 1250;
+const FF_DT = 0.38, FF_UP = 0.33, FF_X = [1600, 1730, 1860, 1700];
+const ffK = (t) => Math.floor((t - EV.ff0 - 0.05) / FF_DT);
+// точка в осях головы → мир
+function foxPoint(st, hp) {
+  const R = (p) => rotP(p, st.rot || 0), look = st.head.look || 1;
+  const nk = R([84, -18]), hd = rotP([30, -16], st.head.rot);
+  const q = rotP(hp, st.head.rot);
+  const lx = nk[0] + hd[0] * look + q[0] * look, ly = nk[1] + hd[1] + q[1];
+  return [st.x + (st.face || 1) * (st.sx || 1) * lx, st.y + (st.sy || 1) * ly];
+}
+function flipSt(st, t, t0, f0, d = 0.24) {
+  const u = inv(t0, t0 + d, t);
+  if (u <= 0) { st.face = f0; return st; }
+  st.face = u < 0.5 ? f0 : -f0; st.sx = Math.max(0.05, Math.abs(Math.cos(u * PI))); return st;
+}
+// плавный переход: в момент t0 поза равна from и за d секунд перетекает в st (без скачков на толчке и приземлении)
+function blendFrom(st, from, t, t0, d, keepX = true) { const u = clamp((t - t0) / d); if (u >= 1 || !from) return st; const o = poseMix(from, st, ease(u)); if (keepX) o.x = st.x; return o; }
+function foxAt(t) {
+  const E = EV;
+  if (t < 0.6) return null;
+  // рысью к забору, разгон, прыжок
+  if (t < E.j0) {
+    const ta = E.j0 - 0.6;
+    if (t < ta) { const x = lerp(-520, -160, inv(0.6, ta, t)); const st = poseWalk(x, 1, x + 520, t, { headRot: -0.15 + 0.1 * Math.sin(t * 5) }); return st; }
+    const ua = inv(ta, E.j0, t), x = -160 + 220 * (0.35 * ua + 0.65 * ua * ua);   // от скорости рыси к скорости прыжка
+    let st = poseRun(x, 1, x + 40, t);
+    const b = 1 - clamp((t - ta) / 0.15);
+    if (b > 0) st = poseMix(st, poseWalk(x, 1, x + 520, t), ease(b));
+    return st;
+  }
+  if (t < E.j0l) { const [x, y, u] = jumpXY(t, E.j0, E.j0l, 60, STAND_Y, 690, STAND_Y, 240); return blendFrom(poseAir(x, y, 1, u, { rot0: -0.45, rot1: 0.32, look: -0.05 }), foxAt(E.j0 - 1e-3), t, E.j0, 0.12); }
+  // бег к беседке и остановка
+  if (t < E.stop) {
+    const u = inv(E.j0l, E.stop, t), s = 1 - Math.pow(1 - u, 1.6), x = lerp(690, X_STOP, s);
+    let st = poseRun(x, 1, x - 640 + 120, t);
+    const land = 1 - clamp((t - E.j0l) / 0.16);
+    if (land > 0) st = poseMix(st, poseStand(x, 1, t, { crouch: 1 }), land);
+    const sk = clamp((t - (E.stop - 0.3)) / 0.3);
+    if (sk > 0) st = poseMix(st, poseStand(x, 1, t, { up: 0.3 }), ease(sk));
+    return blendFrom(st, foxAt(E.j0l - 1e-3), t, E.j0l, 0.08);
+  }
+  // стоит под беседкой и смотрит вверх
+  if (t < E.j1 - 0.2) {
+    const up = keys(t, [[E.stop, 0.3], [E.kisti + 0.5, 0.78], [E.L4, 0.85], [E.L5, 0.85], [E.L5 + 0.5, 1]]);
+    const st = poseStand(X_STOP, 1, t, { up, wag: t > E.L3 ? 2.2 : 1.1 });
+    if (t > E.glaza - 0.05 && t < E.L5) { st.head.eye = "big"; st.head.spark = 0.8 + 0.3 * Math.sin(t * 9); }
+    if (t > E.zuby - 0.05 && t < E.razgorelis) { st.head.mouth = 0.38 * ease(inv(E.zuby - 0.05, E.zuby + 0.1, t)); }
+    if (t >= E.razgorelis && t < E.razgorelis + 0.7) { st.head.mouth = 0.42; st.head.tongue = true; }
+    if (t >= E.razgorelis + 0.7 && t < E.L5) st.head.smile = 1;
+    return st;
+  }
+  // попытка 1 слева направо
+  if (t < E.j1) return poseStand(X_STOP, 1, t, { up: lerp(1, 0.6, ease(inv(E.j1 - 0.2, E.j1 - 0.05, t))), crouch: ease(inv(E.j1 - 0.2, E.j1, t)) });
+  if (t < E.j1l) { const [x, y, u] = jumpXY(t, E.j1, E.j1l, X_STOP, STAND_Y, X_J1, STAND_Y, 190); return blendFrom(poseAir(x, y, 1, u, { look: -0.5, mouth: 0.45 * Math.sin(u * PI) }), foxAt(E.j1 - 1e-3), t, E.j1, 0.12); }
+  if (t < E.j2 - 0.2) {
+    const st = blendFrom(poseStand(X_J1, 1, t, { up: 0.55, crouch: 1 - clamp((t - E.j1l) / 0.18) }), foxAt(E.j1l - 1e-3), t, E.j1l, 0.08);
+    return flipSt(st, t, E.flip1, 1);
+  }
+  // попытка 2 справа налево
+  if (t < E.j2) return poseStand(X_J1, -1, t, { up: 0.6, crouch: ease(inv(E.j2 - 0.2, E.j2, t)) });
+  if (t < E.j2l) { const [x, y, u] = jumpXY(t, E.j2, E.j2l, X_J1, STAND_Y, X_STOP, STAND_Y, 200); return blendFrom(poseAir(x, y, -1, u, { look: -0.5, mouth: 0.45 * Math.sin(u * PI) }), foxAt(E.j2 - 1e-3), t, E.j2, 0.12); }
+  if (t < E.L7 - 0.12) return blendFrom(poseStand(X_STOP, -1, t, { up: 0.5, crouch: 1 - clamp((t - E.j2l) / 0.18) }), foxAt(E.j2l - 1e-3), t, E.j2l, 0.08);
+  // на ящике: смотрит, прыгает, щёлкает зубами мимо
+  if (t < E.j3) {
+    const st = poseStand(CRATE[0] + CRATE[2] / 2, 1, t, { ground: CRATE[1], up: 0.8, crouch: ease(inv(E.j3 - 0.2, E.j3, t)) });
+    st.head.eye = t < E.E7 + 0.05 ? "big" : "open"; st.head.spark = 1;
+    return st;
+  }
+  if (t < E.j3l) {
+    const [x, y, u] = jumpXY(t, E.j3, E.j3l, CRATE[0] + CRATE[2] / 2, STAND_C, X_J3, STAND_Y, 229);
+    const open = t < E.clack - 0.04 ? 0.75 * ease(inv(E.j3, E.j3 + 0.25, t)) : 0;
+    return blendFrom(poseAir(x, y, 1, u, { look: -0.5, mouth: open, eye: t < E.clack ? "open" : "squint", ground: u < 0.4 ? CRATE[1] : GROUND }), foxAt(E.j3 - 1e-3), t, E.j3, 0.12);
+  }
+  if (t < E.ff0 + 0.05) {
+    const st = poseStand(X_J3, 1, t, { up: 0.5, crouch: 1 - clamp((t - E.j3l - 0.12) / 0.25) });
+    const sq = 1 - clamp((t - E.j3l) / 0.2); st.sy = 1 - 0.14 * sq; st.y += 10 * sq;
+    if (t < E.j3l + 0.5) st.head.eye = "squint";
+    return blendFrom(st, foxAt(E.j3l - 1e-3), t, E.j3l, 0.08);
+  }
+  // перемотка: прыжок за прыжком
+  if (t < E.ff1) {
+    const k = ffK(t), t0 = E.ff0 + 0.05 + k * FF_DT, x = FF_X[k % 4], f = (ffK(E.ff1 - 0.01) - k) % 2 ? -1 : 1, u = (t - t0) / FF_UP;
+    if (u < 1) return poseAir(x, STAND_Y - 4 * 165 * u * (1 - u), f, u, { look: -0.45, mouth: 0.3 * Math.sin(u * PI) });
+    return poseStand(x, f, t, { up: 0.5, crouch: 1 - clamp((t - t0 - FF_UP) / 0.05) });
+  }
+  if (t < E.getup) {
+    return blendFrom(poseLie(X_LIE, 1, t), foxAt(E.ff1 - 1e-3), t, E.ff1, 0.3, false);
+  }
+  // встаёт, разворачивается спиной к винограду, уходит с досадой
+  if (t < E.flip2) return poseMix(poseLie(X_LIE, 1, t), poseStand(X_LIE, 1, t, { up: 0.1 }), ease(clamp((t - E.getup) / 0.5)));
+  if (t < E.flip2 + 0.26) return flipSt(poseStand(X_LIE, 1, t, { up: 0 }), t, E.flip2, 1, 0.26);
+  if (t < E.huff - 0.08) {
+    const u = inv(E.flip2 + 0.26, E.huff - 0.08, t), x = lerp(X_LIE, X_HUFF, u);
+    const st = poseWalk(x, -1, X_LIE - x, t, { headRot: -0.28, tailA: PI - 0.75, curl: -0.6 });
+    st.head.brow = 1;
+    return st;
+  }
+  if (t < E.leave) {
+    const st = poseStand(X_HUFF, -1, t, { up: 0 });
+    st.tail.a = PI - 0.75; st.tail.curl = -0.6;
+    if (t < E.glance) {
+      st.head.rot = -0.5; st.head.eye = "closed"; st.head.brow = 1;
+      const w = inv(E.huff, E.huff + 1.0, t);
+      if (w > 0 && w < 1) { const gy = gyOf(st), lift = Math.sin(w * PI); st.legs.fn = [lerp(ROOT.f[0] + 10, ROOT.f[0] + 62, lift), lerp(gy, gy - 64, lift) + 8 * Math.sin(t * 26) * lift]; }
+      if (t > E.huff && t < E.huff + 0.35) st.head.mouth = 0.18;
+    } else if (t < E.bubble) {
+      const gk = ease(inv(E.glance, E.glance + 0.16, t));
+      st.head.look = lerp(1, -1, gk); if (Math.abs(st.head.look) < 0.06) st.head.look = 0.06 * Math.sign(st.head.look || 1);
+      st.head.rot = lerp(-0.5, -0.62, gk); st.head.eye = "open";
+    } else if (t < E.totchas - 0.1) {
+      const bk = ease(inv(E.bubble, E.bubble + 0.16, t));
+      st.head.look = lerp(-1, 1, bk); if (Math.abs(st.head.look) < 0.06) st.head.look = 0.06 * Math.sign(st.head.look || 1);
+      st.head.rot = lerp(-0.62, -0.45, bk); st.head.eye = bk < 0.5 ? "open" : "closed"; st.head.brow = bk < 0.5 ? 0 : 1;
+    } else {
+      st.head.rot = lerp(-0.45, 0.02, ease(inv(E.totchas - 0.1, E.totchas + 0.08, t))); st.head.sour = 1; st.head.eye = "squint";
+      const sh = inv(E.shiver, E.shiver + 0.7, t);
+      if (sh > 0 && sh < 1) { st.x += 4 * Math.sin(t * 70) * (1 - sh); st.head.rot += 0.04 * Math.sin(t * 55) * (1 - sh); }
+    }
+    return st;
+  }
+  if (t < E.sit) {
+    const u = inv(E.leave, E.sit - 0.2, t), x = lerp(X_HUFF, X_SIT, ease(u));
+    let st = poseWalk(x, -1, X_HUFF - x, t, { headRot: -0.36, tailA: PI - 0.8, curl: -0.5 });
+    st.head.eye = "closed";
+    const sk = clamp((t - (E.sit - 0.22)) / 0.22);
+    if (sk > 0) st = poseMix(st, poseSit(X_SIT, -1, t), ease(sk));
+    return blendFrom(st, foxAt(E.leave - 1e-3), t, E.leave, 0.2);
+  }
+  return poseSit(X_SIT, -1, t);
+}
+// камера: [t, [cx, cy, z]]; соседние ключи с почти равным временем — склейка
+let CAMK = null;
+function initScenes() {
+  const E = EV;
+  const h3 = foxPoint(poseStand(X_STOP, 1, E.L3, { up: 0.8 }), [10, -6]);
+  const e7 = foxPoint(poseStand(CRATE[0] + CRATE[2] / 2, 1, E.L7, { ground: CRATE[1], up: 0.8 }), [22, -10]);
+  const s13 = poseStand(X_HUFF, -1, E.totchas, { up: 0 }); s13.head.rot = 0.02;
+  const h13 = foxPoint(s13, [20, -4]);
+  CAMK = [
+    [0, [700, 585, 1]], [E.j0 - 0.2, [720, 585, 1]], [E.j0l, [930, 585, 1]], [E.stop + 0.1, [1700, 585, 1]],
+    [E.L3 - 0.15, [1700, 585, 1]], [E.L3 + 0.22, [h3[0] + 10, h3[1] + 14, 3.5]], [E.E3 + 0.2, [h3[0] + 10, h3[1] + 12, 3.7]],
+    [E.L4 - 0.12, [h3[0] + 10, h3[1] + 12, 3.7]], [E.L4 + 0.3, [1760, 345, 2.0]], [E.E4 + 0.25, [1760, 340, 2.2]],
+    [E.L5 + 0.05, [1760, 380, 1.7]], [E.L5 + 0.65, [1720, 590, 1.0]], [E.j2l, [1700, 590, 1.0]],
+    [E.L7 - 0.13, [1700, 590, 1.0]], [E.L7 - 0.12, [e7[0] + 30, e7[1] + 5, 3.5]], [E.E7 + 0.05, [e7[0] + 26, e7[1] + 3, 3.7]],
+    [E.E7 + 0.06, [1560, 600, 1.1]], [E.j3l + 0.3, [1600, 600, 1.1]],
+    [E.ff0 - 0.1, [1600, 600, 1.1]], [E.ff0 + 0.3, [1620, 560, 0.92]], [E.ff1, [1640, 560, 0.92]],
+    [E.getup, [1690, 660, 1.35]], [E.flip2 + 0.3, [1660, 680, 1.5]], [E.huff - 0.1, [1580, 700, 1.55]], [E.huff + 0.3, [1520, 728, 1.85]],
+    [E.glance - 0.08, [1520, 728, 1.85]], [E.glance + 0.32, [1660, 622, 1.15]],
+    [E.bubble - 0.05, [1660, 622, 1.15]], [E.bubble + 0.3, [1560, 642, 1.25]],
+    [E.totchas - 0.16, [1560, 642, 1.25]], [E.totchas + 0.16, [h13[0] - 10, h13[1] + 50, 2.45]],
+    [E.leave, [h13[0] - 10, h13[1] + 50, 2.45]], [E.leave + 1.0, [1420, 585, 1.0]], [E.fin, [1420, 585, 1.0]], [E.fin + 1.3, [1400, 520, 1.08]], [TOTAL + 1, [1400, 520, 1.08]],
+  ];
+}
+function camAt(t) { return keys(t, CAMK); }
+function duskAt(t) { return 0.85 * ease(inv(EV.ff0 + 0.1, EV.ff1, t)); }
+// грозди: появление, цвет, блеск, покачивание
+function bunchState(t, i) {
+  const s = spr(t, EV.pop + i * 0.12, 0.55);
+  const col = ease(inv(EV.rdelis - 0.1, EV.rdelis + 0.45 + i * 0.1, t));
+  let glint = 0;
+  for (const tg of [EV.yahonty, EV.goryat, EV.horosh, EV.rdelis + 0.3]) { const u = inv(tg - 0.05, tg + 0.6, t); if (u > 0 && u < 1) glint = Math.max(glint, u); }
+  let a = 0.045 * Math.sin(t * 1.3 + i * 1.7);
+  if (i === 0 && t > EV.clack) a += 0.22 * Math.sin((t - EV.clack) * 13) * Math.exp(-(t - EV.clack) * 3.5);
+  return { s, col, glint, a };
+}
+
+// ---------- Проба: лиса во всех позах подряд (PROBE=cast, PROBE_PAGE=0…) ----------
+// Сетка 4×3: каждая клетка — поза из foxAt(t) для момента ролика; лиса крупно, под ней линия опоры.
+function probeTimes() {
+  const E = EV, T = [];
+  const add = (a, b, n) => { for (let i = 0; i < n; i++) T.push(lerp(a, b, i / Math.max(1, n - 1))); };
+  add(1.0, E.j0 - 0.05, 6); add(E.j0, E.j0l, 6); add(E.j0l + 0.05, E.stop, 6);
+  T.push(E.L3 + 0.5, E.zuby + 0.2, E.razgorelis + 0.2, E.L5 + 0.6);
+  add(E.j1 - 0.15, E.j1l + 0.1, 6); T.push(E.flip1 + 0.06, E.flip1 + 0.12, E.flip1 + 0.18);
+  add(E.j2, E.j2l, 5); T.push(E.L7, E.j3 - 0.05);
+  add(E.j3, E.j3l, 7); T.push(E.j3l + 0.05, E.j3l + 0.2);
+  add(E.ff0 + 0.05, E.ff0 + 0.05 + FF_DT * 2, 8); T.push(E.ff1 + 0.05, E.ff1 + 0.25, E.getup + 0.1, E.getup + 0.3);
+  T.push(E.flip2 + 0.05, E.flip2 + 0.13, E.flip2 + 0.2); add(E.flip2 + 0.3, E.huff - 0.1, 6);
+  add(E.huff, E.huff + 0.9, 4); T.push(E.glance + 0.2, E.bubble + 0.3, E.totchas + 0.2, E.shiver + 0.2);
+  add(E.leave, E.sit, 6); T.push(E.sit + 0.2, TOTAL - 0.5);
+  return T;
+}
+function probeCast() {
+  reset(g); g.fillStyle = "#ffe9c4"; g.fillRect(0, 0, W, H);
+  const T = probeTimes(), P = CFG.probePage, per = 12;
+  for (let i = 0; i < per; i++) {
+    const t = T[P * per + i]; if (t === undefined) break;
+    const st = foxAt(t); if (!st) continue;
+    const cx = (i % 4) * 480 + 240, cy = Math.floor(i / 4) * 360 + 230, s = 0.95;
+    const gy = st.groundY || GROUND;
+    g.setTransform(s, 0, 0, s, cx - st.x * s, cy - (gy - 70) * s);
+    setShadow(s);
+    g.strokeStyle = "#6b4422"; g.lineWidth = 4; g.beginPath(); g.moveTo(st.x - 240, gy + 1); g.lineTo(st.x + 240, gy + 1); g.stroke();
+    foxDraw(g, st);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = "#c00"; g.font = "22px AB"; g.textAlign = "left"; g.fillText(`${P * per + i}: ${t.toFixed(2)}`, cx - 230, cy - 200);
+  }
+}
+
+// ---------- Эффекты в мире (слой героев) ----------
+let DUST = [];
+function initFX() {
+  const E = EV;
+  DUST = [[E.j0l, 690, 1], [E.j1l, X_J1, 1], [E.j2l, X_STOP, 1], [E.j3l, X_J3, 1.6], [E.ff1 + 0.12, X_LIE, 1.3], [E.sit, X_SIT, 0.9]];
+  for (let k = 0; ; k++) { const t0 = E.ff0 + 0.05 + k * FF_DT + FF_UP; if (t0 > E.ff1) break; DUST.push([t0, FF_X[k % 4], 0.7]); }
+}
+function dust(g, t) {
+  for (const [t0, x, s] of DUST) {
+    const u = (t - t0) / 0.5; if (u < 0 || u > 1) continue;
+    for (let i = 0; i < 5; i++) {
+      const dir = i - 2, r = (10 + 8 * hash(i + t0)) * s * (1 - u * 0.6);
+      g.globalAlpha = 1 - u;
+      piece(g, ellPts(x + dir * (30 + 70 * easeOut(u)) * s, GROUND - 8 - 26 * Math.sin(u * PI) * (1 - Math.abs(dir) * 0.2) * s, r, r * 0.85, 990 + i, 12, 0.08), "#f2e2c4", { sh: 0.4, edge: false });
+    }
+    g.globalAlpha = 1;
+  }
+}
+function bubbleShape(g, x, y, w, h, seed, a) {
+  g.globalAlpha = a;
+  piece(g, ellPts(x - w * 0.42, y + h * 0.78, 9, 9, seed, 12), "#fff8ec", { sh: 0.5 });
+  piece(g, ellPts(x - w * 0.3, y + h * 0.6, 14, 14, seed + 1, 14), "#fff8ec", { sh: 0.5 });
+  const p = [];
+  for (let i = 0; i < 9; i++) { const an = (i / 9) * TAU; p.push([x + Math.cos(an) * w * 0.5, y + Math.sin(an) * h * 0.38]); }
+  const pts = [];
+  for (let i = 0; i < 9; i++) { const q = p[i], r = p[(i + 1) % 9]; for (let k = 0; k < 6; k++) { const u = k / 6, bulge = Math.sin(u * PI) * 0.18; pts.push([lerp(q[0], r[0], u) + (lerp(q[0], r[0], u) - x) * bulge, lerp(q[1], r[1], u) + (lerp(q[1], r[1], u) - y) * bulge]); } }
+  piece(g, pts, "#fff8ec", { sh: 0.6 });
+  g.globalAlpha = 1;
+}
+function label(g, s, x, y, size, col, bg, rot, k, seed) {
+  if (k <= 0) return;
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k);
+  g.font = `${size}px AB`; const w = g.measureText(s).width + size * 0.8;
+  plate(g, -w / 2, -size * 0.75, w, size * 1.3, bg, seed);
+  ptext(g, s, 0, size * 0.28, size, col, "AB", "center");
+  g.restore();
+}
+function gem(g, x, y, k) {
+  if (k <= 0) return;
+  g.save(); g.translate(x, y); g.scale(k, k); g.rotate(0.15);
+  piece(g, [[-34, -12], [-18, -30], [18, -30], [34, -12], [0, 34]], "#d8245a", { sh: 0.7 });
+  piece(g, [[-18, -30], [18, -30], [10, -12], [-10, -12]], "#ff7aa2", { sh: 0, edge: false });
+  piece(g, [[-34, -12], [-10, -12], [0, 34]], "#a81848", { sh: 0, edge: false });
+  star4(g, 10, -20, 9, "#ffffff");
+  g.restore();
+}
+function trajectory(g, t, t0, t1, x0, y0, x1, y1, h, yOff) {
+  const a = win(t, t0 - 0.15, t1 + 0.25, 0.15, 0.25);
+  if (a <= 0) return;
+  g.save(); g.globalAlpha = a * 0.9; g.strokeStyle = "#fff8ec"; g.lineWidth = 6; g.lineCap = "round"; g.setLineDash([2, 18]);
+  g.beginPath();
+  for (let i = 0; i <= 40; i++) { const u = i / 40; const x = lerp(x0, x1, u), y = lerp(y0, y1, u) - 4 * h * u * (1 - u) + yOff; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+  g.stroke(); g.restore();
+}
+// траектории попыток (пунктир под лапами) — рисуются до лисы, чтобы не ложиться на неё
+function drawTrails(g, t) {
+  const E = EV;
+  dust(g, t);
+  trajectory(g, t, E.j1, E.j1l, X_STOP, STAND_Y, X_J1, STAND_Y, 190, 60);
+  trajectory(g, t, E.j2, E.j2l, X_J1, STAND_Y, X_STOP, STAND_Y, 200, 60);
+  trajectory(g, t, E.j3, E.j3l, CRATE[0] + CRATE[2] / 2, STAND_C, X_J3, STAND_Y, 229, 60);
+}
+function drawFX(g, t, st) {
+  const E = EV;
+  if (!st) return;
+  const hd = foxPoint(st, [0, -10]);
+  // голодная: облачко с пустой тарелкой
+  if (t > E.golodnaya - 0.1 && t < E.j0 + 0.1) {
+    const a = spr(t, E.golodnaya - 0.1, 0.5) * (1 - clamp((t - E.j0 + 0.15) / 0.25));
+    const bx = hd[0] + 40, by = hd[1] - 150;
+    g.save(); g.translate(bx, by); g.scale(a, a); g.translate(-bx, -by);
+    bubbleShape(g, bx, by, 190, 150, 960, 1);
+    piece(g, ellPts(bx, by + 4, 62, 22, 961, 26), "#ffffff", { sh: 0.4 });
+    piece(g, ellPts(bx, by + 4, 40, 13, 962, 22), "#eae0d0", { sh: 0, edge: false });
+    g.strokeStyle = "#8a6a4a"; g.lineWidth = 4;
+    for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(bx - 24 + i * 24, by - 26); g.quadraticCurveTo(bx - 16 + i * 24, by - 40 - 4 * Math.sin(t * 8 + i), bx - 24 + i * 24, by - 52); g.stroke(); }
+    g.restore();
+  }
+  // искры у глаз
+  if (t > E.razgorelis - 0.1 && t < E.L4) {
+    for (let i = 0; i < 4; i++) { const k = Math.sin(clamp((t - E.razgorelis + 0.1 - i * 0.12) / 0.5) * PI); if (k > 0) star4(g, hd[0] + [-50, 60, 40, -30][i], hd[1] + [-70, -60, 30, 40][i], 16 * k, "#ffe27a"); }
+  }
+  // яхонт
+  if (t > E.yahonty - 0.1 && t < E.E4 + 0.5) gem(g, 1960, 300, spr(t, E.yahonty - 0.1, 0.5) * (1 - clamp((t - E.E4 - 0.1) / 0.3)));
+  // линейка «высоко»
+  if (t > E.vysoko - 0.25 && t < E.j1 + 0.2) {
+    const k = spr(t, E.vysoko - 0.25, 0.5), a = 1 - clamp((t - E.j1 + 0.1) / 0.25);
+    const top = 392, bot = lerp(top, hd[1] - 70, clamp(k));
+    g.save(); g.globalAlpha = a; g.strokeStyle = "#fff8ec"; g.lineWidth = 7; g.setLineDash([16, 12]);
+    g.beginPath(); g.moveTo(1812, top + 14); g.lineTo(1812, bot - 14); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#fff8ec";
+    g.beginPath(); g.moveTo(1792, top + 20); g.lineTo(1812, top); g.lineTo(1832, top + 20); g.fill();
+    g.beginPath(); g.moveTo(1792, bot - 20); g.lineTo(1812, bot); g.lineTo(1832, bot - 20); g.fill();
+    g.restore();
+    g.globalAlpha = a; label(g, "ВЫСОКО!", 1930, (top + bot) / 2, 40, "#fff8ec", "#d23a2a", -0.08, spr(t, E.vysoko, 0.5), 970); g.globalAlpha = 1;
+  }
+  // «КЛАЦ!»
+  if (t > E.clack - 0.02 && t < E.clack + 0.75) {
+    const sn = foxPoint(st, [84, 0]);
+    label(g, "КЛАЦ!", 1500, 330, 44, "#d23a2a", "#fff8ec", -0.12, spr(t, E.clack - 0.02, 0.4) * (1 - clamp((t - E.clack - 0.55) / 0.2)), 971);
+    if (t < E.clack + 0.3) { g.strokeStyle = "#fff8ec"; g.lineWidth = 5; for (let i = 0; i < 3; i++) { const an = -2.2 + i * 0.5; g.beginPath(); g.moveTo(sn[0] + Math.cos(an) * 30, sn[1] + Math.sin(an) * 30); g.lineTo(sn[0] + Math.cos(an) * 56, sn[1] + Math.sin(an) * 56); g.stroke(); } }
+  }
+  // «фррр»
+  if (t > E.huff - 0.02 && t < E.huff + 0.8) {
+    const sn = foxPoint(st, [88, 4]), u = clamp((t - E.huff) / 0.8);
+    for (let i = 0; i < 3; i++) { const r = 8 + 10 * u + i * 3; g.globalAlpha = 1 - u; piece(g, ellPts(sn[0] - (30 + 60 * u + i * 22), sn[1] + 6 - i * 10, r, r * 0.8, 975 + i, 12), "#fff8ec", { sh: 0.3, edge: false }); }
+    g.globalAlpha = 1;
+    label(g, "ФРР!", sn[0] - 120, sn[1] - 70, 34, "#2f6d8a", "#fff8ec", 0.1, spr(t, E.huff, 0.4) * (1 - clamp((t - E.huff - 0.55) / 0.25)), 976);
+  }
+  // облачко «да зелен»
+  if (t > E.bubble && t < E.totchas - 0.05) {
+    const a = spr(t, E.bubble, 0.6) * (1 - clamp((t - E.totchas + 0.3) / 0.25));
+    const bx = hd[0] - 190, by = hd[1] - 262;
+    g.save(); g.translate(bx, by); g.scale(a, a); g.scale(-1, 1); g.translate(-bx, -by);
+    bubbleShape(g, bx, by, 300, 240, 980, 1);
+    g.restore();
+    if (a > 0.05) {
+      const col = 1 - ease(inv(E.zelen - 0.05, E.zelen + 0.35, t));
+      const jig = t > E.zelen ? 0.12 * Math.sin((t - E.zelen) * 16) * Math.exp(-(t - E.zelen) * 3) : 0;
+      drawBunch(g, bx, by - 70, col, jig, 1.25 * a, 0, 985);
+    }
+  }
+  // передёргивает от кислого
+  if (t > E.shiver && t < E.shiver + 0.8) {
+    const u = (t - E.shiver) / 0.8; g.strokeStyle = "#2f6d8a"; g.lineWidth = 4; g.globalAlpha = 1 - u;
+    for (const sx of [-1, 1]) { g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(hd[0] + sx * (88 + (i % 2) * 14), hd[1] - 50 + i * 16); g.stroke(); }
+    g.globalAlpha = 1;
+  }
+}
+// лупа «видит око»: круглая вставка с гроздью и линия взгляда
+function drawLens(g, t, st) {
+  const E = EV;
+  if (!st || t < E.L7 - 0.12 || t > E.E7 + 0.05) return;
+  const k = spr(t, EV.vidit - 0.15, 0.5);
+  if (k <= 0) return;
+  const eye = foxPoint(st, [22, -10]), es = toScreen(eye[0], eye[1]);
+  screenUI(g);
+  const cx = 1420, cy = 330, r = 210 * k;
+  g.save(); g.strokeStyle = "#fff8ec"; g.lineWidth = 6; g.setLineDash([3, 16]); g.lineCap = "round"; g.globalAlpha = clamp(k);
+  g.beginPath(); g.moveTo(es[0] + 30, es[1] - 20); g.lineTo(cx - r * 0.7, cy + r * 0.7); g.stroke(); g.restore();
+  piece(g, ellPts(cx, cy, r + 16, r + 16, 995, 40), "#fff8ec");
+  g.save(); tracePts(g, ellPts(cx, cy, r, r, 996, 40)); g.clip();
+  g.fillStyle = "#ffc98a"; g.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+  setShadow(1.6);
+  drawBunch(g, cx - 10, cy - r * 0.7, 1, 0.04 * Math.sin(t * 2), 2.6 * k, clamp((t - E.oko + 0.1) / 0.6), 997);
+  g.restore();
+}
+// ---------- Кадр ----------
+const cv = document.getElementById("scene");
+const g = cv.getContext("2d", { alpha: false });
+function render(t) {
+  reset(g);
+  const c = camAt(t); CAM.cx = c[0]; CAM.cy = c[1]; CAM.z = c[2];
+  const dusk = duskAt(t);
+  drawSky(g, t, dusk);
+  const iF = (1 - spr(t, 0.02, 0.5)) * 520, iN = (1 - spr(t, 0.14, 0.5)) * 520, iG = (1 - spr(t, 0.26, 0.5)) * 560;
+  drawHills(g, dusk, iF, iN);
+  layer(g, 1, iG);
+  for (const b of WS.bushes) piece(g, b.pts, "#5c9a33", { sh: 0.9 });
+  drawFence(g); drawPergola(g);
+  BUNCH.forEach(([x, y], i) => { const b = bunchState(t, i); if (b.s > 0.01) drawBunch(g, x, y, b.col, b.a, b.s, b.glint, 500 + i * 100); });
+  drawCrate(g);
+  piece(g, WS.ground, "#6b4422", { sh: 1 });
+  for (const p of WS.pebbles) piece(g, p.pts, p.c, { sh: 0.35 });
+  piece(g, WS.grass, "#5c9a33", { sh: 0.9 });
+  for (const f of WS.flowers) { g.strokeStyle = "#3f7a26"; g.lineWidth = 3; g.beginPath(); g.moveTo(f.x, GROUND - 6); g.lineTo(f.x, GROUND - f.h); g.stroke(); piece(g, ellPts(f.x, GROUND - f.h, 9, 9, f.x, 12, 0.08), f.c, { sh: 0.4, edge: false }); }
+  drawTrails(g, t);
+  const st = foxAt(t);
+  if (st) {
+    // перемотка: бледный след прыжков
+    if (t > EV.ff0 + 0.1 && t < EV.ff1) for (const [dt, al] of [[0.1, 0.18], [0.05, 0.32]]) { const s2 = foxAt(t - dt); if (s2) { g.globalAlpha = al; foxDraw(g, s2); g.globalAlpha = 1; } }
+    foxShadow(g, st); foxDraw(g, st);
+  }
+  drawFX(g, t, st);
+  // вечерний тон после перемотки
+  if (dusk > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "multiply"; g.fillStyle = `rgba(255,${Math.round(lerp(255, 200, dusk))},${Math.round(lerp(255, 190, dusk))},1)`; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over"; }
+  drawLens(g, t, st);
+  drawStrips(g, t);
+  drawHUD(g, t);
+  drawStamp(g, t);
+  drawTitle(g, t, 0.4, EV.L1 - 0.3);
+  drawTitle(g, t, EV.fin, TOTAL + 5, 600);
+}
+const PQ = new URLSearchParams(location.search);
+const T_Q = PQ.has("t") ? +PQ.get("t") : 0;
+let LAST_T = T_Q;
+const seek = (t) => (CFG.probe ? probeCast(t) : render(t));
+let READY = false;
+window.addEventListener("hf-seek", (e) => { LAST_T = e.detail.time; if (READY) seek(LAST_T); });
+function boot() { makePaperTexture(g); initWorld(); initScenes(); initFX(); READY = true; seek(LAST_T); }
+if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("40px AB"), document.fonts.load("40px TB")]).then(() => document.fonts.ready).then(boot, boot); else boot();
+
+const tl = gsap.timeline({ paused: true });
+tl.to({ v: 0 }, { v: 1, duration: TOTAL, ease: "none", onUpdate() { const t = tl.time(); if (READY && Math.abs(t - LAST_T) > 1e-6) { LAST_T = t; seek(t); } } }, 0);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+
+    </script>
+  </body>
+</html>
