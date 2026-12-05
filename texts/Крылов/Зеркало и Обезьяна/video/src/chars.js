@@ -45,7 +45,7 @@ function monkeyBoxes(p, Mroot) {
   let tp = chain(R, MT(0, 0.6, -0.22)); const tw = p.tail || 0;
   for (let k = 0; k < 7; k++) { tp = chain(tp, MX_(k < 2 ? -0.25 : 0.5 + 0.12 * tw), MZ_(0.12 * tw), MT(0, 0.02, -0.15)); box(L, tp, [0, 0, 0], [0.13, 0.13, 0.16], MF, { n: 1, seed: k }); }
   const arm = (sx, a) => {
-    const P = chain(R, MT(sx * 0.41, 1.12, 0), MZ_((a[1] || 0) * sx), MX_(a[0] || 0));
+    const P = chain(R, MT(sx * 0.45, 1.03, 0), MZ_((a[1] || 0) * sx), MX_(a[0] || 0));
     box(L, P, [0, -0.34, 0], [0.2, 0.7, 0.2], MF, { n: 3, tex: { f: lt, b: lt, l: lt, r: lt }, cols: { d: MSK } });
   };
   arm(-1, p.armR || [0, 0.15]); arm(1, p.armL || [0, 0.15]);
@@ -121,7 +121,7 @@ function humanBoxes(p, Mroot) {
   const leg = (sx, a) => { const P = chain(R, MT(sx * 0.17, 0.7, 0), MX_(a || 0)); box(L, P, [0, -0.33, 0], [0.26, 0.66, 0.28], c.pants, { n: 2 }); box(L, P, [0, -0.66, 0.05], [0.28, 0.08, 0.38], "#2a1a10", { n: 1, bias: -0.02 }); };
   leg(-1, p.legR); leg(1, p.legL);
   box(L, R, [0, 1.12, 0], [0.62, 0.86, 0.38], c.shirt, { n: 3, tex: { f: (i, j) => (i === 1 && j < 2 ? c.trim || c.shirt : j === 2 ? c.belt || c.shirt : c.shirt) } });
-  const arm = (sx, a) => { const P = chain(R, MT(sx * 0.41, 1.5, 0), MZ_((a[1] || 0) * sx), MX_(a[0] || 0)); box(L, P, [0, -0.36, 0], [0.2, 0.74, 0.22], c.shirt, { n: 3, tex: { f: limbTex(c.shirt, HPAL.S), b: limbTex(c.shirt, HPAL.S), l: limbTex(c.shirt, HPAL.S), r: limbTex(c.shirt, HPAL.S) }, cols: { d: HPAL.S } }); };
+  const arm = (sx, a) => { const P = chain(R, MT(sx * 0.44, 1.48, 0), MZ_((a[1] || 0) * sx), MX_(a[0] || 0)); box(L, P, [0, -0.36, 0], [0.18, 0.74, 0.2], c.shirt, { n: 3, tex: { f: limbTex(c.shirt, HPAL.S), b: limbTex(c.shirt, HPAL.S), l: limbTex(c.shirt, HPAL.S), r: limbTex(c.shirt, HPAL.S) }, cols: { d: HPAL.S } }); };
   arm(-1, p.armR || [0.25, 0.25]); arm(1, p.armL || [-0.25, 0.25]);
   const h = p.head || [0, 0, 0];
   const Hd = chain(R, MT(0, 1.86, 0), MY_(h[1]), MX_(h[0]), MZ_(h[2]));

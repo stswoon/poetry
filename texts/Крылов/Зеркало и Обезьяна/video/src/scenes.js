@@ -63,17 +63,17 @@ function monkeyPose(t) {
     const ph = Math.floor(inv(EV.L5, EV.E5 + 0.15, t) * n);
     p.lift = b; p.face = ["grimace2", "tongue", "grimace", "laugh"][clamp(ph, 0, 3)];
     const air = b / 0.55;
-    p.legR = p.legL = -0.7 * air; p.armR = [-0.3, 0.6 + 2.0 * air * (ph % 2 ? 1 : 0.4)]; p.armL = [-0.3, 0.6 + 2.0 * air * (ph % 2 ? 0.4 : 1)];
+    p.legR = p.legL = -0.7 * air; p.armR = [-0.3, 0.6 + 1.65 * air * (ph % 2 ? 1 : 0.6)]; p.armL = [-0.3 - 0.5 * air, 0.45 + 0.35 * air];
     p.head = [0, 0, 0.25 * (ph % 2 ? 1 : -1) * air]; p.tilt = 0.12 * (ph % 2 ? 1 : -1) * air;
     return p;
   }
   if (t < EV.L7 - 0.05) { // «удавилась бы с тоски» — театрально падает на спину, лапы кверху
     p.ry = turn(PI, 0.45, EV.L6 - 0.05, 0.35);
     const hand = ease(inv(EV.L6, EV.L6 + 0.3, t));
-    p.armR = [-2.55 * hand, 0.45]; p.face = "sad"; p.head = [-0.25 * hand, 0, 0];
+    p.armR = [-0.6 * hand, 0.3 + 2.0 * hand]; p.face = "sad"; p.head = [-0.25 * hand, 0, 0];
     const fall = easeIn(inv(EV.toski - 0.05, EV.toski + 0.45, t)), land = ease(inv(EV.toski + 0.4, EV.toski + 0.7, t));
     p.lean = -1.42 * fall; p.lift = -0.26 * fall;
-    p.legR = -1.15 * land; p.legL = -1.35 * land; p.armL = [0, 0.15 + 1.1 * fall]; p.armR = [lerp(-2.55 * hand, 0, fall), 0.45 + 0.8 * fall];
+    p.legR = -1.15 * land; p.legL = -1.35 * land; p.armL = [0, 0.28 + 1.0 * fall]; p.armR = [lerp(-0.6 * hand, 0, fall), lerp(0.3 + 2.0 * hand, 1.25, fall)];
     p.legR += 0.15 * wob(t, 3) * land; p.legL += 0.15 * wob(t, 3, 1.5) * land;
     return p;
   }
@@ -88,15 +88,15 @@ function monkeyPose(t) {
   const toBear = angTo(MON_SPOT, BEAR_SPOT);
   if (t < EV.L9 - 0.05) { // «А ведь, признайся» — шепчет Мишке
     p.ry = turn(0.45, -1.15, EV.L8 - 0.05, 0.35); p.lean = 0.22; p.face = "whisper";
-    p.armL = [-2.3 * ease(inv(EV.L8, EV.L8 + 0.3, t)), 0.5]; p.head = [0.1, 0, 0.15];
+    const wh = ease(inv(EV.L8, EV.L8 + 0.3, t)); p.armL = [-0.71 * wh, 0.28 + 2.07 * wh]; p.head = [0.1, 0, 0.15];
     return p;
   }
   if (t < EV.L11 - 0.05) { // кумушки: показывает вверх, потом считает
     p.ry = turn(-1.15, 0.6, EV.L9 - 0.05, 0.4); p.face = t < EV.L10 ? "laugh" : "count";
     const up = ease(inv(EV.L9, EV.L9 + 0.35, t));
     p.head = [-0.35 * up, 0, 0];
-    if (t < EV.L10) { p.armR = [-0.3, 0.2 + 2.55 * up]; p.lift = bounce(t, EV.pyat, EV.pyat + 0.6, 2, 0.2); }
-    else { const c = inv(EV.L10, EV.E10, t) * 6; p.armR = [-1.9 - 0.25 * Math.sin(c * PI), 0.35]; p.armL = [-1.2, 0.3]; p.lift = 0.08 * Math.abs(Math.sin(c * PI)); }
+    if (t < EV.L10) { p.armR = [-0.3, 0.28 + 2.02 * up]; p.lift = bounce(t, EV.pyat, EV.pyat + 0.6, 2, 0.2); }
+    else { const c = inv(EV.L10, EV.E10, t) * 6, k = ease(inv(EV.L10 - 0.1, EV.L10 + 0.25, t)); p.armR = [lerp(-0.3, -1.4 - 0.3 * Math.abs(Math.sin(c * PI)), k), lerp(2.3, 0.9, k)]; p.armL = [-1.2 * k, lerp(0.28, 0.45, k)]; p.lift = 0.08 * Math.abs(Math.sin(c * PI)); }
     return p;
   }
   if (t < EV.L12 - 0.05) { // слушает Мишку
@@ -153,8 +153,8 @@ function bearPose(t) {
   if (t < EV.L11 - 0.1) { p.ry = turn(1.0, 1.3, EV.L9 - 0.1, 0.4); p.head = [-0.4 * ease(inv(EV.L9, EV.L9 + 0.4, t)), 0, 0]; p.face = t > EV.paltsam ? "tired" : "skeptic"; return p; }
   if (t < EV.L13 - 0.05) { // «Чем кумушек считать…» — лапа вверх, потом на зеркало
     p.face = "wise";
-    if (t < EV.L12 - 0.05) { p.ry = turn(1.3, 0.75, EV.L11 - 0.2, 0.35); const u = spr(t, EV.L11 - 0.05, 0.7); p.armL = [-2.1 * u, 0.25]; p.head = [-0.1, 0.3, 0]; }
-    else { p.ry = turn(0.75, 2.3, EV.L12 - 0.05, 0.4); p.armL = [lerp(-2.1, -1.5, ease(inv(EV.L12, EV.L12 + 0.4, t))), 0.05]; p.lean = 0.08; }
+    if (t < EV.L12 - 0.05) { p.ry = turn(1.3, 0.75, EV.L11 - 0.2, 0.35); const u = sprS(t, EV.L11 - 0.05, 0.6); p.armR = [-1.6 * u, 0.3 + 0.7 * u]; p.head = [-0.1, 0.3, 0]; }
+    else { p.ry = turn(0.75, 2.3, EV.L12 - 0.05, 0.4); const dn = 1 - ease(inv(EV.L12 - 0.05, EV.L12 + 0.35, t)); p.armR = [-1.6 * dn, 0.3 + 0.7 * dn]; p.armL = [-1.5 * ease(inv(EV.L12 - 0.05, EV.L12 + 0.35, t)), 0.3 - 0.2 * ease(inv(EV.L12 - 0.05, EV.L12 + 0.35, t))]; p.lean = 0.08; }
     return p;
   }
   if (t < EV.L14) { // кивает
@@ -164,7 +164,7 @@ function bearPose(t) {
   }
   if (t < T_WIPE1[1]) { // совет пропал — чешет затылок
     p.ry = turn(0.75, 1.1, EV.L14, 0.4); const s = ease(inv(EV.popustu, EV.popustu + 0.4, t));
-    p.face = s > 0.3 ? "tired" : "wise"; p.armR = [-2.5 * s, 0.75 * s + 0.1]; p.head = [0.12 * s, 0, 0.22 * s + 0.05 * wob(t, 2) * s];
+    p.face = s > 0.3 ? "tired" : "wise"; p.armR = [-0.15 * s, 0.3 + 2.68 * s + 0.05 * wob(t, 3) * s]; p.head = [0.12 * s, 0, 0.22 * s + 0.05 * wob(t, 2) * s];
     return p;
   }
   // финал: разводит лапами
@@ -187,7 +187,7 @@ function peoplePoses(t) {
   if (t < EV.L17) { P.push(pointAt(0, 1, EV.uznavat), pointAt(1, 2, EV.uznavat + 0.25), pointAt(2, 0, EV.uznavat + 0.5)); }
   else {
     // сплетники под окном перешёптываются
-    P.push({ x: 7.7, z: -3.3, ry: angTo([7.7, -3.3], [8.6, -2.5]), armR: [-0.4, 0.2], armL: [-1.9, 0.4], head: [0.1, 0, 0.15], face: "gossip", c: PEOPLE.v1 });
+    P.push({ x: 7.7, z: -3.3, ry: angTo([7.7, -3.3], [8.6, -2.5]), armR: [-0.4, 0.25], armL: [-0.71, 2.3], head: [0.1, 0, 0.15], face: "gossip", c: PEOPLE.v1 });
     P.push({ x: 8.6, z: -2.5, ry: angTo([8.6, -2.5], [7.7, -3.3]), armR: [0.25, 0.25], armL: [-0.25, 0.25], head: [0, 0, -0.1], face: "gossip", c: PEOPLE.v2 });
   }
   // Климыч за столом
@@ -201,7 +201,7 @@ function peoplePoses(t) {
   if (t > EV.petra + 0.6) { k.face = "klimSmug"; k.head = [0, 0.2, 0]; }
   P.push(k);
   // чтец со свитком
-  const rd = { x: READER[0], z: READER[1], ry: 1.2, armR: [-1.25, 0.3], armL: [-1.25, 0.3], head: [0, 0.9, 0], face: "reader", c: PEOPLE.reader, scroll: true };
+  const rd = { x: READER[0], z: READER[1], ry: 1.2, armR: [-1.2, 0.32], armL: [-1.2, 0.32], head: [0, 0.9, 0], face: "reader", c: PEOPLE.reader, scroll: true };
   if (t < EV.L19 - 0.4) { rd.ry = angTo(READER, KLIM); rd.head = [0, 0, 0]; rd.armR = [0, 0.2]; rd.armL = [0, 0.2]; rd.scroll = false; rd.face = "neutral"; }
   P.push(rd);
   // Пётр
@@ -308,7 +308,7 @@ function villageObjs(t) {
   if (sv > 0.01) { const L = []; box(L, chain(MT(4.0, 3.55, -4.42), MS(Math.max(0.01, sv))), [0, 0, 0], [2.0, 0.7, 0.12], "#2b1b3e", { n: 1, img: { f: SIGNS.vchera } }); objs.push(OBJ(L, [4.0, 3.55, -4.3])); }
   for (const p of peoplePoses(t)) {
     const L = humanBoxes(p);
-    if (p.scroll) { const M = chain(MT(p.x, 0, p.z), MY_(p.ry), MT(0, 1.32, 0.55)); box(L, M, [0, 0, 0], [0.95, 0.42, 0.05], "#fbf3dc", { n: 1, img: { f: SIGNS.vzyatki } }); box(L, M, [-0.5, 0, 0], [0.09, 0.5, 0.09], "#c9a66b", { n: 1 }); box(L, M, [0.5, 0, 0], [0.09, 0.5, 0.09], "#c9a66b", { n: 1 }); }
+    if (p.scroll) { const M = chain(MT(p.x, 0, p.z), MY_(p.ry), MT(0, 1.32, 0.86)); box(L, M, [0, 0, 0], [0.95, 0.42, 0.05], "#fbf3dc", { n: 1, img: { f: SIGNS.vzyatki } }); box(L, M, [-0.5, 0, 0], [0.09, 0.5, 0.09], "#c9a66b", { n: 1 }); box(L, M, [0.5, 0, 0], [0.09, 0.5, 0.09], "#c9a66b", { n: 1 }); }
     objs.push(OBJ(L, [p.x, 1.1, p.z]));
   }
   // мешочек с монетами: ползёт по столу к Климычу, он берёт его рукой и уносит за спину

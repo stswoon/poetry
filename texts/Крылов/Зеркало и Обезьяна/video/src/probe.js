@@ -17,7 +17,7 @@ function probeCast() {
     let boxes, at, view;
     if (page <= 2) { const p = monkeyPose(t); boxes = monkeyBoxes({ ...p, x: 0, z: 0, ry: 0.5 }); at = [0, 0.9 + (p.lift || 0), 0]; view = 3.0; }
     else if (page === 3) { const p = bearPose(t); boxes = bearBoxes({ ...p, x: 0, z: 0, ry: 0.5 }); at = [0, 1.4, 0]; view = 4.6; }
-    else { const P = peoplePoses(t); const want = page === 4 ? PEOPLE.klim : page === 5 ? PEOPLE.reader : PEOPLE.petr; const p = P.find((q) => q.c === want) || P[0]; boxes = humanBoxes({ ...p, x: 0, z: 0, ry: 0.5 + (p.ry - (page === 4 ? 0 : p.ry)) }); if (p.scroll) { const M = chain(MY_(0.5), MT(0, 1.32, 0.55)); box(boxes, M, [0, 0, 0], [0.95, 0.42, 0.05], "#fbf3dc", { n: 1 }); } at = [0, 1.2, 0]; view = 3.8; }
+    else { const P = peoplePoses(t); const want = page === 4 ? PEOPLE.klim : page === 5 ? PEOPLE.reader : PEOPLE.petr; const p = P.find((q) => q.c === want) || P[0]; boxes = humanBoxes({ ...p, x: 0, z: 0, ry: 0.5 + (p.ry - (page === 4 ? 0 : p.ry)) }); if (p.scroll) { const M = chain(MY_(0.5), MT(0, 1.32, 0.86)); box(boxes, M, [0, 0, 0], [0.95, 0.42, 0.05], "#fbf3dc", { n: 1 }); } at = [0, 1.2, 0]; view = 3.8; }
     setCam([view * 0.45, at[1] + 0.6, view], at, 300);
     // пол
     g.fillStyle = "#9ccf7a"; const q = [[-1.5, 0, -1.5], [1.5, 0, -1.5], [1.5, 0, 1.5], [-1.5, 0, 1.5]].map(proj); g.beginPath(); q.forEach((p, k) => (k ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.fill();
