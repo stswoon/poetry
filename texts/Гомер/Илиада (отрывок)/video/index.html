@@ -1,0 +1,1235 @@
+<!doctype html>
+<!-- Собрано build.py из template.tpl и src/*.js — правьте их, не этот файл. -->
+<html lang="ru" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/motion.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #6fb4d6; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #6fb4d6; }
+      #scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #fontwarm { position: absolute; left: -99999px; top: 0; white-space: nowrap; }
+      @font-face { font-family: "IMP"; font-weight: 400; src: url("assets/fonts/impact.ttf") format("truetype"); }
+      @font-face { font-family: "MPR"; font-weight: 800; src: url("assets/fonts/mplusr-800.woff2") format("woff2"); }
+      .f1 { font-family: "IMP"; }
+      .f2 { font-family: "MPR"; font-weight: 800; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="136.000" data-width="1920" data-height="1080">
+      <canvas id="scene" width="1920" height="1080" data-layout-allow-overflow></canvas>
+      <div id="fontwarm" data-layout-allow-overflow><span class="f1">ИЛИАДА ГОМЕР ПЕСНЬ XXII КРУГ 0123 СИЛЬНЫЙ МНОГО СИЛЬНЕЙШИЙ КИИ! ВЖУХ! ЗЕВС ГЕРА АФИНА АПОЛЛОН ГЕРМЕС</span><span class="f2">Так рассуждал он и ждал. Ахиллес подошёл к нему близко, Грозный, как бог Эниалий, боец, потрясающий шлемом. Ясень свой пелионский на правом плече колебал он, Страшный; и медь на доспехах сиянием ярким блистала, Словно горящий костёр иль лучи восходящего солнца. Гектора трепет объял, как увидел его. Не решился Ждать он; пустился бежать, назади оставляя ворота. Ринулся следом Пелид, полагаясь на быстрые ноги, Так же, как сокол в горах, между всеми быстрейшая птица, Следом легко поспевает за робкой голубкою горной; Мечется в стороны та, а сокол с пронзительным криком Близко за нею летит. И схватить её дух его рвётся. Так Ахиллес устремлялся за Гектором прямо, а Гектор Вдоль стены убегал, и проворными двигал ногами. Мимо холма, мимо дикой смоковницы, ветру открытой, Мчались всё время они под стеною проезжей дорогой. До родников добежали прекрасно струящихся. Два их Бьёт здесь ключа, образуя истоки пучинного Ксанфа. Первый источник струится горячей водой. Постоянно Паром густым он окутан, как будто бы дымом пожарным. Что до второго, то даже и летом вода его схожа Или со льдом водяным, иль со снегом холодным, иль градом. Близко от них — водоёмы, большие, прекрасные видом, Гладким обложены камнем. Одежды блестящие мыли Жёны троянские там и прекрасные дочери прежде, — В мирное время, когда не пришли ещё к Трое ахейцы. Мимо промчались — один убегая, другой нагоняя; Сильный бежал впереди, но преследовал много сильнейший. Быстро неслись: ведь не жертвенный бык и не шкура бычачья Были их целью, — награда обычная мужу при беге, — За душу Гектора, коней смирителя, оба бежали. Как в состязании, столб огибая, стремительно мчатся Однокопытные кони, награда ж готова большая, — Женщина или треножник, — на тризне по муже умершем. Так они трижды кругом на проворных ногах обежали Город великий владыки Приама. Все боги смотрели. Гомер · перевод В. Вересаева · песнь XXII · отрывок · в мирное время</span></div>
+      <audio id="voice" class="clip" src="assets/voice.mp3" data-start="3.200" data-duration="127.200" data-track-index="10" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="136.000" data-track-index="11" data-volume="1"></audio>
+    </div>
+    <script>const CFG = {"v0":3.2,"total":136.0,"ev":{"V0":3.2,"total":136.0,"L1":3.32,"L2":8.06,"L3":12.42,"L4":15.66,"L5":19.9,"L6":23.61,"L7":27.06,"L8":30.94,"L9":34.08,"L10":37.76,"L11":40.47,"L12":43.8,"L13":47.56,"L14":50.84,"L15":53.87,"L16":57.14,"L17":60.4,"L18":63.45,"L19":67.52,"L20":70.96,"L21":74.24,"L22":77.08,"L23":80.95,"L24":85.03,"L25":88.62,"L26":91.96,"L27":95.3,"L28":98.26,"L29":101.6,"L30":104.88,"L31":108.48,"L32":111.68,"L33":115.0,"L34":117.92,"L35":121.68,"L36":126.2,"E1":7.98,"E2":12.36,"E3":15.54,"E4":19.78,"E5":23.49,"E6":27.06,"E7":30.88,"E8":33.96,"E9":37.62,"E10":40.4,"E11":43.69,"E12":47.44,"E13":50.65,"E14":53.8,"E15":57.14,"E16":60.28,"E17":63.45,"E18":67.38,"E19":70.84,"E20":74.05,"E21":77.08,"E22":80.86,"E23":84.96,"E24":88.62,"E25":91.96,"E26":95.24,"E27":98.2,"E28":101.41,"E29":104.78,"E30":108.34,"E31":111.55,"E32":114.88,"E33":117.92,"E34":121.56,"E35":126.02,"E36":130.2,"ahill1":6.03,"blizko1":7.29,"groz":8.06,"enyal":9.25,"shake":10.8,"shlem":11.5,"yasen":12.42,"pleche":14.14,"koleb":14.42,"strash":15.66,"med":16.6,"siyan":17.83,"blist":18.92,"koster":20.88,"luchi":21.47,"solnca":22.72,"trepet":24.14,"uvidel":25.19,"nereshil":26.36,"pustilsya":28.15,"vorota":30.16,"rinulsya":30.94,"nogi8":33.57,"sokol":34.56,"gorah":34.92,"golub":39.32,"mechetsya":40.47,"krikom":43.32,"shvatit":45.23,"rvetsya":46.56,"holma":54.09,"smok":55.41,"vetru":55.97,"doroga":59.5,"rodnik":60.42,"dva":63.15,"kluch":64.14,"ksanf":66.51,"goryach":68.99,"parom":70.96,"dymom":72.91,"vtorogo":74.5,"letom":75.73,"ldom":77.43,"snegom":78.68,"gradom":80.01,"vodoemy":81.92,"kamnem":86.1,"odezhdy":86.96,"myli":88.11,"zheny":88.62,"docheri":90.8,"mirnoe":92.08,"aheycy":94.78,"ubegaya":96.54,"nagonyaya":97.28,"silny":98.26,"silneyshy":100.51,"byk":103.48,"shkura":103.92,"nagrada30":105.73,"dushu":108.51,"smiritel":109.94,"stolb":112.52,"koni":115.74,"nagrada33":116.17,"trenozhnik":118.81,"trizne":119.66,"trizhdy":122.22,"obezhali":125.3,"gorod":126.2,"priama":127.75,"bogi":129.17,"smotreli":129.48,"title":0.25,"walk0":3.92,"walk1":7.59,"spear":12.27,"glow":15.56,"hector":23.51,"flee":28.05,"dash":30.79,"panel0":33.88,"panel1":47.49,"side0":47.46,"spring0":60.25,"hot":67.42,"cold":74.14,"flash0":80.7,"flash1":95.34,"bars0":95.2,"prize0":101.5,"race0":111.53,"race1":121.66,"top0":121.58,"lap1":122.37,"lap2":123.52,"lap3":124.67,"gods0":126.15,"fin":130.7},"lines":[{"n":1,"text":"Так рассуждал он и ждал. Ахиллес подошёл к нему близко,","s":3.32,"e":7.98,"words":[{"w":"Так","s":3.32,"e":3.51},{"w":"рассуждал","s":3.51,"e":4.44},{"w":"он","s":4.44,"e":4.61},{"w":"и","s":4.64,"e":4.68},{"w":"ждал.","s":4.81,"e":5.4},{"w":"Ахиллес","s":6.03,"e":6.45},{"w":"подошёл","s":6.45,"e":6.94},{"w":"к","s":6.94,"e":7.02},{"w":"нему","s":7.02,"e":7.29},{"w":"близко,","s":7.29,"e":7.98}]},{"n":2,"text":"Грозный, как бог Эниалий, боец, потрясающий шлемом.","s":8.06,"e":12.36,"words":[{"w":"Грозный,","s":8.06,"e":8.73},{"w":"как","s":8.73,"e":8.96},{"w":"бог","s":9.04,"e":9.25},{"w":"Эниалий,","s":9.25,"e":10.01},{"w":"боец,","s":10.05,"e":10.43},{"w":"потрясающий","s":10.8,"e":11.5},{"w":"шлемом.","s":11.5,"e":12.36}]},{"n":3,"text":"Ясень свой пелионский на правом плече колебал он,","s":12.42,"e":15.54,"words":[{"w":"Ясень","s":12.42,"e":12.68},{"w":"свой","s":12.68,"e":12.85},{"w":"пелионский","s":12.96,"e":13.61},{"w":"на","s":13.61,"e":13.73},{"w":"правом","s":13.76,"e":14.14},{"w":"плече","s":14.14,"e":14.42},{"w":"колебал","s":14.42,"e":14.83},{"w":"он,","s":15.17,"e":15.54}]},{"n":4,"text":"Страшный; и медь на доспехах сиянием ярким блистала,","s":15.66,"e":19.78,"words":[{"w":"Страшный;","s":15.66,"e":16.46},{"w":"и","s":16.46,"e":16.52},{"w":"медь","s":16.6,"e":16.91},{"w":"на","s":16.91,"e":17.02},{"w":"доспехах","s":17.15,"e":17.83},{"w":"сиянием","s":17.83,"e":18.46},{"w":"ярким","s":18.46,"e":18.92},{"w":"блистала,","s":18.92,"e":19.78}]},{"n":5,"text":"Словно горящий костёр иль лучи восходящего солнца.","s":19.9,"e":23.49,"words":[{"w":"Словно","s":19.9,"e":20.29},{"w":"горящий","s":20.38,"e":20.88},{"w":"костёр","s":20.88,"e":21.23},{"w":"иль","s":21.39,"e":21.47},{"w":"лучи","s":21.47,"e":21.8},{"w":"восходящего","s":21.8,"e":22.72},{"w":"солнца.","s":22.72,"e":23.49}]},{"n":6,"text":"Гектора трепет объял, как увидел его. Не решился","s":23.61,"e":27.06,"words":[{"w":"Гектора","s":23.61,"e":24.03},{"w":"трепет","s":24.14,"e":24.47},{"w":"объял,","s":24.47,"e":24.95},{"w":"как","s":24.97,"e":25.19},{"w":"увидел","s":25.19,"e":25.57},{"w":"его.","s":25.57,"e":25.98},{"w":"Не","s":26.28,"e":26.36},{"w":"решился","s":26.36,"e":27.06}]},{"n":7,"text":"Ждать он; пустился бежать, назади оставляя ворота.","s":27.06,"e":30.88,"words":[{"w":"Ждать","s":27.06,"e":27.53},{"w":"он;","s":27.56,"e":28.08},{"w":"пустился","s":28.15,"e":28.57},{"w":"бежать,","s":28.68,"e":29.23},{"w":"назади","s":29.23,"e":29.49},{"w":"оставляя","s":29.66,"e":30.13},{"w":"ворота.","s":30.16,"e":30.88}]},{"n":8,"text":"Ринулся следом Пелид, полагаясь на быстрые ноги,","s":30.94,"e":33.96,"words":[{"w":"Ринулся","s":30.94,"e":31.33},{"w":"следом","s":31.33,"e":31.73},{"w":"Пелид,","s":31.73,"e":32.18},{"w":"полагаясь","s":32.18,"e":32.77},{"w":"на","s":32.77,"e":32.9},{"w":"быстрые","s":32.9,"e":33.32},{"w":"ноги,","s":33.57,"e":33.96}]},{"n":9,"text":"Так же, как сокол в горах, между всеми быстрейшая птица,","s":34.08,"e":37.62,"words":[{"w":"Так","s":34.08,"e":34.14},{"w":"же,","s":34.14,"e":34.38},{"w":"как","s":34.38,"e":34.45},{"w":"сокол","s":34.56,"e":34.86},{"w":"в","s":34.86,"e":34.92},{"w":"горах,","s":34.92,"e":35.33},{"w":"между","s":35.36,"e":35.65},{"w":"всеми","s":35.65,"e":35.95},{"w":"быстрейшая","s":35.95,"e":36.43},{"w":"птица,","s":36.76,"e":37.62}]},{"n":10,"text":"Следом легко поспевает за робкой голубкою горной;","s":37.76,"e":40.4,"words":[{"w":"Следом","s":37.76,"e":38.0},{"w":"легко","s":38.0,"e":38.3},{"w":"поспевает","s":38.3,"e":38.84},{"w":"за","s":38.84,"e":38.96},{"w":"робкой","s":38.96,"e":39.32},{"w":"голубкою","s":39.32,"e":39.8},{"w":"горной;","s":39.8,"e":40.4}]},{"n":11,"text":"Мечется в стороны та, а сокол с пронзительным криком","s":40.47,"e":43.69,"words":[{"w":"Мечется","s":40.47,"e":40.89},{"w":"в","s":40.89,"e":41.0},{"w":"стороны","s":41.0,"e":41.38},{"w":"та,","s":41.46,"e":41.74},{"w":"а","s":41.74,"e":41.81},{"w":"сокол","s":41.81,"e":42.16},{"w":"с","s":42.16,"e":42.21},{"w":"пронзительным","s":42.23,"e":43.2},{"w":"криком","s":43.32,"e":43.69}]},{"n":12,"text":"Близко за нею летит. И схватить её дух его рвётся.","s":43.8,"e":47.44,"words":[{"w":"Близко","s":43.8,"e":44.18},{"w":"за","s":44.18,"e":44.34},{"w":"нею","s":44.34,"e":44.57},{"w":"летит.","s":44.6,"e":45.2},{"w":"И","s":45.2,"e":45.23},{"w":"схватить","s":45.23,"e":45.67},{"w":"её","s":46.02,"e":46.06},{"w":"дух","s":46.06,"e":46.3},{"w":"его","s":46.3,"e":46.56},{"w":"рвётся.","s":46.56,"e":47.44}]},{"n":13,"text":"Так Ахиллес устремлялся за Гектором прямо, а Гектор","s":47.56,"e":50.65,"words":[{"w":"Так","s":47.56,"e":47.64},{"w":"Ахиллес","s":47.64,"e":48.08},{"w":"устремлялся","s":48.08,"e":48.78},{"w":"за","s":48.78,"e":48.9},{"w":"Гектором","s":48.92,"e":49.45},{"w":"прямо,","s":49.45,"e":49.88},{"w":"а","s":49.88,"e":50.22},{"w":"Гектор","s":50.22,"e":50.65}]},{"n":14,"text":"Вдоль стены убегал, и проворными двигал ногами.","s":50.84,"e":53.8,"words":[{"w":"Вдоль","s":50.84,"e":51.07},{"w":"стены","s":51.07,"e":51.42},{"w":"убегал,","s":51.42,"e":51.84},{"w":"и","s":51.84,"e":51.91},{"w":"проворными","s":51.91,"e":52.63},{"w":"двигал","s":52.63,"e":53.06},{"w":"ногами.","s":53.06,"e":53.8}]},{"n":15,"text":"Мимо холма, мимо дикой смоковницы, ветру открытой,","s":53.87,"e":57.14,"words":[{"w":"Мимо","s":53.87,"e":54.04},{"w":"холма,","s":54.09,"e":54.61},{"w":"мимо","s":54.61,"e":54.9},{"w":"дикой","s":54.9,"e":55.25},{"w":"смоковницы,","s":55.41,"e":55.97},{"w":"ветру","s":55.97,"e":56.27},{"w":"открытой,","s":56.62,"e":57.14}]},{"n":16,"text":"Мчались всё время они под стеною проезжей дорогой.","s":57.14,"e":60.28,"words":[{"w":"Мчались","s":57.14,"e":57.51},{"w":"всё","s":57.64,"e":57.73},{"w":"время","s":57.73,"e":58.01},{"w":"они","s":58.12,"e":58.3},{"w":"под","s":58.3,"e":58.5},{"w":"стеною","s":58.58,"e":58.93},{"w":"проезжей","s":58.95,"e":59.5},{"w":"дорогой.","s":59.5,"e":60.28}]},{"n":17,"text":"До родников добежали прекрасно струящихся. Два их","s":60.4,"e":63.45,"words":[{"w":"До","s":60.4,"e":60.42},{"w":"родников","s":60.42,"e":60.97},{"w":"добежали","s":60.97,"e":61.51},{"w":"прекрасно","s":61.51,"e":62.12},{"w":"струящихся.","s":62.12,"e":63.08},{"w":"Два","s":63.15,"e":63.3},{"w":"их","s":63.3,"e":63.45}]},{"n":18,"text":"Бьёт здесь ключа, образуя истоки пучинного Ксанфа.","s":63.45,"e":67.38,"words":[{"w":"Бьёт","s":63.45,"e":63.74},{"w":"здесь","s":63.74,"e":64.06},{"w":"ключа,","s":64.14,"e":64.56},{"w":"образуя","s":64.69,"e":65.12},{"w":"истоки","s":65.15,"e":65.52},{"w":"пучинного","s":65.68,"e":66.4},{"w":"Ксанфа.","s":66.51,"e":67.38}]},{"n":19,"text":"Первый источник струится горячей водой. Постоянно","s":67.52,"e":70.84,"words":[{"w":"Первый","s":67.52,"e":67.8},{"w":"источник","s":67.8,"e":68.33},{"w":"струится","s":68.33,"e":68.81},{"w":"горячей","s":68.99,"e":69.31},{"w":"водой.","s":69.31,"e":69.83},{"w":"Постоянно","s":70.22,"e":70.84}]},{"n":20,"text":"Паром густым он окутан, как будто бы дымом пожарным.","s":70.96,"e":74.05,"words":[{"w":"Паром","s":70.96,"e":71.15},{"w":"густым","s":71.17,"e":71.57},{"w":"он","s":71.57,"e":71.71},{"w":"окутан,","s":71.71,"e":72.21},{"w":"как","s":72.24,"e":72.29},{"w":"будто","s":72.45,"e":72.78},{"w":"бы","s":72.78,"e":72.87},{"w":"дымом","s":72.91,"e":73.25},{"w":"пожарным.","s":73.25,"e":74.05}]},{"n":21,"text":"Что до второго, то даже и летом вода его схожа","s":74.24,"e":77.08,"words":[{"w":"Что","s":74.24,"e":74.35},{"w":"до","s":74.35,"e":74.49},{"w":"второго,","s":74.5,"e":75.19},{"w":"то","s":75.19,"e":75.34},{"w":"даже","s":75.34,"e":75.53},{"w":"и","s":75.53,"e":75.73},{"w":"летом","s":75.73,"e":76.1},{"w":"вода","s":76.1,"e":76.4},{"w":"его","s":76.4,"e":76.56},{"w":"схожа","s":76.78,"e":77.08}]},{"n":22,"text":"Или со льдом водяным, иль со снегом холодным, иль градом.","s":77.08,"e":80.86,"words":[{"w":"Или","s":77.08,"e":77.28},{"w":"со","s":77.4,"e":77.43},{"w":"льдом","s":77.43,"e":77.79},{"w":"водяным,","s":77.88,"e":78.45},{"w":"иль","s":78.45,"e":78.52},{"w":"со","s":78.52,"e":78.65},{"w":"снегом","s":78.68,"e":79.11},{"w":"холодным,","s":79.11,"e":79.75},{"w":"иль","s":79.75,"e":79.94},{"w":"градом.","s":80.01,"e":80.86}]},{"n":23,"text":"Близко от них — водоёмы, большие, прекрасные видом,","s":80.95,"e":84.96,"words":[{"w":"Близко","s":80.95,"e":81.37},{"w":"от","s":81.46,"e":81.58},{"w":"них","s":81.58,"e":81.84},{"w":"—","s":81.58,"e":81.84},{"w":"водоёмы,","s":81.92,"e":82.68},{"w":"большие,","s":82.68,"e":83.33},{"w":"прекрасные","s":83.68,"e":84.42},{"w":"видом,","s":84.42,"e":84.96}]},{"n":24,"text":"Гладким обложены камнем. Одежды блестящие мыли","s":85.03,"e":88.62,"words":[{"w":"Гладким","s":85.03,"e":85.45},{"w":"обложены","s":85.56,"e":86.1},{"w":"камнем.","s":86.1,"e":86.84},{"w":"Одежды","s":86.96,"e":87.35},{"w":"блестящие","s":87.44,"e":88.11},{"w":"мыли","s":88.11,"e":88.62}]},{"n":25,"text":"Жёны троянские там и прекрасные дочери прежде, —","s":88.62,"e":91.96,"words":[{"w":"Жёны","s":88.62,"e":88.87},{"w":"троянские","s":88.87,"e":89.71},{"w":"там","s":89.71,"e":90.03},{"w":"и","s":90.03,"e":90.16},{"w":"прекрасные","s":90.16,"e":90.8},{"w":"дочери","s":90.8,"e":91.25},{"w":"прежде,","s":91.25,"e":91.96},{"w":"—","s":91.25,"e":91.96}]},{"n":26,"text":"В мирное время, когда не пришли ещё к Трое ахейцы.","s":91.96,"e":95.24,"words":[{"w":"В","s":91.96,"e":92.08},{"w":"мирное","s":92.08,"e":92.45},{"w":"время,","s":92.56,"e":93.03},{"w":"когда","s":93.03,"e":93.37},{"w":"не","s":93.57,"e":93.65},{"w":"пришли","s":93.65,"e":94.01},{"w":"ещё","s":94.01,"e":94.33},{"w":"к","s":94.33,"e":94.4},{"w":"Трое","s":94.4,"e":94.71},{"w":"ахейцы.","s":94.78,"e":95.24}]},{"n":27,"text":"Мимо промчались — один убегая, другой нагоняя;","s":95.3,"e":98.2,"words":[{"w":"Мимо","s":95.3,"e":95.48},{"w":"промчались","s":95.53,"e":96.22},{"w":"—","s":95.53,"e":96.22},{"w":"один","s":96.3,"e":96.54},{"w":"убегая,","s":96.54,"e":97.05},{"w":"другой","s":97.05,"e":97.28},{"w":"нагоняя;","s":97.28,"e":98.2}]},{"n":28,"text":"Сильный бежал впереди, но преследовал много сильнейший.","s":98.26,"e":101.41,"words":[{"w":"Сильный","s":98.26,"e":98.62},{"w":"бежал","s":98.62,"e":98.92},{"w":"впереди,","s":98.92,"e":99.47},{"w":"но","s":99.47,"e":99.57},{"w":"преследовал","s":99.58,"e":100.23},{"w":"много","s":100.23,"e":100.51},{"w":"сильнейший.","s":100.51,"e":101.41}]},{"n":29,"text":"Быстро неслись: ведь не жертвенный бык и не шкура бычачья","s":101.6,"e":104.78,"words":[{"w":"Быстро","s":101.6,"e":101.87},{"w":"неслись:","s":101.87,"e":102.45},{"w":"ведь","s":102.45,"e":102.71},{"w":"не","s":102.71,"e":102.82},{"w":"жертвенный","s":102.83,"e":103.48},{"w":"бык","s":103.48,"e":103.72},{"w":"и","s":103.72,"e":103.79},{"w":"не","s":103.79,"e":103.92},{"w":"шкура","s":103.92,"e":104.28},{"w":"бычачья","s":104.4,"e":104.78}]},{"n":30,"text":"Были их целью, — награда обычная мужу при беге, —","s":104.88,"e":108.34,"words":[{"w":"Были","s":104.88,"e":105.08},{"w":"их","s":105.08,"e":105.23},{"w":"целью,","s":105.23,"e":105.73},{"w":"—","s":105.23,"e":105.73},{"w":"награда","s":105.73,"e":106.24},{"w":"обычная","s":106.24,"e":106.71},{"w":"мужу","s":106.98,"e":107.05},{"w":"при","s":107.1,"e":107.36},{"w":"беге,","s":107.48,"e":108.34},{"w":"—","s":107.48,"e":108.34}]},{"n":31,"text":"За душу Гектора, коней смирителя, оба бежали.","s":108.48,"e":111.55,"words":[{"w":"За","s":108.48,"e":108.51},{"w":"душу","s":108.51,"e":108.81},{"w":"Гектора,","s":108.81,"e":109.49},{"w":"коней","s":109.49,"e":109.84},{"w":"смирителя,","s":109.94,"e":110.39},{"w":"оба","s":110.39,"e":110.75},{"w":"бежали.","s":110.75,"e":111.55}]},{"n":32,"text":"Как в состязании, столб огибая, стремительно мчатся","s":111.68,"e":114.88,"words":[{"w":"Как","s":111.68,"e":111.74},{"w":"в","s":111.74,"e":111.8},{"w":"состязании,","s":111.8,"e":112.52},{"w":"столб","s":112.52,"e":112.76},{"w":"огибая,","s":112.76,"e":113.3},{"w":"стремительно","s":113.3,"e":113.87},{"w":"мчатся","s":114.19,"e":114.88}]},{"n":33,"text":"Однокопытные кони, награда ж готова большая, —","s":115.0,"e":117.92,"words":[{"w":"Однокопытные","s":115.0,"e":115.74},{"w":"кони,","s":115.74,"e":116.17},{"w":"награда","s":116.17,"e":116.68},{"w":"ж","s":116.68,"e":116.74},{"w":"готова","s":116.74,"e":117.19},{"w":"большая,","s":117.19,"e":117.92},{"w":"—","s":117.19,"e":117.92}]},{"n":34,"text":"Женщина или треножник, — на тризне по муже умершем.","s":117.92,"e":121.56,"words":[{"w":"Женщина","s":117.92,"e":118.52},{"w":"или","s":118.64,"e":118.76},{"w":"треножник,","s":118.81,"e":119.5},{"w":"—","s":118.81,"e":119.5},{"w":"на","s":119.5,"e":119.66},{"w":"тризне","s":119.66,"e":120.15},{"w":"по","s":120.15,"e":120.31},{"w":"муже","s":120.31,"e":120.58},{"w":"умершем.","s":120.58,"e":121.56}]},{"n":35,"text":"Так они трижды кругом на проворных ногах обежали","s":121.68,"e":126.02,"words":[{"w":"Так","s":121.68,"e":121.88},{"w":"они","s":121.89,"e":122.22},{"w":"трижды","s":122.22,"e":122.88},{"w":"кругом","s":122.88,"e":123.54},{"w":"на","s":123.54,"e":123.73},{"w":"проворных","s":123.73,"e":124.74},{"w":"ногах","s":124.76,"e":125.27},{"w":"обежали","s":125.3,"e":126.02}]},{"n":36,"text":"Город великий владыки Приама. Все боги смотрели.","s":126.2,"e":130.2,"words":[{"w":"Город","s":126.2,"e":126.58},{"w":"великий","s":126.68,"e":127.26},{"w":"владыки","s":127.26,"e":127.75},{"w":"Приама.","s":127.75,"e":128.88},{"w":"Все","s":129.0,"e":129.12},{"w":"боги","s":129.17,"e":129.48},{"w":"смотрели.","s":129.48,"e":130.2}]}],"probe":"","probePage":0};</script>
+    <script>
+// ---------- Общие функции: время, пружины, случайность по зерну ----------
+const W = 1920, H = 1080, TAU = Math.PI * 2, PI = Math.PI;
+const EV = CFG.ev;
+const TOTAL = CFG.total;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, u) => a + (b - a) * u;
+const inv = (a, b, v) => (b === a ? (v >= b ? 1 : 0) : clamp((v - a) / (b - a)));
+const ease = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
+const easeOut = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const easeIn = (u) => Math.pow(clamp(u), 3);
+const easeIO = (u) => { u = clamp(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+function hash3(i, j, k) { let h = (i * 374761393 + j * 668265263 + k * 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+// пружина Motion → u(0…1) с перелётом; кадр детерминирован
+function makeSpring(stiffness, damping) {
+  try {
+    const gen = Motion.spring({ keyframes: [0, 1], stiffness, damping, mass: 1 });
+    const N = 160, arr = [];
+    for (let i = 0; i <= N; i++) arr.push(gen.next(i * 1400 / N).value);
+    return (u) => { u = clamp(u); const f = u * N, i = Math.floor(f); return i >= N ? arr[N] : lerp(arr[i], arr[i + 1], f - i); };
+  } catch (e) { return (u) => { u = clamp(u); return 1 - Math.cos(u * 9) * Math.exp(-u * 6); }; }
+}
+const SPRING = makeSpring(260, 14);
+const SOFT = makeSpring(140, 18);
+const spr = (t, t0, k = 1) => (t <= t0 ? 0 : SPRING((t - t0) / (1.4 * k)));
+const sprS = (t, t0, k = 1) => (t <= t0 ? 0 : SOFT((t - t0) / (1.4 * k)));
+const win = (t, a, b, fi = 0.3, fo = 0.3) => Math.min(ease(inv(a, a + fi, t)), 1 - ease(inv(b - fo, b, t)));
+const wob = (t, f, ph = 0) => Math.sin(t * f * TAU + ph);
+// прыжок: 0…1…0 параболой за время d, начиная с t0
+const hop = (t, t0, d) => { const u = (t - t0) / d; return u <= 0 || u >= 1 ? 0 : 4 * u * (1 - u); };
+function reset(g) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.filter = "none"; g.shadowBlur = 0; g.shadowColor = "transparent"; g.lineCap = "round"; g.lineJoin = "round"; }
+// кусочная интерполяция по ключам [[t, v], …] со сглаживанием; v — число или массив
+function keys(t, ks, fn = easeIO) {
+  const L = (a, b, u) => (Array.isArray(a) ? a.map((x, i) => lerp(x, b[i], u)) : lerp(a, b, u));
+  if (t <= ks[0][0]) return ks[0][1];
+  for (let i = 1; i < ks.length; i++) if (t < ks[i][0]) return L(ks[i - 1][1], ks[i][1], fn(inv(ks[i - 1][0], ks[i][0], t)));
+  return ks[ks.length - 1][1];
+}
+// ступенчатое значение по ключам: последнее с временем ≤ t
+function step(t, ks) { let v = ks[0][1]; for (const k of ks) if (t >= k[0]) v = k[1]; return v; }
+
+// ---------- Чиби-герои: Ахилл и Гектор, троянки, боги ----------
+// Локальные координаты: начало — земля между ступнями, y вверх отрицательный, герой смотрит в +x (dir = 1).
+const INK = "#2b1b17";
+const HERO = {
+  ach: { skin: "#ffdcc2", skinS: "#efb391", hair: "#f6c64f", hairS: "#d09a26", eye: "#d4860f", armor: "#f6c84a", armorS: "#cf951f", armorH: "#fff5bd",
+    tunic: "#cf3239", tunicS: "#981d26", cape: "#de3b40", capeS: "#a92731", crest: "#e63b3b", crestS: "#a8222a", helm: "#f6c84a", helmS: "#c98d1c",
+    shield: "#f2bb3a", shieldS: "#c98f1c", emblem: "star", emb: "#fff8d8", boot: "#7a4a26", spear: "#8a5a2e", tip: "#e9e3d0" },
+  hec: { skin: "#f7d0b0", skinS: "#dba27f", hair: "#4b2d1e", hairS: "#2d1a11", eye: "#3a6cb5", armor: "#d59c5c", armorS: "#a86f35", armorH: "#ffe3b6",
+    tunic: "#2f60b2", tunicS: "#1f4280", cape: "#3769c2", capeS: "#244b8f", crest: "#2c417d", crestS: "#1a2a56", helm: "#c78a4c", helmS: "#996230",
+    shield: "#3b70c6", shieldS: "#27508f", emblem: "tri", emb: "#f5f0e4", boot: "#5a3a22", spear: "#7a5030", tip: "#d8d2c2" },
+};
+function ink(g, col, lw) { g.fillStyle = col; g.fill(); g.lineWidth = lw; g.strokeStyle = INK; g.stroke(); }
+function circ(g, x, y, r) { g.beginPath(); g.arc(x, y, r, 0, TAU); }
+function ell(g, x, y, rx, ry, a = 0) { g.beginPath(); g.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), a, 0, TAU); }
+// конечность-«колбаска» по точкам с толщиной
+function sausage(g, pts, w, col, lw) {
+  g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+  g.lineCap = "round"; g.lineJoin = "round";
+  g.lineWidth = w + lw * 2; g.strokeStyle = INK; g.stroke();
+  g.lineWidth = w; g.strokeStyle = col; g.stroke();
+}
+function ik2(ax, ay, bx, by, L1, L2, sign) {
+  let dx = bx - ax, dy = by - ay, d = Math.hypot(dx, dy) || 1e-3;
+  const md = L1 + L2 - 0.3; if (d > md) { bx = ax + dx / d * md; by = ay + dy / d * md; dx = bx - ax; dy = by - ay; d = md; }
+  const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  const px = ax + a * dx / d, py = ay + a * dy / d;
+  return [px + sign * h * dy / d, py - sign * h * dx / d, bx, by];
+}
+
+// поза: из состояния героя считаем всё, что нужно и для рисования, и для проверок
+function chibiPose(st) {
+  const P = {};
+  const pose = st.pose || "run";
+  const ph = (st.phase || 0) * TAU;
+  let bob = 0, lean = 0;
+  const A = 30; // полуширина шага
+  let fN, fF, aN, aF; // ступни и углы рук (от вертикали вниз, + вперёд)
+  if (pose === "run") {
+    const foot = (p) => { const c = Math.cos(p), s = Math.sin(p); return [c * A, s > 0 ? -s * 26 : 0]; };
+    fN = foot(ph); fF = foot(ph + PI);
+    bob = -Math.abs(Math.cos(ph)) * 7; lean = 0.14;
+    aN = -Math.cos(ph) * 0.95; aF = -1.32 + Math.cos(ph) * 0.2; // дальняя кисть остаётся видна за краем кирасы
+  } else if (pose === "walk") {
+    const foot = (p) => { const c = Math.cos(p), s = Math.sin(p); return [c * 20, s > 0 ? -s * 12 : 0]; };
+    fN = foot(ph); fF = foot(ph + PI);
+    bob = -Math.abs(Math.cos(ph)) * 4; lean = 0.04;
+    aN = -Math.cos(ph) * 0.45; aF = -1.03 + Math.cos(ph) * 0.16;
+  } else if (pose === "tremble") {
+    fN = [10, 0]; fF = [-10, 0]; bob = 4; lean = -0.05; aN = 0.9; aF = 0.9;
+  } else { // stand
+    fN = [16, 0]; fF = [-16, 0]; lean = 0; aN = 0.12; aF = -0.9;
+  }
+  P.pose = pose; P.lean = lean + (st.leanAdd || 0);
+  P.hipN = [5, -62 + bob]; P.hipF = [-6, -62 + bob];
+  P.fN = fN; P.fF = fF; P.aN = aN; P.aF = aF; P.bob = bob;
+  return P;
+}
+
+function chibiDraw(g, st) {
+  const C = HERO[st.hero];
+  const P = chibiPose(st);
+  const s = st.s || 1, dir = st.dir || 1, lw = 4 / s * (st.lwk || 1) * s; // толщина контура в локальных единицах
+  const LW = 3.6 / Math.max(0.35, s) * Math.min(1.4, s) ;
+  g.save();
+  g.translate(st.x, st.y); g.scale(s * dir, s);
+  const t = st.t || 0;
+  const shake = P.pose === "tremble" ? Math.sin(t * 46) * 2.2 : 0;
+  g.translate(shake, 0);
+  const L = 3.4; // контур
+  // тень на земле
+  g.save(); g.globalAlpha = 0.22; ell(g, 0, 2, 52, 9); g.fillStyle = "#3a2410"; g.fill(); g.restore();
+  // ---- верх тела поворачивается наклоном вокруг таза
+  const hip = [0, -62 + P.bob];
+  const rot = (x, y) => { const c = Math.cos(P.lean), sn = Math.sin(P.lean), dx = x - hip[0], dy = y - hip[1]; return [hip[0] + dx * c - dy * sn, hip[1] + dx * sn + dy * c]; };
+  const shN = rot(14, -112 + P.bob), shF = rot(-10, -114 + P.bob);
+  const armFK = (sh, a, bend) => { const e = [sh[0] + Math.sin(a + P.lean) * 22, sh[1] + Math.cos(a + P.lean) * 22]; const b = a + (a < 0 ? bend * lerp(1, 0.25, clamp(-a / 0.8)) : bend); const h = [e[0] + Math.sin(b + P.lean) * 20, e[1] + Math.cos(b + P.lean) * 20]; return [e, h]; };
+  const runBend = P.pose === "run" ? 1.5 : P.pose === "walk" ? 0.7 : P.pose === "tremble" ? 2.2 : 0.35;
+  let [eF, hF] = armFK(shF, P.aF, P.pose === "tremble" ? runBend : 0.4);
+  let [eN, hN] = armFK(shN, P.aN, runBend);
+  if (P.pose === "stand" && st.spear) { eN = rot(34, -92); hN = rot(40, -112); }
+  if (st.spearShoulder) { const k = st.spearShoulder; eN = rot(lerp(eN[0], 30, k), lerp(eN[1], -96 + P.bob, k)); hN = rot(lerp(hN[0], 22, k), lerp(hN[1], -128 + P.bob, k)); }
+  if (st.armsUp) { const k = st.armsUp; eN = [lerp(eN[0], 40, k), lerp(eN[1], -118, k)]; hN = [lerp(hN[0], 44, k), lerp(hN[1], -150, k)]; eF = [lerp(eF[0], 16, k), lerp(eF[1], -120, k)]; hF = [lerp(hF[0], 24, k), lerp(hF[1], -152, k)]; }
+  P.elbows = [eN, eF];
+  const wind = st.wind ?? (P.pose === "run" ? 1 : 0.25);
+  // плащ
+  g.beginPath();
+  const cp0 = rot(-8, -122 + P.bob), cp1 = rot(10, -122 + P.bob);
+  const wv = Math.sin(t * 9) * 8 * wind;
+  g.moveTo(cp1[0], cp1[1]);
+  g.bezierCurveTo(cp0[0] - 30, cp0[1] + 10, -60 - 50 * wind, -86 + wv, -70 - 70 * wind, -66 + wv * 1.5 + 30 * (1 - wind));
+  g.bezierCurveTo(-60 - 50 * wind, -40 - wv, -30, -46, -14, -60 + P.bob);
+  g.closePath(); ink(g, C.cape, L);
+  g.beginPath(); g.moveTo(cp0[0] - 6, cp0[1] + 12); g.bezierCurveTo(-40 - 30 * wind, -80 + wv, -50 - 50 * wind, -70 + wv, -62 - 64 * wind, -64 + wv * 1.5 + 30 * (1 - wind));
+  g.lineTo(-40 - 40 * wind, -52); g.closePath(); g.fillStyle = C.capeS; g.fill();
+  // щит за спиной
+  { const c = rot(-26, -96 + P.bob); ell(g, c[0], c[1], 20, 38, P.lean); ink(g, C.shield, L); ell(g, c[0] - 3, c[1], 13, 29, P.lean); g.lineWidth = 2.2; g.strokeStyle = C.shieldS; g.stroke();
+    g.save(); g.translate(c[0] - 4, c[1]); g.rotate(P.lean); g.scale(0.5, 1); emblem(g, C.emblem, C.emb, 16); g.restore(); }
+  // дальняя нога
+  const leg = (hp, f, col, colS) => {
+    const k = ik2(hp[0], hp[1], f[0], f[1] - 8, 30, 30, 1);
+    sausage(g, [hp, [k[0], k[1]], [k[2], k[3]]], 17, col, L);
+    // сандалия-сапожок: подошва параллельна земле на опоре
+    const lifted = f[1] < -1;
+    g.save(); g.translate(k[2], k[3]); g.rotate(lifted ? -0.25 : 0);
+    g.beginPath(); g.moveTo(-10, -4); g.quadraticCurveTo(-11, 9, -4, 9); g.lineTo(18, 9); g.quadraticCurveTo(22, 2, 12, -3); g.closePath(); ink(g, C.boot, L * 0.85);
+    g.restore();
+    return [k[0], k[1]];
+  };
+  const kF = leg(P.hipF, P.fF, C.skinS, C.skinS);
+  // дальняя рука (за туловищем; в дрожи — спереди, обе кисти у подбородка)
+  const farFront = P.pose === "tremble";
+  if (farFront) { hF = [hN[0] - 16, hN[1] + 4]; eF = [eN[0] - 22, eN[1] + 4]; }
+  if (!farFront) { sausage(g, [shF, eF, hF], 14, C.skinS, L); circ(g, hF[0], hF[1], 8.5); ink(g, C.skinS, L * 0.8); }
+  // туника-юбка
+  g.beginPath();
+  const w0 = rot(-24, -78 + P.bob), w1 = rot(26, -78 + P.bob);
+  g.moveTo(w0[0], w0[1]); g.lineTo(w1[0], w1[1]); g.lineTo(32, -46 + P.bob); g.quadraticCurveTo(4, -38 + P.bob, -28, -46 + P.bob); g.closePath();
+  ink(g, C.tunic, L);
+  g.lineWidth = 2.4; g.strokeStyle = C.tunicS; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(i * 9 + 2, -74 + P.bob); g.lineTo(i * 11 + 2, -46 + P.bob); g.stroke(); }
+  // кираса
+  g.save(); g.translate(hip[0], hip[1]); g.rotate(P.lean); g.translate(-hip[0], -hip[1]);
+  const by = P.bob;
+  g.beginPath(); g.moveTo(-24, -72 + by); g.quadraticCurveTo(-30, -104 + by, -18, -126 + by); g.quadraticCurveTo(4, -134 + by, 26, -124 + by); g.quadraticCurveTo(36, -100 + by, 26, -72 + by); g.quadraticCurveTo(2, -66 + by, -24, -72 + by); g.closePath();
+  ink(g, C.armor, L);
+  g.save(); g.clip(); g.fillStyle = C.armorS; g.beginPath(); g.moveTo(-40, -140 + by); g.lineTo(-6, -140 + by); g.quadraticCurveTo(-14, -100 + by, -2, -60 + by); g.lineTo(-40, -60 + by); g.fill(); g.restore();
+  g.strokeStyle = C.armorH; g.lineWidth = 3.5; g.beginPath(); g.moveTo(14, -118 + by); g.quadraticCurveTo(22, -110 + by, 22, -96 + by); g.stroke();
+  g.strokeStyle = INK; g.lineWidth = 2; g.beginPath(); g.moveTo(-12, -92 + by); g.quadraticCurveTo(2, -86 + by, 18, -92 + by); g.stroke();
+  // ремень
+  g.beginPath(); g.moveTo(-25, -76 + by); g.quadraticCurveTo(2, -70 + by, 27, -76 + by); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); g.lineWidth = 3; g.strokeStyle = C.tunicS; g.stroke();
+  g.restore();
+  // ближняя нога
+  const kN = leg(P.hipN, P.fN, C.skin, C.skinS);
+  // копьё в стойке — за головой (держит ближняя рука, древко уходит за шлем)
+  const spearBehind = st.spear && P.pose === "stand";
+  const drawSpear = () => {
+    let ang = st.spearShoulder ? -2.5 + Math.sin(t * 7) * 0.06 * (st.spearWob || 0) : (P.pose === "run" ? -0.25 : -1.45);
+    if (st.spearAng != null) ang = st.spearAng;
+    const len = P.pose === "stand" ? 330 : 190, back = st.spearShoulder ? 30 : P.pose === "stand" ? 62 : 70;
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+    const p0 = [hN[0] - ca * back, hN[1] - sa * back], p1 = [hN[0] + ca * (len - back), hN[1] + sa * (len - back)];
+    sausage(g, [p0, p1], 6, C.spear, L * 0.8);
+    g.save(); g.translate(p1[0], p1[1]); g.rotate(ang);
+    g.beginPath(); g.moveTo(-4, -8); g.lineTo(30, 0); g.lineTo(-4, 8); g.closePath(); ink(g, C.tip, L * 0.8); g.restore();
+    P.spearTip = p1;
+  };
+  if (spearBehind) { hN = [hN[0] + 18, hN[1]]; drawSpear(); }
+  P.knees = [kN, kF];
+  // голова
+  const neck = rot(6, -126 + P.bob);
+  const hc = rot(14, -194 + P.bob);
+  P.head = hc;
+  chibiHead(g, hc[0], hc[1], C, st, P, L);
+  // ближняя рука + копьё
+  sausage(g, [shN, eN, hN], 14, C.skin, L);
+  if (farFront) { sausage(g, [shF, eF, hF], 14, C.skinS, L); circ(g, hF[0], hF[1], 8.5); ink(g, C.skinS, L * 0.8); }
+  if (st.spear && !spearBehind) drawSpear();
+  circ(g, hN[0], hN[1], 9); ink(g, C.skin, L * 0.8);
+  P.hands = [hN, hF];
+  g.restore();
+  return P;
+}
+
+function emblem(g, kind, col, r) {
+  g.fillStyle = col;
+  if (kind === "star") { g.beginPath(); for (let i = 0; i < 16; i++) { const rr = i % 2 ? r * 0.38 : r; const a = i / 16 * TAU - PI / 2; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); }
+  else { for (let k = 0; k < 3; k++) { g.save(); g.rotate(k * TAU / 3); g.beginPath(); g.moveTo(-r * 0.12, 0); g.lineTo(-r * 0.12, -r * 0.6); g.lineTo(r * 0.35, -r * 0.9); g.lineTo(r * 0.6, -r * 0.82); g.lineTo(r * 0.3, -r * 0.62); g.lineTo(r * 0.12, -r * 0.5); g.lineTo(r * 0.12, 0); g.closePath(); g.fill(); g.restore(); } circ(g, 0, 0, r * 0.18); g.fill(); }
+}
+
+// большая голова: лицо в 3/4, глаза, шлем с гребнем
+function chibiHead(g, x, y, C, st, P, L) {
+  const R = 74;
+  const back = st.lookBack ? -1 : 1;
+  const t = st.t || 0;
+  const wind = st.wind ?? (P.pose === "run" ? 1 : 0.25);
+  g.save(); g.translate(x, y); g.scale(back, 1); g.rotate((st.headTilt || 0) + (P.pose === "run" ? 0.06 : 0));
+  // гребень (за шлемом), развевается назад
+  const cw = Math.sin(t * 10) * 5 * wind;
+  g.beginPath(); g.moveTo(10, -R - 6);
+  g.bezierCurveTo(-30, -R - 60 + cw, -110 - 30 * wind, -R - 40 + cw, -130 - 40 * wind, -R + 10 + cw * 2);
+  g.bezierCurveTo(-100, -R - 6 + cw, -60, -R + 2, -34, -R + 14); g.closePath(); ink(g, C.crest, L);
+  g.strokeStyle = C.crestS; g.lineWidth = 3;
+  for (let i = 1; i < 6; i++) { const u = i / 6; g.beginPath(); g.moveTo(-10 - u * 90 * (1 + 0.3 * wind), -R - 30 + u * 20 + cw * u); g.lineTo(-22 - u * 92 * (1 + 0.3 * wind), -R - 10 + u * 28 + cw * u); g.stroke(); }
+  // волосы сзади/по бокам
+  g.beginPath(); g.moveTo(-R + 4, -6); g.quadraticCurveTo(-R - 8, 40, -R + 18, 58); g.lineTo(-30, 46); g.closePath(); ink(g, C.hair, L);
+  // лицо
+  ell(g, 6, 6, R * 0.96, R * 0.9); ink(g, C.skin, L);
+  // тень на щеке (дальняя сторона)
+  g.save(); ell(g, 6, 6, R * 0.96, R * 0.9); g.clip(); g.fillStyle = C.skinS; ell(g, -58, 30, 40, 60); g.fill(); g.restore();
+  // ухо
+  ell(g, -36, 14, 11, 15); ink(g, C.skin, L * 0.8);
+  // шлем: купол + нащёчник сзади, лицевой вырез спереди
+  g.beginPath();
+  g.moveTo(-R + 2, 26); g.bezierCurveTo(-R - 12, -40, -40, -R - 16, 14, -R - 10);
+  g.bezierCurveTo(60, -R - 6, R + 12, -40, R + 6, -14);
+  g.lineTo(R - 6, -10); g.quadraticCurveTo(30, -38, -8, -26); g.quadraticCurveTo(-22, -10, -20, 20); g.lineTo(-16, 44); g.lineTo(-44, 50); g.closePath();
+  ink(g, C.helm, L);
+  g.save(); g.clip(); g.fillStyle = C.helmS; g.beginPath(); g.moveTo(-R - 20, -80); g.lineTo(-20, -80); g.quadraticCurveTo(-46, -20, -30, 60); g.lineTo(-R - 20, 60); g.fill(); g.restore();
+  g.strokeStyle = "#fff6c8"; g.lineWidth = 5; g.lineCap = "round"; g.beginPath(); g.moveTo(-10, -R + 4); g.quadraticCurveTo(26, -R + 2, 46, -R + 18); g.stroke();
+  // чёлка из-под шлема
+  g.beginPath(); g.moveTo(-8, -26); g.quadraticCurveTo(10, -12, 16, -24); g.quadraticCurveTo(30, -10, 38, -22); g.quadraticCurveTo(52, -10, 62, -16); g.quadraticCurveTo(46, -34, 20, -36); g.closePath(); ink(g, C.hair, L * 0.8);
+  // лицо: глаза, брови, рот
+  face(g, C, st, t);
+  g.restore();
+}
+
+function face(g, C, st, t) {
+  const ex = [14, 54], ey = 12, expr = st.expr || "normal";
+  const blink = (st.blink != null) ? st.blink : ((t % 3.1) < 0.09 ? 1 : 0);
+  g.lineCap = "round"; g.lineJoin = "round";
+  for (let i = 0; i < 2; i++) {
+    const x = ex[i], w = i ? 13 : 15, h = 21;
+    if (expr === "happy" || blink) {
+      g.beginPath(); if (expr === "happy") g.arc(x, ey + 6, w * 0.8, PI * 1.1, PI * 1.9); else { g.moveTo(x - w, ey + 4); g.quadraticCurveTo(x, ey + 10, x + w, ey + 4); }
+      g.lineWidth = 4.5; g.strokeStyle = INK; g.stroke(); continue;
+    }
+    if (expr === "squint") { g.beginPath(); g.moveTo(x - w, ey - 6); g.lineTo(x + w * 0.6, ey + 2); g.lineTo(x - w, ey + 10); g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); continue; }
+    // белок
+    ell(g, x, ey, w, h); g.fillStyle = "#ffffff"; g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
+    const scared = expr === "scared" || expr === "shock";
+    const pr = scared ? 4.5 : 11, look = st.lookX || 3;
+    if (scared) { circ(g, x + look * 0.4 + Math.sin(t * 50) * (expr === "shock" ? 1.4 : 0.8), ey + 2, pr); g.fillStyle = INK; g.fill(); }
+    else {
+      ell(g, x + look, ey + 3, pr, pr * 1.45); g.fillStyle = C.eye; g.fill();
+      ell(g, x + look, ey + 6, pr * 0.55, pr * 0.85); g.fillStyle = INK; g.fill();
+      circ(g, x + look + 4, ey - 4, 4.2); g.fillStyle = "#fff"; g.fill();
+      circ(g, x + look - 4, ey + 10, 2); g.fill();
+      if (st.glowEyes) { g.save(); g.globalCompositeOperation = "lighter"; const gr = g.createRadialGradient(x + look, ey + 3, 0, x + look, ey + 3, 26); gr.addColorStop(0, `rgba(255,236,150,${st.glowEyes})`); gr.addColorStop(1, "rgba(255,180,60,0)"); g.fillStyle = gr; g.fillRect(x - 30, ey - 30, 60, 60); g.restore(); }
+    }
+    // верхнее веко
+    g.beginPath(); g.ellipse(x, ey, w + 1, h + 1, 0, PI * 1.08, PI * 1.92); g.lineWidth = 5.5; g.strokeStyle = INK; g.stroke();
+  }
+  // брови
+  g.lineWidth = 4.5; g.strokeStyle = C.hairS;
+  const bro = expr === "determined" ? [[0, -10, 28, -2], [42, -2, 66, -12]] : (expr === "scared" || expr === "shock") ? [[0, -6, 26, -16], [42, -18, 66, -8]] : [[2, -14, 26, -16], [42, -16, 66, -14]];
+  for (const b of bro) { g.beginPath(); g.moveTo(b[0], b[1] - 4); g.lineTo(b[2], b[3] - 4); g.stroke(); }
+  // румянец
+  g.fillStyle = "rgba(255,120,120,.35)"; ell(g, 4, 38, 11, 6); g.fill(); ell(g, 64, 38, 9, 5); g.fill();
+  // рот
+  g.lineWidth = 3.5; g.strokeStyle = INK;
+  if (expr === "scared") { g.beginPath(); g.moveTo(26, 46); for (let i = 1; i <= 4; i++) g.lineTo(26 + i * 5, 46 + (i % 2 ? -4 : 0)); g.stroke(); }
+  else if (expr === "shock") { ell(g, 36, 48, 7, 10); g.fillStyle = "#7a2a2a"; g.fill(); g.stroke(); }
+  else if (expr === "determined") { g.beginPath(); g.moveTo(26, 46); g.quadraticCurveTo(36, 42, 46, 46); g.stroke(); }
+  else if (expr === "yell") { g.beginPath(); g.moveTo(24, 40); g.lineTo(48, 40); g.quadraticCurveTo(46, 60, 36, 60); g.quadraticCurveTo(26, 60, 24, 40); g.closePath(); g.fillStyle = "#8a2b2b"; g.fill(); g.stroke(); }
+  else { g.beginPath(); g.moveTo(28, 44); g.quadraticCurveTo(36, 50, 44, 44); g.stroke(); }
+  // пот
+  if (st.sweat) { const k = st.sweat; for (const [dx, dy, sc] of [[74, -26, 1], [84, 8, 0.7]]) { const yy = dy + ((t * 30 + dx) % 14) * 0.3; drop(g, dx, yy, 10 * sc * k); } }
+}
+function drop(g, x, y, r) { if (r <= 0.3) return; g.beginPath(); g.moveTo(x, y - r * 1.8); g.quadraticCurveTo(x + r, y, x, y + r * 0.8); g.quadraticCurveTo(x - r, y, x, y - r * 1.8); ink(g, "#bfe8ff", 2.2); circ(g, x - r * 0.25, y, r * 0.25); g.fillStyle = "#fff"; g.fill(); }
+
+// ---------- троянка у водоёма (длинное платье: ноги не видны) ----------
+const GIRLS = [
+  { dress: "#f2a7c3", dressS: "#d27a9c", hair: "#5a3322", hairS: "#3a2014", skin: "#f8d6ba", skinS: "#e0ad8c", eye: "#6a4a2a" },
+  { dress: "#a8d8f0", dressS: "#74b3d6", hair: "#2f1d14", hairS: "#1c110b", skin: "#f3cdb0", skinS: "#d9a383", eye: "#3a6a4a" },
+  { dress: "#f6e08a", dressS: "#d8bb4e", hair: "#8a4a22", hairS: "#5e3014", skin: "#fbdcc4", skinS: "#e5b494", eye: "#7a4a2a" },
+];
+function girlDraw(g, x, y, s, dir, k, t, wash, small) {
+  const C = GIRLS[k % 3], L = 3.4;
+  g.save(); g.translate(x, y); g.scale(s * dir, s);
+  g.save(); g.globalAlpha = 0.2; ell(g, 0, 2, 46, 8); g.fillStyle = "#3a2410"; g.fill(); g.restore();
+  const sw = Math.sin(t * 5 + k) * wash; // движение стирки
+  // руки к белью: обе впереди тела (кисти ниже груди), видны всегда
+  const shN = [12, -108], shF = [-4, -110];
+  const hN = [44, -66 + sw * 12], hF = [32, -70 - sw * 12];
+  const eN = ik2(shN[0], shN[1], hN[0], hN[1], 24, 24, -1), eF = ik2(shF[0], shF[1], hF[0], hF[1], 24, 24, -1);
+  // платье до земли
+  g.beginPath(); g.moveTo(-18, -124); g.quadraticCurveTo(4, -132, 24, -124); g.quadraticCurveTo(30, -70, 44, -2); g.quadraticCurveTo(4, 6, -40, -2); g.quadraticCurveTo(-28, -70, -18, -124); g.closePath(); ink(g, C.dress, L);
+  g.save(); g.clip(); g.fillStyle = C.dressS; g.beginPath(); g.moveTo(-50, -130); g.lineTo(-6, -130); g.quadraticCurveTo(-14, -60, -2, 10); g.lineTo(-50, 10); g.fill(); g.restore();
+  g.strokeStyle = C.dressS; g.lineWidth = 2.5; for (const fx of [-14, 6, 24]) { g.beginPath(); g.moveTo(fx * 0.6, -100); g.quadraticCurveTo(fx, -50, fx * 1.3, -6); g.stroke(); }
+  // голова
+  g.save(); g.translate(14, -186);
+  g.beginPath(); g.moveTo(-60, -20); g.quadraticCurveTo(-82, 50, -52, 76); g.lineTo(-14, 50); g.closePath(); ink(g, C.hair, L); // волосы сзади
+  circ(g, -40, -60, 26); ink(g, C.hair, L); // пучок
+  ell(g, 6, 6, 70, 66); ink(g, C.skin, L);
+  g.save(); ell(g, 6, 6, 70, 66); g.clip(); g.fillStyle = C.skinS; ell(g, -54, 30, 36, 56); g.fill(); g.restore();
+  g.beginPath(); g.moveTo(-64, 10); g.bezierCurveTo(-70, -60, 10, -86, 60, -40); g.quadraticCurveTo(70, -20, 72, -4); g.quadraticCurveTo(50, -30, 20, -24); g.quadraticCurveTo(-10, -20, -30, 6); g.closePath(); ink(g, C.hair, L);
+  g.strokeStyle = "#ffd75a"; g.lineWidth = 5; g.beginPath(); g.arc(4, 4, 70, PI * 1.12, PI * 1.62); g.stroke(); // ободок
+  face(g, { eye: C.eye, hairS: C.hairS }, { expr: wash > 0.5 ? "happy" : "normal", t, blink: null }, t);
+  g.restore();
+  // обе руки перед платьем (стирают)
+  sausage(g, [shF, [eF[0], eF[1]], hF], 12, C.skinS, L); circ(g, hF[0], hF[1], 8); ink(g, C.skinS, L * 0.8);
+  sausage(g, [shN, [eN[0], eN[1]], hN], 12, C.skin, L); circ(g, hN[0], hN[1], 8); ink(g, C.skin, L * 0.8);
+  g.restore();
+}
+
+// ---------- боги над облаком: голова и плечи ----------
+const GODS = {
+  zeus: { skin: "#f7d3b4", skinS: "#dfa987", hair: "#f2f2f2", hairS: "#c9c9d6", eye: "#3a5ab0", robe: "#ffffff", robeS: "#cfd6e6" },
+  hera: { skin: "#f9dac2", skinS: "#e2b092", hair: "#3a2216", hairS: "#22130c", eye: "#7a3ab0", robe: "#b84fd0", robeS: "#8a2fa0" },
+  athena: { skin: "#f6d2b2", skinS: "#dca784", hair: "#6a4428", hairS: "#4a2c18", eye: "#4a7a5a", robe: "#7aa8d8", robeS: "#4f80b8" },
+  apollo: { skin: "#fbdcc0", skinS: "#e6b494", hair: "#ffd24a", hairS: "#d8a020", eye: "#e08a1a", robe: "#ffb347", robeS: "#e08a1a" },
+  hermes: { skin: "#f6cfaf", skinS: "#dba381", hair: "#8a5a2a", hairS: "#5a3418", eye: "#3a8a7a", robe: "#6ad0a8", robeS: "#3aa07c" },
+};
+function godDraw(g, x, y, s, kind, t, k) {
+  const C = GODS[kind], L = 3.4;
+  g.save(); g.translate(x, y); g.scale(s, s);
+  // плечи в хитоне
+  g.beginPath(); g.moveTo(-70, 60); g.quadraticCurveTo(-64, -10, 0, -16); g.quadraticCurveTo(64, -10, 70, 60); g.closePath(); ink(g, C.robe, L);
+  g.save(); g.clip(); g.fillStyle = C.robeS; g.fillRect(-80, -20, 46, 90); g.restore();
+  g.translate(0, -80);
+  if (kind === "zeus") { g.beginPath(); g.moveTo(-50, 10); g.quadraticCurveTo(-56, 80, 0, 100); g.quadraticCurveTo(56, 80, 50, 10); g.closePath(); ink(g, C.hair, L); }
+  if (kind === "hera" || kind === "athena") { g.beginPath(); g.moveTo(-58, -10); g.quadraticCurveTo(-74, 60, -44, 74); g.lineTo(44, 74); g.quadraticCurveTo(74, 60, 58, -10); g.closePath(); ink(g, C.hair, L); }
+  ell(g, 0, 6, 62, 58); ink(g, C.skin, L);
+  // причёски и уборы
+  g.beginPath(); g.moveTo(-60, 6); g.bezierCurveTo(-62, -60, 60, -60, 60, 6); g.quadraticCurveTo(30, -24, 0, -22); g.quadraticCurveTo(-30, -24, -60, 6); g.closePath(); ink(g, C.hair, L);
+  if (kind === "zeus") { // корона-молнии и борода
+    g.beginPath(); for (let i = 0; i < 5; i++) { const xx = -36 + i * 18; g.moveTo(xx - 7, -38); g.lineTo(xx, -62 - (i === 2 ? 10 : 0)); g.lineTo(xx + 7, -38); } ink(g, "#ffd24a", L * 0.8);
+    g.beginPath(); g.moveTo(-40, 34); g.quadraticCurveTo(0, 50, 40, 34); g.quadraticCurveTo(30, 90, 0, 96); g.quadraticCurveTo(-30, 90, -40, 34); g.closePath(); ink(g, C.hair, L);
+  }
+  if (kind === "hera") { g.beginPath(); g.moveTo(-34, -40); g.lineTo(-24, -64); g.lineTo(-10, -46); g.lineTo(0, -70); g.lineTo(10, -46); g.lineTo(24, -64); g.lineTo(34, -40); g.closePath(); ink(g, "#ffd24a", L * 0.8); circ(g, 0, -54, 5); g.fillStyle = "#e0405a"; g.fill(); }
+  if (kind === "athena") { g.beginPath(); g.moveTo(-62, 0); g.bezierCurveTo(-64, -66, 64, -66, 62, 0); g.lineTo(50, -6); g.quadraticCurveTo(0, -36, -50, -6); g.closePath(); ink(g, "#c9ccd6", L);
+    g.beginPath(); g.moveTo(-10, -52); g.bezierCurveTo(-40, -110, -100, -90, -110, -40); g.bezierCurveTo(-80, -60, -50, -60, -30, -44); g.closePath(); ink(g, "#3a6ad0", L); }
+  if (kind === "apollo") { for (let i = 0; i < 7; i++) { const a = PI + 0.3 + i * 0.42; g.save(); g.translate(Math.cos(a) * 58, Math.sin(a) * 52 - 4); g.rotate(a + PI / 2); ell(g, 0, 0, 7, 14); ink(g, "#5aa83a", L * 0.6); g.restore(); } }
+  if (kind === "hermes") { g.beginPath(); g.moveTo(-58, -6); g.bezierCurveTo(-58, -60, 58, -60, 58, -6); g.closePath(); ink(g, "#d8a84a", L);
+    for (const sx of [-1, 1]) { g.save(); g.translate(sx * 56, -24); g.scale(sx, 1); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(30, -30, 40, -20); g.quadraticCurveTo(30, -14, 34, -6); g.quadraticCurveTo(20, -4, 0, 6); g.closePath(); ink(g, "#ffffff", L * 0.7); g.restore(); } }
+  // лицо анфас
+  const ex = [-22, 22];
+  for (const xx of ex) {
+    ell(g, xx, 10, 13, 18); g.fillStyle = "#fff"; g.fill(); g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
+    ell(g, xx + Math.sin(t * 1.3 + k) * 2, 14, 9, 13); g.fillStyle = C.eye; g.fill(); ell(g, xx, 16, 5, 8); g.fillStyle = INK; g.fill();
+    circ(g, xx + 4, 6, 3.6); g.fillStyle = "#fff"; g.fill();
+    g.beginPath(); g.ellipse(xx, 10, 14, 19, 0, PI * 1.1, PI * 1.9); g.lineWidth = 5; g.strokeStyle = INK; g.stroke();
+  }
+  g.lineWidth = 3.5; g.strokeStyle = INK;
+  if (kind !== "zeus") { ell(g, 0, 44, 6, 8); g.fillStyle = "#8a2b2b"; g.fill(); g.stroke(); }
+  g.fillStyle = "rgba(255,120,120,.35)"; ell(g, -36, 34, 10, 5); g.fill(); ell(g, 36, 34, 10, 5); g.fill();
+  g.restore();
+}
+
+// ---------- кони на скачках (галоп) ----------
+function horseDraw(g, x, y, s, dir, ph, col, colS, mane) {
+  const L = 3.4;
+  g.save(); g.translate(x, y); g.scale(s * dir, s);
+  g.save(); g.globalAlpha = 0.2; ell(g, 0, 2, 90, 10); g.fillStyle = "#3a2410"; g.fill(); g.restore();
+  const p = ph * TAU, bob = -Math.abs(Math.sin(p)) * 10;
+  const legs = (hx, off, c, front, depth = 0) => { // бедро → колено → копыто
+    const q = p + off, a = 0.44 * Math.sin(q), lift = Math.max(0, -Math.cos(q));
+    const lo = front ? a - 1.04 * lift : a + 0.72 * lift;
+    const hy = -74 + bob + depth, k = [hx + Math.sin(a) * 32, hy + Math.cos(a) * 32];
+    const fx = k[0] + Math.sin(lo) * 34, fy = Math.min(-4 + depth, k[1] + Math.cos(lo) * 34);
+    sausage(g, [[hx, hy], k, [fx, fy]], 13, c, L);
+    ell(g, fx + 3, fy + 1, 8, 5); ink(g, depth ? "#705244" : "#3a2a20", L * 0.7);
+  };
+  legs(-62, 0.15, colS, false, -17); legs(38, 2, colS, true, -17);
+  // корпус
+  ell(g, 0, -86 + bob, 66, 30); ink(g, col, L);
+  // хвост
+  g.beginPath(); g.moveTo(-62, -96 + bob); g.quadraticCurveTo(-110, -100 + bob + Math.sin(p) * 8, -116, -70 + bob); g.quadraticCurveTo(-90, -82 + bob, -60, -84 + bob); g.closePath(); ink(g, mane, L);
+  // шея и голова
+  g.beginPath(); g.moveTo(36, -104 + bob); g.quadraticCurveTo(58, -150 + bob, 78, -156 + bob); g.lineTo(108, -136 + bob); g.quadraticCurveTo(110, -124 + bob, 100, -122 + bob); g.lineTo(80, -128 + bob); g.quadraticCurveTo(66, -100 + bob, 60, -80 + bob); g.closePath(); ink(g, col, L);
+  g.beginPath(); g.moveTo(38, -108 + bob); g.quadraticCurveTo(54, -152 + bob, 76, -160 + bob); g.lineTo(70, -148 + bob); g.quadraticCurveTo(56, -130 + bob, 50, -100 + bob); g.closePath(); ink(g, mane, L * 0.8);
+  circ(g, 86, -144 + bob, 4.5); g.fillStyle = INK; g.fill(); circ(g, 87.5, -145.5 + bob, 1.6); g.fillStyle = "#fff"; g.fill();
+  legs(-40, 0, col, false); legs(60, 1.8, col, true);
+  g.restore();
+}
+
+// ---------- Мир: небо, Троя, дорога, ориентиры ----------
+// Мировые координаты: X вдоль дороги (бегут в +X), Y = 0 — линия ног, вверх отрицательно.
+const CAM = { x: 0, y: -240, z: 1 };
+const WALL_TOP = -440, WALL_BASE = -70;
+const LM = {}; // ориентиры (заполняет initWorld)
+function camSet(g, par = 1) { const z = CAM.z; g.setTransform(z, 0, 0, z, 960 - CAM.x * z * par, 540 - CAM.y * z); }
+function toS(X, Y) { return [(X - CAM.x) * CAM.z + 960, (Y - CAM.y) * CAM.z + 540]; }
+
+function drawSky(g, t, warm) {
+  reset(g);
+  const gr = g.createLinearGradient(0, 0, 0, H);
+  const top = mix("#3d86c6", "#5a7fd0", warm), mid = mix("#8cc8e6", "#ffb88a", warm), bot = mix("#ffe6b8", "#ffd58a", warm);
+  gr.addColorStop(0, top); gr.addColorStop(0.55, mid); gr.addColorStop(1, bot);
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+}
+function mix(a, b, u) {
+  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
+  return `rgb(${pa.map((v, i) => Math.round(lerp(v, pb[i], clamp(u)))).join(",")})`;
+}
+// аниме-облака: светлая шапка над тёплой тенью
+function cloud(g, x, y, s, a = 1) {
+  g.save(); g.globalAlpha = a;
+  const blob = (oy) => { g.beginPath(); [[0, 0, 60], [58, -24, 72], [126, -2, 56], [-54, 12, 44], [72, 18, 62]].forEach(([dx, dy, r]) => { g.moveTo(x + dx * s + r * s, y + dy * s + oy); g.arc(x + dx * s, y + dy * s + oy, r * s, 0, TAU); }); };
+  blob(0); g.fillStyle = "#f4b79a"; g.fill(); blob(-15 * s); g.fillStyle = "#fff4e6"; g.fill();
+  g.restore();
+}
+function drawClouds(g, t, drift) {
+  reset(g);
+  for (let i = 0; i < 6; i++) {
+    const x = ((i * 410 - drift * (0.15 + 0.05 * (i % 3)) - t * 12) % 2600 + 2600) % 2600 - 340;
+    cloud(g, x, 110 + (i % 3) * 70, 0.7 + (i % 2) * 0.35, 0.95);
+  }
+}
+// дальние горы Иды и море с кораблями (для флешбэка)
+function drawFar(g, par) {
+  camSet(g, par);
+  const x0 = CAM.x * par - 960 / CAM.z - 200, x1 = CAM.x * par + 960 / CAM.z + 200;
+  g.fillStyle = "#8fb6d6";
+  g.beginPath(); g.moveTo(x0, WALL_TOP + 150);
+  for (let X = Math.floor(x0 / 240) * 240; X <= x1 + 240; X += 240) { const h = 90 + 70 * hash(Math.floor(X / 240)); g.lineTo(X + 120, WALL_TOP + 150 - h); g.lineTo(X + 240, WALL_TOP + 150 - h * 0.4); }
+  g.lineTo(x1, WALL_TOP + 400); g.lineTo(x0, WALL_TOP + 400); g.closePath(); g.fill();
+  g.fillStyle = "#ffffff"; // снежные шапки
+  for (let X = Math.floor(x0 / 240) * 240; X <= x1 + 240; X += 240) { const h = 90 + 70 * hash(Math.floor(X / 240)); if (h > 130) { g.beginPath(); g.moveTo(X + 120, WALL_TOP + 150 - h); g.lineTo(X + 96, WALL_TOP + 150 - h + 26); g.lineTo(X + 144, WALL_TOP + 150 - h + 26); g.fill(); } }
+}
+
+// стена Трои с башнями и воротами
+function drawWall(g) {
+  camSet(g, 1);
+  const x0 = CAM.x - 960 / CAM.z - 300, x1 = CAM.x + 960 / CAM.z + 300;
+  // основное тело стены
+  g.fillStyle = "#e6c08a"; g.fillRect(x0, WALL_TOP, x1 - x0, WALL_BASE - WALL_TOP);
+  g.fillStyle = "#d3a66c"; g.fillRect(x0, WALL_TOP + 120, x1 - x0, WALL_BASE - WALL_TOP - 120);
+  // кладка
+  g.strokeStyle = "rgba(120,74,36,.45)"; g.lineWidth = 3;
+  for (let r = 0; r < 9; r++) { const y = WALL_TOP + 36 + r * 40; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke();
+    for (let X = Math.floor(x0 / 110) * 110 + (r % 2) * 55; X < x1; X += 110) { g.beginPath(); g.moveTo(X, y); g.lineTo(X, y + 40); g.stroke(); } }
+  // зубцы
+  g.fillStyle = "#e6c08a"; g.strokeStyle = INK; g.lineWidth = 4;
+  for (let X = Math.floor(x0 / 80) * 80; X < x1; X += 80) { g.beginPath(); g.rect(X, WALL_TOP - 34, 48, 36); g.fill(); g.stroke(); }
+  g.beginPath(); g.moveTo(x0, WALL_TOP); g.lineTo(x1, WALL_TOP); g.stroke();
+  // башни
+  for (let X = Math.floor(x0 / 900) * 900 + 450; X < x1; X += 900) { if (LM.gates.some((gx) => Math.abs(gx - X) < 500)) continue; tower(g, X, 150, 120); }
+  for (const gx of LM.gates) if (gx > x0 - 600 && gx < x1 + 600) gate(g, gx);
+}
+function tower(g, X, w, extra) {
+  const top = WALL_TOP - extra;
+  g.fillStyle = "#edc995"; g.beginPath(); g.rect(X - w / 2, top, w, WALL_BASE - top); g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+  g.fillStyle = "#cf9d62"; g.fillRect(X + w * 0.18, top + 4, w * 0.3, WALL_BASE - top - 6);
+  for (let i = 0; i < 3; i++) { g.fillStyle = "#edc995"; g.beginPath(); g.rect(X - w / 2 + i * (w / 3) + 6, top - 30, w / 3 - 14, 32); g.fill(); g.stroke(); }
+  g.fillStyle = "#4a2c1d"; g.beginPath(); g.moveTo(X - 12, top + 80); g.lineTo(X - 12, top + 50); g.arc(X, top + 50, 12, PI, 0); g.lineTo(X + 12, top + 80); g.closePath(); g.fill();
+}
+function gate(g, X) {
+  tower(g, X - 230, 190, 170); tower(g, X + 230, 190, 170);
+  g.fillStyle = "#e9c48e"; g.beginPath(); g.rect(X - 140, WALL_TOP - 60, 280, WALL_BASE - WALL_TOP + 60); g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+  // проём и створки
+  g.fillStyle = "#3a2216"; g.beginPath(); g.moveTo(X - 100, WALL_BASE); g.lineTo(X - 100, -250); g.arc(X, -250, 100, PI, 0); g.lineTo(X + 100, WALL_BASE); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#8a5a30"; g.fillRect(X - 96, -240, 40, 170); g.fillRect(X + 56, -240, 40, 170);
+  g.strokeStyle = "#5a3418"; g.lineWidth = 3; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(X - 96, -220 + i * 40); g.lineTo(X - 56, -220 + i * 40); g.moveTo(X + 56, -220 + i * 40); g.lineTo(X + 96, -220 + i * 40); g.stroke(); }
+  // знамя
+  g.fillStyle = "#2f60b2"; g.beginPath(); g.moveTo(X - 40, WALL_TOP - 50); g.lineTo(X + 40, WALL_TOP - 50); g.lineTo(X + 40, WALL_TOP + 40); g.lineTo(X, WALL_TOP + 20); g.lineTo(X - 40, WALL_TOP + 40); g.closePath(); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke();
+  g.save(); g.translate(X, WALL_TOP - 8); emblem(g, "tri", "#f5f0e4", 22); g.restore();
+}
+// дорога и трава
+function drawGround(g, t) {
+  camSet(g, 1);
+  const x0 = CAM.x - 960 / CAM.z - 300, x1 = CAM.x + 960 / CAM.z + 300;
+  g.fillStyle = "#8cc65a"; g.fillRect(x0, WALL_BASE, x1 - x0, 50);
+  g.fillStyle = "#e9cf9a"; g.fillRect(x0, WALL_BASE + 40, x1 - x0, 900);
+  g.fillStyle = "#d9b77c"; g.fillRect(x0, 8, x1 - x0, 14); g.fillRect(x0, 84, x1 - x0, 14); // колеи
+  g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, WALL_BASE + 40); g.lineTo(x1, WALL_BASE + 40); g.stroke();
+  // камешки и травинки
+  for (let X = Math.floor(x0 / 170) * 170; X < x1; X += 170) {
+    const k = Math.floor(X / 170), h = hash(k);
+    g.fillStyle = "#c9a46a"; ell(g, X + h * 120, 40 + hash(k + 7) * 160, 9 + h * 7, 5 + h * 3); g.fill();
+    g.strokeStyle = "#5e9a38"; g.lineWidth = 4; const gx = X + hash(k + 3) * 150;
+    g.beginPath(); g.moveTo(gx, WALL_BASE + 42); g.lineTo(gx - 6, WALL_BASE + 22); g.moveTo(gx + 8, WALL_BASE + 42); g.lineTo(gx + 12, WALL_BASE + 18); g.stroke();
+  }
+}
+// холм за дорогой
+function drawHill(g, X) {
+  camSet(g, 1);
+  g.fillStyle = "#79b94a"; g.beginPath(); g.moveTo(X - 520, WALL_BASE + 40); g.bezierCurveTo(X - 360, WALL_BASE - 260, X + 360, WALL_BASE - 260, X + 520, WALL_BASE + 40); g.closePath(); g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+  g.fillStyle = "#5e9a38"; g.beginPath(); g.moveTo(X - 200, WALL_BASE - 150); g.bezierCurveTo(X - 60, WALL_BASE - 200, X + 200, WALL_BASE - 190, X + 380, WALL_BASE - 60); g.lineTo(X + 520, WALL_BASE + 40); g.lineTo(X + 100, WALL_BASE + 40); g.closePath(); g.fill();
+}
+// дикая смоковница, треплется ветром
+function drawFig(g, X, t, windK) {
+  camSet(g, 1);
+  const sway = Math.sin(t * 6) * 0.06 * windK;
+  g.save(); g.translate(X, WALL_BASE + 30); g.rotate(sway);
+  g.fillStyle = "#7a4a26"; g.beginPath(); g.moveTo(-16, 0); g.quadraticCurveTo(-10, -120, -40, -220); g.lineTo(-20, -226); g.quadraticCurveTo(6, -140, 16, 0); g.closePath(); g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+  g.beginPath(); g.moveTo(-14, -130); g.quadraticCurveTo(40, -170, 70, -230); g.lineWidth = 12; g.strokeStyle = INK; g.stroke(); g.lineWidth = 6; g.strokeStyle = "#7a4a26"; g.stroke();
+  for (let i = 0; i < 9; i++) { const a = -PI / 2 + (i - 4) * 0.36, r = 120 + (i % 2) * 20; const lx = Math.cos(a) * r * 1.1, ly = -230 + Math.sin(a) * r * 0.6;
+    g.save(); g.translate(lx, ly); g.rotate(a + sway * 4); ell(g, 0, 0, 62, 44); ink(g, i % 2 ? "#4f9a3a" : "#3f8530", 4); g.restore(); }
+  for (let i = 0; i < 5; i++) { circ(g, -60 + i * 30, -210 + (i % 2) * 30, 9); ink(g, "#7a3a8a", 3); }
+  g.restore();
+}
+// родник: каменная чаша; hot — пар, cold — лёд
+function drawSpring(g, X, kind, t) {
+  camSet(g, 1);
+  const y = WALL_BASE + 26;
+  g.fillStyle = "#b9b2a4"; g.beginPath(); g.ellipse(X, y, 190, 44, 0, 0, TAU); g.fill(); g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+  g.fillStyle = kind === "hot" ? "#7fd0e0" : "#bfeeff"; g.beginPath(); g.ellipse(X, y - 4, 150, 30, 0, 0, TAU); g.fill(); g.lineWidth = 3; g.stroke();
+  for (let i = 0; i < 3; i++) { const r = ((t * 0.8 + i / 3) % 1); g.globalAlpha = 1 - r; g.beginPath(); g.ellipse(X + 20, y - 4, 20 + r * 110, 4 + r * 22, 0, 0, TAU); g.strokeStyle = "#ffffff"; g.lineWidth = 3; g.stroke(); g.globalAlpha = 1; }
+  // струя ключа
+  g.fillStyle = kind === "hot" ? "#a8e6f0" : "#e4f8ff"; g.beginPath(); g.moveTo(X - 14, y - 6); g.quadraticCurveTo(X - 4, y - 70 - 8 * Math.sin(t * 9), X + 14, y - 6); g.fill();
+  if (kind === "cold") { for (let i = 0; i < 6; i++) { const ix = X - 120 + i * 46; g.fillStyle = "#e8fbff"; g.beginPath(); g.moveTo(ix, y - 20); g.lineTo(ix + 14, y - 58 - (i % 2) * 16); g.lineTo(ix + 28, y - 20); g.closePath(); g.fill(); g.strokeStyle = INK; g.lineWidth = 3; g.stroke(); } }
+}
+// вид сверху: Троя кругом стен
+function drawTopTroy(g, t, k) {
+  reset(g);
+  g.fillStyle = "#9fcf6a"; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 40; i++) { g.fillStyle = "#86bb54"; ell(g, hash(i) * W, hash(i + 9) * H, 20 + hash(i + 3) * 30, 12 + hash(i + 5) * 16); g.fill(); }
+  const cx = 960, cy = 520, R = 300;
+  g.fillStyle = "#e9cf9a"; ell(g, cx, cy, R + 130, (R + 130) * 0.62); g.fill(); // дорога вокруг
+  g.lineWidth = 4; g.strokeStyle = INK; g.stroke();
+  g.fillStyle = "#9fcf6a"; ell(g, cx, cy, R + 70, (R + 70) * 0.62); g.fill(); g.stroke();
+  g.fillStyle = "#e6c08a"; ell(g, cx, cy, R + 30, (R + 30) * 0.62); g.fill(); g.stroke();
+  g.fillStyle = "#f2e2c0"; ell(g, cx, cy, R, R * 0.62); g.fill(); g.stroke();
+  for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; circ(g, cx + Math.cos(a) * (R + 15), cy + Math.sin(a) * (R + 15) * 0.62, 22); ink(g, "#edc995", 4); }
+  // дома и дворец Приама
+  for (let i = 0; i < 26; i++) { const a = hash(i + 40) * TAU, r = 40 + hash(i + 70) * (R - 90); const hx = cx + Math.cos(a) * r, hy = cy + Math.sin(a) * r * 0.62;
+    g.beginPath(); g.rect(hx - 22, hy - 16, 44, 32); ink(g, i % 3 ? "#fff3dc" : "#f4c8a0", 3); g.fillStyle = "#d0573a"; g.fillRect(hx - 22, hy - 16, 44, 10); }
+  g.beginPath(); g.rect(cx - 70, cy - 46, 140, 92); ink(g, "#fff8e8", 4); g.fillStyle = "#c8323a"; g.fillRect(cx - 70, cy - 46, 140, 22); g.strokeStyle = INK; g.strokeRect(cx - 70, cy - 46, 140, 92);
+  return { cx, cy, R: R + 100 };
+}
+
+// ---------- Эффекты аниме: линии скорости, блики, пар, лёд, вставки ----------
+function speedLines(g, t, a, cx = 960, cy = 540, white = true) {
+  if (a <= 0) return;
+  reset(g); g.globalAlpha = a * 0.75; g.fillStyle = white ? "#ffffff" : INK;
+  for (let i = 0; i < 64; i++) {
+    const an = hash(i * 7.1 + Math.floor(t * 12) * 0.37) * TAU, r0 = 520 + hash(i + Math.floor(t * 12)) * 260, w = 0.004 + hash(i * 3.3) * 0.009;
+    g.beginPath(); g.moveTo(cx + Math.cos(an) * r0, cy + Math.sin(an) * r0); g.lineTo(cx + Math.cos(an - w) * 1600, cy + Math.sin(an - w) * 1600); g.lineTo(cx + Math.cos(an + w) * 1600, cy + Math.sin(an + w) * 1600); g.fill();
+  }
+  g.globalAlpha = 1;
+}
+// горизонтальные полосы движения
+function motionStreaks(g, t, a) {
+  if (a <= 0) return;
+  reset(g); g.globalAlpha = a * 0.5; g.strokeStyle = "#ffffff";
+  for (let i = 0; i < 26; i++) { const y = 380 + hash(i) * 600, L = 160 + hash(i + 4) * 360, x = W - (((t * 2200 + hash(i + 8) * 3000) % (W + L + 400))); g.lineWidth = 2 + hash(i + 2) * 4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + L, y); g.stroke(); }
+  g.globalAlpha = 1;
+}
+function sparkle(g, x, y, r, a = 1) {
+  if (r <= 0.5) return;
+  g.save(); g.globalAlpha = a; g.fillStyle = "#fffbe0"; g.translate(x, y);
+  g.beginPath(); g.moveTo(0, -r); g.quadraticCurveTo(r * 0.15, -r * 0.15, r, 0); g.quadraticCurveTo(r * 0.15, r * 0.15, 0, r); g.quadraticCurveTo(-r * 0.15, r * 0.15, -r, 0); g.quadraticCurveTo(-r * 0.15, -r * 0.15, 0, -r); g.fill();
+  g.restore();
+}
+// пламя за спиной героя (экранные координаты, кадр в лучах)
+function flames(g, x, y, s, t, a) {
+  if (a <= 0) return;
+  g.save(); g.globalAlpha = a;
+  for (let i = 0; i < 9; i++) {
+    const fx = x + (i - 4) * 42 * s, h = (150 + 90 * hash(i)) * s * (0.8 + 0.25 * Math.sin(t * 11 + i * 1.7));
+    const cols = ["#ff5a2a", "#ffa62a", "#ffe066"];
+    for (let k = 0; k < 3; k++) { const hh = h * (1 - k * 0.3), w = 44 * s * (1 - k * 0.25);
+      g.beginPath(); g.moveTo(fx - w, y); g.quadraticCurveTo(fx - w * 0.6, y - hh * 0.5, fx + Math.sin(t * 9 + i) * 10 * s, y - hh); g.quadraticCurveTo(fx + w * 0.6, y - hh * 0.5, fx + w, y); g.closePath();
+      g.fillStyle = cols[k]; g.fill(); if (k === 0) { g.lineWidth = 3; g.strokeStyle = INK; g.stroke(); } }
+  }
+  g.restore();
+}
+function sunRays(g, x, y, r, t, a) {
+  if (a <= 0) return;
+  reset(g); g.globalAlpha = a;
+  g.globalCompositeOperation = "lighter";
+  for (let i = 0; i < 20; i++) { const an = i / 20 * TAU + t * 0.25; g.fillStyle = "rgba(255,236,170,.16)"; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(an) * 2400, y + Math.sin(an) * 2400); g.lineTo(x + Math.cos(an + 0.08) * 2400, y + Math.sin(an + 0.08) * 2400); g.fill(); }
+  const gr = g.createRadialGradient(x, y, r * 0.2, x, y, r * 3.2); gr.addColorStop(0, "rgba(255,250,220,.95)"); gr.addColorStop(0.3, "rgba(255,210,120,.5)"); gr.addColorStop(1, "rgba(255,160,60,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = "source-over";
+  circ(g, x, y, r); g.fillStyle = "#fff3b0"; g.fill(); g.lineWidth = 5; g.strokeStyle = "#ffb43a"; g.stroke();
+  g.globalAlpha = 1;
+}
+function dustPuff(g, x, y, u, s = 1) {
+  if (u <= 0 || u >= 1) return;
+  for (let i = 0; i < 6; i++) { const r = (18 + 14 * hash(i)) * s * (0.6 + u); g.globalAlpha = (1 - u) * 0.9;
+    circ(g, x - (20 + 120 * u) * s * (0.5 + hash(i + 2)), y - 10 - 40 * u * hash(i + 5) * s, r); g.fillStyle = "#f4e2c0"; g.fill(); g.lineWidth = 3; g.strokeStyle = "rgba(43,27,23,.5)"; g.stroke(); }
+  g.globalAlpha = 1;
+}
+function steamCloud(g, x, y, r, a) { if (a <= 0) return; g.save(); g.globalAlpha = a; for (let i = 0; i < 5; i++) { circ(g, x + (i - 2) * r * 0.55, y + Math.sin(i * 1.7) * r * 0.25, r * (0.55 + 0.2 * hash(i))); g.fillStyle = "#ffffff"; g.fill(); } g.restore(); }
+function snowflake(g, x, y, r, rot) { g.save(); g.translate(x, y); g.rotate(rot); g.strokeStyle = "#ffffff"; g.lineWidth = 3; for (let i = 0; i < 3; i++) { g.rotate(PI / 3); g.beginPath(); g.moveTo(-r, 0); g.lineTo(r, 0); g.stroke(); } g.restore(); }
+// огонёк-душа (мягко, без жути)
+function soulFlame(g, x, y, s, t, a) {
+  if (a <= 0) return;
+  g.save(); g.globalAlpha = a; g.translate(x, y + Math.sin(t * 4) * 6); g.scale(s, s);
+  g.beginPath(); g.moveTo(0, -46); g.bezierCurveTo(26, -20, 30, 6, 0, 18); g.bezierCurveTo(-30, 6, -26, -20, 0, -46); ink(g, "#bfe9ff", 3.5);
+  g.beginPath(); g.moveTo(0, -22); g.bezierCurveTo(12, -8, 12, 6, 0, 10); g.bezierCurveTo(-12, 6, -12, -8, 0, -22); g.fillStyle = "#ffffff"; g.fill();
+  g.restore();
+}
+// анимешный звук-слово
+function sfxWord(g, txt, x, y, size, col, rot, k) {
+  if (k <= 0) return;
+  reset(g); g.translate(x, y); g.rotate(rot); g.scale(k, k);
+  g.font = `${size}px IMP`; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
+  g.lineWidth = size * 0.22; g.strokeStyle = "#ffffff"; g.strokeText(txt, 0, 0);
+  g.lineWidth = size * 0.1; g.strokeStyle = INK; g.strokeText(txt, 0, 0);
+  g.fillStyle = col; g.fillText(txt, 0, 0);
+  reset(g);
+}
+// тень бога войны за Ахиллом
+function aresAura(g, x, y, s, t, a) {
+  if (a <= 0) return;
+  g.save(); g.globalAlpha = a * 0.55; g.translate(x, y); g.scale(s, s);
+  const gr = g.createRadialGradient(0, -260, 30, 0, -260, 360); gr.addColorStop(0, "rgba(255,60,40,.9)"); gr.addColorStop(1, "rgba(160,0,0,0)");
+  g.fillStyle = gr; g.fillRect(-400, -640, 800, 700);
+  // силуэт огромного шлема с гребнем
+  g.fillStyle = "rgba(120,10,10,.75)";
+  g.beginPath(); g.moveTo(-150, -150); g.bezierCurveTo(-170, -380, 170, -380, 150, -150); g.lineTo(90, -150); g.lineTo(80, -230); g.lineTo(30, -240); g.lineTo(20, -150); g.lineTo(-20, -150); g.lineTo(-30, -240); g.lineTo(-80, -230); g.lineTo(-90, -150); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(0, -350); g.bezierCurveTo(-120, -520, -330, -470, -380, -330 + Math.sin(t * 5) * 10); g.bezierCurveTo(-280, -390, -150, -380, -40, -330); g.closePath(); g.fill();
+  // горящие глаза
+  for (const ex of [-55, 55]) { g.fillStyle = "#ffe08a"; ell(g, ex, -205, 22, 9); g.fill(); }
+  g.restore();
+}
+// шкалы силы
+function powerBars(g, t, k, hecFill, achFill) {
+  if (k <= 0) return;
+  reset(g); g.globalAlpha = clamp(k);
+  const bar = (x, y, label, fill, col, over) => {
+    g.save(); g.translate(x, y); g.rotate(-0.04);
+    g.fillStyle = INK; g.fillRect(-6, -6, 612, 70);
+    g.fillStyle = "#3a2a24"; g.fillRect(0, 0, 600, 58);
+    const w = 600 * clamp(fill);
+    const gr = g.createLinearGradient(0, 0, 0, 58); gr.addColorStop(0, col[0]); gr.addColorStop(1, col[1]); g.fillStyle = gr; g.fillRect(0, 0, w, 58);
+    if (over > 0) { g.fillStyle = col[0]; g.beginPath(); g.moveTo(600, 0); g.lineTo(600 + over * 90, -18); g.lineTo(600 + over * 120, 29); g.lineTo(600 + over * 90, 76); g.lineTo(600, 58); g.closePath(); g.fill(); g.strokeStyle = INK; g.lineWidth = 4; g.stroke(); }
+    g.font = "44px IMP"; g.textAlign = "left"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = 9; g.strokeStyle = INK; g.strokeText(label, 18, 30); g.fillStyle = "#ffffff"; g.fillText(label, 18, 30);
+    g.restore();
+  };
+  bar(1180, 200, "ГЕКТОР · СИЛЬНЫЙ", hecFill, ["#6aa8ff", "#2f60b2"], 0);
+  bar(120, 200, "АХИЛЛ · МНОГО СИЛЬНЕЕ", Math.min(1, achFill), ["#ffe066", "#f08a1a"], Math.max(0, achFill - 1) * 2.5);
+  g.globalAlpha = 1;
+}
+// иконки «не бык и не шкура» с перечёркиванием
+function prizeIcon(g, kind, x, y, k, cross) {
+  if (k <= 0) return;
+  reset(g); g.translate(x, y); g.scale(k, k);
+  circ(g, 0, 0, 92); ink(g, "#fff8ec", 6);
+  if (kind === "bull") {
+    ell(g, 0, 10, 52, 42); ink(g, "#a8683a", 4);
+    for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 40, -20); g.quadraticCurveTo(sx * 80, -40, sx * 66, -76); g.quadraticCurveTo(sx * 58, -44, sx * 26, -32); g.closePath(); ink(g, "#fff2cc", 4); }
+    ell(g, 0, 34, 30, 18); ink(g, "#f2b48f", 3.5); circ(g, -10, 34, 4); g.fillStyle = INK; g.fill(); circ(g, 10, 34, 4); g.fill();
+    circ(g, -20, -2, 7); g.fill(); circ(g, 20, -2, 7); g.fill();
+  } else {
+    g.beginPath(); g.moveTo(-60, -40); g.quadraticCurveTo(-30, -60, 0, -46); g.quadraticCurveTo(30, -60, 60, -40); g.quadraticCurveTo(46, 0, 64, 40); g.quadraticCurveTo(30, 60, 0, 48); g.quadraticCurveTo(-30, 60, -64, 40); g.quadraticCurveTo(-46, 0, -60, -40); g.closePath(); ink(g, "#c98a52", 4);
+    g.fillStyle = "#8a5a30"; for (let i = 0; i < 5; i++) { ell(g, -30 + i * 15, -10 + (i % 2) * 24, 9, 6); g.fill(); }
+  }
+  if (cross > 0) { g.lineCap = "round"; g.lineWidth = 18; g.strokeStyle = "#e0303a"; const c = clamp(cross); g.beginPath(); g.moveTo(-70, -70); g.lineTo(-70 + 140 * c, -70 + 140 * c); g.stroke(); circ(g, 0, 0, 92); g.lineWidth = 12; g.stroke(); }
+  reset(g);
+}
+// треножник на постаменте
+function tripod(g, x, y, s, shine, t) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.rect(-110, -40, 220, 60); ink(g, "#f2ead8", 4);
+  for (const lx of [-60, 0, 60]) { g.beginPath(); g.moveTo(lx * 0.6, -150); g.lineTo(lx, -40); g.lineWidth = 12; g.strokeStyle = INK; g.stroke(); g.lineWidth = 6; g.strokeStyle = "#d8a040"; g.stroke(); }
+  g.beginPath(); g.moveTo(-80, -190); g.quadraticCurveTo(-76, -120, 0, -116); g.quadraticCurveTo(76, -120, 80, -190); g.closePath(); ink(g, "#e8b040", 4);
+  ell(g, 0, -190, 80, 16); ink(g, "#f8d070", 4);
+  for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * 56, -214, 22, 0, TAU); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.lineWidth = 5; g.strokeStyle = "#e8b040"; g.stroke(); }
+  if (shine > 0) { for (let i = 0; i < 4; i++) sparkle(g, [-90, 70, -30, 100][i], [-230, -250, -150, -120][i], 22 * shine * (0.6 + 0.4 * Math.sin(t * 8 + i)), shine); }
+  g.restore();
+}
+// птицы: сокол и голубка
+function bird(g, x, y, s, dir, flap, col, colS, beakCol, falcon) {
+  g.save(); g.translate(x, y); g.scale(s * dir, s);
+  const w = Math.sin(flap * TAU);
+  g.beginPath(); g.moveTo(-10, -6); g.quadraticCurveTo(-40, -50 * w - 10, -86, -70 * w - 10); g.quadraticCurveTo(-46, -10 * w, -6, 8); g.closePath(); ink(g, colS, 3.5);
+  ell(g, 0, 0, 50, 22, -0.08); ink(g, col, 3.5);
+  g.beginPath(); g.moveTo(-44, -4); g.lineTo(-84, -16); g.lineTo(-84, 14); g.closePath(); ink(g, colS, 3.5);
+  circ(g, 42, -12, 20); ink(g, col, 3.5);
+  g.beginPath(); g.moveTo(58, -16); g.lineTo(80, -8); g.lineTo(60, -2); g.closePath(); ink(g, beakCol, 3);
+  circ(g, 48, -16, 5); g.fillStyle = INK; g.fill(); circ(g, 49.5, -17.5, 1.8); g.fillStyle = "#fff"; g.fill();
+  if (falcon) { g.lineWidth = 4; g.strokeStyle = INK; g.beginPath(); g.moveTo(36, -18); g.lineTo(56, -22); g.stroke(); }
+  g.beginPath(); g.moveTo(-10, -2); g.quadraticCurveTo(-30, -40 * w + 20, -70, -54 * w + 14); g.quadraticCurveTo(-30, 2, -8, 10); g.closePath(); ink(g, col, 3.5);
+  g.restore();
+}
+// рамка-панель манги
+function panelFrame(g, x, y, w, h, rot, drawInside) {
+  reset(g); g.translate(x + w / 2, y + h / 2); g.rotate(rot);
+  g.fillStyle = "#ffffff"; g.fillRect(-w / 2 - 14, -h / 2 - 14, w + 28, h + 28);
+  g.fillStyle = INK; g.fillRect(-w / 2 - 6, -h / 2 - 6, w + 12, h + 12);
+  g.beginPath(); g.rect(-w / 2, -h / 2, w, h); g.save(); g.clip(); g.translate(-w / 2, -h / 2);
+  drawInside(g, w, h);
+  g.restore(); reset(g);
+}
+// трещина-переход
+function crack(g, u) {
+  if (u <= 0 || u >= 1) return;
+  reset(g); g.globalAlpha = 1 - u; g.strokeStyle = "#ffffff"; g.lineWidth = 10 + 20 * u;
+  const pts = [[0, 300], [420, 380], [700, 250], [960, 560], [1240, 470], [1500, 700], [1920, 620]];
+  g.beginPath(); pts.forEach((p, i) => (i ? g.lineTo(p[0], p[1] + u * 40) : g.moveTo(p[0], p[1]))); g.stroke();
+  g.lineWidth = 5; g.strokeStyle = INK; g.stroke(); g.globalAlpha = 1;
+}
+
+// ---------- Сцены: бегуны, камера, вставки ----------
+const HS = 1.15;            // масштаб героев в мире
+const FEET_H = 40, FEET_A = 70; // линия ног Гектора и Ахилла (Ахилл чуть ближе к зрителю)
+const VH = 430, VA = 760;   // скорость бега, px/с
+// плавный разгон: путь за τ секунд со скоростью v после разгона acc
+const runDist = (tau, v, acc) => (tau <= 0 ? 0 : tau < acc ? (v * tau * tau) / (2 * acc) : v * (tau - acc / 2));
+const softMin = (a, b, k = 90) => -k * Math.log(Math.exp(-a / k) + Math.exp(-b / k));
+function XH(t) { return runDist(t - EV.flee, VH, 0.6); }
+function gapAt(t) { return 640 + 90 * Math.sin(t * 0.7) + 60 * Math.sin(t * 1.9); }
+function XA(t) {
+  if (t < EV.walk0) return -1500;
+  if (t < EV.walk1) return lerp(-1500, -460, inv(EV.walk0, EV.walk1, t) * 0.85 + easeOut(inv(EV.walk0, EV.walk1, t)) * 0.15);
+  if (t < EV.dash) return -460;
+  return softMin(-460 + runDist(t - EV.dash, VA, 0.45), XH(t) - gapAt(t));
+}
+const XM = (t) => (XA(t) + XH(t)) / 2;
+
+function initWorld() {
+  LM.gates = [0];
+  LM.hill = XM(EV.holma) + 260;
+  LM.fig = XM(EV.smok) + 820;
+  LM.twinHot = XM(EV.dva + 0.9) - 260;
+  LM.twinCold = LM.twinHot + 620;
+  LM.hot = [68.4, 70.6, 72.8].map((tt) => XM(tt) + 240);
+  LM.cold = [75.6, 77.8, 80.0].map((tt) => XM(tt) + 240);
+  LM.stones = [];
+}
+
+// ---- состояние героев в момент t
+function heroes(t) {
+  const xa = XA(t), xh = XH(t);
+  const ach = { hero: "ach", x: xa, y: FEET_A, s: HS, dir: 1, t, spear: true, expr: "determined" };
+  if (t < EV.walk1) { ach.pose = "walk"; ach.phase = -xa / (80 * HS); ach.spearShoulder = 1; }
+  else if (t < EV.dash) { ach.pose = "walk"; ach.phase = 0.25; ach.spearShoulder = 1; ach.spearWob = 1; ach.wind = 0.5; }
+  else { ach.pose = "run"; ach.phase = -xa / (120 * HS); ach.wind = 1; }
+  if (t > EV.enyal - 0.1 && t < EV.dash) ach.glowEyes = 0.9 * win(t, EV.enyal - 0.1, EV.hector, 0.3, 0.4);
+  if (t >= EV.dash && t < EV.dash + 1.6) ach.expr = "yell";
+  if (t >= EV.silneyshy - 0.3 && t < EV.silneyshy + 1.4) ach.expr = "yell";
+  const hec = { hero: "hec", x: xh, y: FEET_H, s: HS, t, spear: true };
+  if (t < EV.trepet - 0.3) { hec.pose = "stand"; hec.dir = -1; hec.expr = "normal"; }
+  else if (t < EV.flee) { hec.pose = "tremble"; hec.dir = -1; hec.expr = "shock"; hec.sweat = 1; hec.spear = false; }
+  else { hec.pose = "run"; hec.dir = 1; hec.phase = -xh / (120 * HS); hec.lookBack = Math.sin(t * 1.3) > -0.3; hec.expr = "scared"; hec.sweat = 1; hec.wind = 1; }
+  return { ach, hec };
+}
+
+// ---- камера
+function camAt(t) {
+  const xa = XA(t), xh = XH(t), xm = (xa + xh) / 2;
+  if (t < EV.L1) return { x: lerp(0, -80, ease(inv(0, EV.L1, t))), y: -250, z: 0.78 };
+  if (t < EV.spear) {
+    const u = ease(inv(EV.L2 - 0.2, EV.enyal, t));
+    return { x: lerp(lerp(-80, -320, ease(inv(EV.L1, EV.walk1, t))), -440, u), y: lerp(-250, -300, u), z: lerp(0.78, 1.3, u) };
+  }
+  if (t < EV.glow) return { x: -455, y: -178 + 6 * Math.sin(t * 2), z: 2.5 + 0.12 * inv(EV.spear, EV.glow, t) };
+  if (t < EV.hector) { const u = inv(EV.glow, EV.hector, t); return { x: -330, y: -300, z: lerp(1.08, 1.28, ease(u)) }; }
+  if (t < EV.flee) return { x: 30, y: -175, z: 1.75 + 0.1 * inv(EV.hector, EV.flee, t) };
+  if (t < EV.dash) { const u = ease(inv(EV.flee, EV.flee + 1.6, t)); return { x: xh + lerp(-20, 140, u), y: lerp(-175, -250, u), z: lerp(1.85, 1.05, u) }; }
+  if (t < EV.panel0 - 1.2) return { x: xa + 260, y: -240, z: 1.12 };
+  const base = { x: xm + 40, y: -250, z: 0.8 };
+  if (t < EV.side0) { const u = ease(inv(EV.panel0 - 1.2, EV.panel0, t)); return { x: lerp(xa + 260, base.x, u), y: -250, z: lerp(1.12, 0.8, u) }; }
+  if (t < EV.spring0) return { x: xm + 40 + 40 * Math.sin(t * 0.4), y: -250, z: 0.8 + 0.04 * Math.sin(t * 0.5) };
+  if (t < EV.hot) { const u = ease(inv(EV.L18 - 0.4, EV.L18 + 0.8, t)); return { x: xm + 40, y: lerp(-250, -230, u), z: lerp(0.8, 0.68, u) }; }
+  if (t < EV.bars0) return { x: xm + 60, y: -235, z: 0.82 + 0.05 * Math.sin(t * 0.6) };
+  if (t < EV.prize0) return { x: xm + 20, y: -255, z: 0.92 };
+  return { x: xm + 30, y: -265, z: 0.86 + 0.04 * Math.sin(t * 0.5) };
+}
+
+// ---- мир с бегунами
+function drawWorldShot(g, t, opt = {}) {
+  const c = camAt(t); CAM.x = c.x; CAM.y = c.y; CAM.z = c.z;
+  const warm = opt.warm || 0;
+  drawSky(g, t, warm);
+  if (opt.sun) sunRays(g, opt.sun[0], opt.sun[1], 80, t, opt.sunA);
+  drawClouds(g, t, CAM.x * 0.2);
+  drawFar(g, 0.35);
+  drawWall(g);
+  if (LM.hill) drawHill(g, LM.hill);
+  if (LM.fig) drawFig(g, LM.fig, t, 0.6 + 1.4 * win(t, EV.smok - 0.4, EV.L16 + 1, 0.3, 0.6));
+  drawGround(g, t);
+  const vis = (X) => Math.abs(X - CAM.x) < 960 / CAM.z + 400;
+  if (vis(LM.twinHot)) drawSpring(g, LM.twinHot, "hot", t);
+  if (vis(LM.twinCold)) drawSpring(g, LM.twinCold, "cold", t);
+  for (const X of LM.hot) if (vis(X)) drawSpring(g, X, "hot", t);
+  for (const X of LM.cold) if (vis(X)) drawSpring(g, X, "cold", t);
+  // пар над тёплыми водоёмами (в мире)
+  camSet(g, 1);
+  for (const X of [LM.twinHot, ...LM.hot]) if (vis(X)) for (let i = 0; i < 3; i++) { const u = (t * 0.45 + i / 3) % 1; steamCloud(g, X + Math.sin(t + i) * 30, WALL_BASE - 10 - u * 220, 40 + u * 50, 0.55 * (1 - u)); }
+  const { ach, hec } = heroes(t);
+  // пламя и аура за Ахиллом (экранные координаты)
+  reset(g);
+  if (opt.aura) { const p = toS(ach.x, ach.y); aresAura(g, p[0], p[1], CAM.z * HS * 0.9, t, opt.aura); }
+  if (opt.flames) { const p = toS(ach.x, ach.y); flames(g, p[0] - 10 * CAM.z, p[1], CAM.z * HS * 1.1, t, opt.flames); }
+  camSet(g, 1);
+  // пыль из-под ног
+  if (t > EV.flee) for (const h of [hec, ach]) if (h.pose === "run") { const ph = ((-h.phase % 1) + 1) % 1; dustPuff(g, h.x - 30, h.y, ph, 0.9); }
+  chibiDraw(g, hec);
+  chibiDraw(g, ach);
+  reset(g);
+  return { ach, hec };
+}
+
+// ---- вставка: сокол и голубка в горах (строки 9–12)
+function falconPanel(g, t, k) {
+  const pw = 1720, ph = 760, px = 100, py = 60 - (1 - k) * 900;
+  panelFrame(g, px, py, pw, ph, -0.012, (g2, w, h) => {
+    const gr = g2.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#4f8fd0"); gr.addColorStop(1, "#cfe8f6"); g2.fillStyle = gr; g2.fillRect(0, 0, w, h);
+    const u = inv(EV.panel0, EV.panel1, t), pan = u * 900;
+    // горы в три плана
+    [["#a9c4dc", 0.2, 420, 160], ["#86a7c4", 0.45, 520, 210], ["#5f86a8", 0.8, 640, 240]].forEach(([col, par, base, amp], li) => {
+      g2.fillStyle = col; g2.beginPath(); g2.moveTo(0, h);
+      for (let x = -200; x <= w + 200; x += 100) { const X = x + pan * par, hh = amp * (0.5 + 0.5 * Math.sin(X * 0.004 + li * 2) * Math.cos(X * 0.0017 + li)); g2.lineTo(x - ((pan * par) % 100), base - hh); }
+      g2.lineTo(w, h); g2.closePath(); g2.fill();
+      g2.lineWidth = li === 2 ? 4 : 2.5; g2.strokeStyle = li === 2 ? INK : "rgba(43,27,23,.45)"; g2.stroke();
+    });
+    for (let i = 0; i < 4; i++) cloud(g2, ((i * 520 - pan * 0.3) % 2200 + 2200) % 2200 - 200, 110 + (i % 2) * 90, 0.6, 0.9);
+    // голубка мечется зигзагом, сокол за ней
+    const zig = t > EV.mechetsya - 0.2 ? Math.sin((t - EV.mechetsya) * 5.2) * 150 * win(t, EV.mechetsya - 0.2, EV.panel1, 0.4, 0.3) : 0;
+    const dx = 1060 + Math.sin(t * 0.8) * 80, dy = 330 + zig + Math.sin(t * 2.3) * 20;
+    const lunge = win(t, EV.shvatit - 0.5, EV.rvetsya + 0.4, 0.4, 0.5);
+    const fx = 560 + Math.sin(t * 0.8 + 0.6) * 60 + lunge * 230, fy = 330 + Math.sin((t - 0.35) * 5.2) * 150 * win(t, EV.mechetsya, EV.panel1, 0.6, 0.3) * 0.8 - 30;
+    const dove = t > EV.golub - 0.6 ? 1 : 0;
+    bird(g2, fx, fy, 1.9, 1, t * 2.6, "#8a6a4a", "#5a4026", "#e8b040", true);
+    if (dove) { const tilt = zig * 0.002; g2.save(); g2.translate(dx, dy); g2.rotate(tilt); bird(g2, 0, 0, 1.5, 1, t * 3.4 + 0.3, "#f4f4fa", "#c8cad8", "#e88a7a", false); g2.restore(); }
+    // когти мимо: голубка уходит вверх
+    if (lunge > 0.05) { g2.save(); g2.globalAlpha = lunge; g2.strokeStyle = INK; g2.lineWidth = 5; for (let i = 0; i < 3; i++) { g2.beginPath(); g2.moveTo(fx + 60, fy + 20 + i * 8); g2.quadraticCurveTo(fx + 90, fy + 40 + i * 10, fx + 80, fy + 60 + i * 6); g2.stroke(); } g2.restore(); }
+    const kiy = spr(t, EV.krikom - 0.05) * (1 - inv(EV.krikom + 1.3, EV.krikom + 1.6, t));
+    sfxWord(g2, "КИИ!", fx + 40, fy - 140, 120, "#ffd23a", -0.12, kiy);
+    const vzh = spr(t, EV.shvatit) * (1 - inv(EV.rvetsya + 0.3, EV.rvetsya + 0.6, t));
+    sfxWord(g2, "ВЖУХ!", dx + 120, dy - 150, 96, "#7fd8ff", 0.1, vzh);
+    motionStreaks(g2, t, 0.55);
+    g2.setTransform(1, 0, 0, 1, 0, 0);
+  });
+}
+
+// ---- флешбэк: мирные водоёмы (строки 23–26)
+function flashback(g, t) {
+  const u = inv(EV.flash0, EV.flash1, t);
+  reset(g);
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#bfe0f2"); gr.addColorStop(0.6, "#fde7d6"); gr.addColorStop(1, "#fff4e2"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const pan = u * 260;
+  // море и корабли ахейцев (появляются на «ахейцы»)
+  g.fillStyle = "#9fd0e6"; g.fillRect(0, 360, W, 120); g.strokeStyle = "rgba(43,27,23,.4)"; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 360); g.lineTo(W, 360); g.stroke();
+  const ships = ease(inv(EV.aheycy - 0.8, EV.aheycy + 0.4, t));
+  for (let i = 0; i < 7; i++) {
+    const sx = 160 + i * 250 - pan * 0.3, sy = 392 + (i % 2) * 18, s = 0.6 + (i % 3) * 0.12;
+    if (ships <= 0) break;
+    g.save(); g.globalAlpha = ships; g.translate(sx, sy + (1 - ships) * 30); g.scale(s, s);
+    g.beginPath(); g.moveTo(-70, 0); g.lineTo(70, 0); g.lineTo(50, 22); g.lineTo(-56, 22); g.closePath(); ink(g, "#6a4a32", 3);
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -90); g.lineWidth = 5; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.moveTo(4, -84); g.lineTo(54, -50); g.lineTo(4, -14); g.closePath(); ink(g, "#f6efe0", 3);
+    g.restore();
+  }
+  // берег и водоёмы
+  g.fillStyle = "#d8e8b4"; g.beginPath(); g.moveTo(0, 470); g.bezierCurveTo(500, 440, 1300, 500, W, 460); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
+  const pools = [[520 - pan, 780], [1400 - pan, 800]];
+  for (const [x, y] of pools) {
+    g.beginPath(); g.ellipse(x, y, 330, 92, 0, 0, TAU); ink(g, "#cfc6b4", 5);
+    g.beginPath(); g.ellipse(x, y - 6, 280, 70, 0, 0, TAU); ink(g, "#bfe9f6", 4);
+    for (let i = 0; i < 3; i++) { const r = (t * 0.4 + i / 3) % 1; g.globalAlpha = 1 - r; g.beginPath(); g.ellipse(x, y - 6, 60 + r * 200, 14 + r * 46, 0, 0, TAU); g.strokeStyle = "#ffffff"; g.lineWidth = 3; g.stroke(); g.globalAlpha = 1; }
+    // блестящие одежды
+    for (let i = 0; i < 3; i++) { const cx = x - 160 + i * 150, cy = y - 10 + Math.sin(t * 3 + i) * 4; g.beginPath(); g.moveTo(cx - 40, cy - 14); g.quadraticCurveTo(cx, cy - 24 + Math.sin(t * 4 + i) * 6, cx + 40, cy - 14); g.lineTo(cx + 34, cy + 16); g.quadraticCurveTo(cx, cy + 8, cx - 34, cy + 16); g.closePath(); ink(g, ["#ffffff", "#f6d0e0", "#d8ecff"][i], 3);
+      sparkle(g, cx + 20, cy - 26, 14 * (0.5 + 0.5 * Math.sin(t * 6 + i * 2)), 1); }
+  }
+  // троянки и девочки
+  const zh = ease(inv(EV.zheny - 0.6, EV.zheny + 0.4, t)) * 0 + 1;
+  const ppl = [[300, 760, 1, 1, 0], [740, 770, -1, 1, 1], [1180, 790, 1, 1, 2], [1640, 790, -1, 1, 0], [620, 850, 1, 0.72, 1], [1500, 870, -1, 0.72, 2]];
+  ppl.forEach(([x, y, d, s, kk], i) => { const pop = i < 4 ? 1 : ease(inv(EV.docheri - 0.5, EV.docheri + 0.3, t)); if (pop > 0) girlDraw(g, x - pan, y + (1 - pop) * 40, s * zh, d, kk, t + i * 0.7, 0.5 + 0.5 * Math.sin(t * 3 + i), s < 1); });
+  // пастельная дымка, мягкая виньетка
+  reset(g);
+  const vg = g.createRadialGradient(960, 540, 300, 960, 540, 1100); vg.addColorStop(0, "rgba(255,240,250,0)"); vg.addColorStop(1, "rgba(255,214,232,.75)"); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  // корабли на горизонте — тень на мирной картинке
+  if (ships > 0) { g.fillStyle = `rgba(60,40,80,${0.18 * ships})`; g.fillRect(0, 0, W, H); }
+  // плашка «в мирное время»
+  const tag = spr(t, EV.mirnoe - 0.1) * (1 - inv(EV.aheycy - 0.2, EV.aheycy + 0.2, t));
+  if (tag > 0) { reset(g); g.translate(960, 150); g.scale(tag, tag); g.font = "800 64px MPR"; g.textAlign = "center"; g.textBaseline = "middle"; const w = g.measureText("в мирное время").width + 80;
+    g.fillStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.roundRect(-w / 2, -50, w, 100, 50); g.fill(); g.lineWidth = 5; g.strokeStyle = "#e48aa8"; g.stroke(); g.fillStyle = "#c2507a"; g.fillText("в мирное время", 0, 2); reset(g); }
+}
+
+// ---- вставка: скачки вокруг поворотного столба (строки 32–34)
+function racePanel(g, t, k) {
+  reset(g);
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#ffcf7a"); gr.addColorStop(0.5, "#ffe9b8"); gr.addColorStop(1, "#e3c48a"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  // зрители-силуэты на холме
+  g.fillStyle = "#d8a860"; g.beginPath(); g.moveTo(0, 470); g.bezierCurveTo(600, 380, 1300, 420, W, 380); g.lineTo(W, 560); g.lineTo(0, 560); g.closePath(); g.fill();
+  for (let i = 0; i < 40; i++) { const x = 30 + i * 48, y = 470 - 60 * Math.sin(i / 40 * PI) + Math.sin(t * 8 + i) * 4; circ(g, x, y - 6, 12); g.fillStyle = "#b07a40"; g.fill(); }
+  // ипподром
+  const cx = 780, cy = 780, R = 560, r = 150;
+  g.beginPath(); g.ellipse(cx, cy, R + 90, r + 60, 0, 0, TAU); ink(g, "#e8c88a", 5);
+  g.beginPath(); g.ellipse(cx, cy, R - 120, r - 70, 0, 0, TAU); ink(g, "#9fcf6a", 4);
+  // поворотный столб
+  const postX = cx + R - 40, postY = cy - 20;
+  const items = [];
+  const horses = [["#c98a4a", "#a86a32", "#4a2c18"], ["#f2f2f2", "#cfcfd8", "#9a9aa8"], ["#5a3a28", "#3a2418", "#1e120a"]];
+  horses.forEach((c, i) => {
+    const a = -t * 1.0 - i * 0.55 + 0.6;
+    const hx = cx + Math.cos(a) * R, hy = cy + Math.sin(a) * r, depth = 0.75 + 0.25 * Math.sin(a);
+    const dir = Math.sin(a) > 0 ? 1 : -1;
+    items.push({ y: hy, draw: () => horseDraw(g, hx, hy + 40, 1.55 * depth, dir, t * 3.2 + i * 0.3, c[0], c[1], c[2]) });
+  });
+  items.push({ y: postY, draw: () => {
+    g.beginPath(); g.rect(postX - 16, postY - 300, 32, 300); ink(g, "#f6efe0", 4);
+    g.beginPath(); g.rect(postX - 30, postY - 20, 60, 24); ink(g, "#cfc6b4", 4);
+    g.beginPath(); g.moveTo(postX + 16, postY - 290); g.quadraticCurveTo(postX + 80, postY - 280 + Math.sin(t * 7) * 12, postX + 130, postY - 300 + Math.sin(t * 7 + 1) * 16); g.lineTo(postX + 16, postY - 250); g.closePath(); ink(g, "#e0303a", 3);
+    const sp = spr(t, EV.stolb - 0.1) * (1 - inv(EV.koni - 0.2, EV.koni + 0.2, t));
+    sfxWord(g, "ПОВОРОТ!", postX - 40, postY - 360, 70, "#ffe066", -0.06, sp);
+  } });
+  items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
+  // треножник — награда
+  const tr = spr(t, EV.trenozhnik - 0.25);
+  if (tr > 0) { reset(g); g.globalAlpha = clamp(tr * 2); g.fillStyle = "rgba(255,240,180,.55)"; circ(g, 1560, 420, 220 * tr); g.fill(); g.globalAlpha = 1; tripod(g, 1560, 560 + (1 - tr) * 260, 1.25 * clamp(tr, 0, 1.2), clamp(inv(EV.trenozhnik, EV.trenozhnik + 0.4, t)), t);
+    const nag = spr(t, EV.trenozhnik + 0.1);
+    reset(g); g.translate(1560, 650); g.scale(nag, nag); g.font = "800 46px MPR"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = 10; g.strokeStyle = INK; g.strokeText("НАГРАДА", 0, 0); g.fillStyle = "#ffe066"; g.fillText("НАГРАДА", 0, 0); reset(g); }
+  motionStreaks(g, t, 0.35);
+  // рамка-панель: шторка снизу при входе
+  reset(g); g.lineWidth = 14; g.strokeStyle = INK; g.strokeRect(7, 7, W - 14, H - 14);
+}
+
+// ---- вид сверху: трижды вокруг стен (строка 35 и начало 36)
+let TOPC = null; // Троя сверху рисуется один раз в отдельный холст
+function topTroyLayer(t) {
+  if (!TOPC) { TOPC = document.createElement("canvas"); TOPC.width = W; TOPC.height = H; drawTopTroy(TOPC.getContext("2d"), 0, 1); }
+  return TOPC;
+}
+function topShot(g, t, zz, runners, alpha = 1, cy0 = 520) {
+  reset(g); g.fillStyle = "#9fcf6a"; g.fillRect(0, 0, W, H);
+  g.save(); g.globalAlpha = alpha; g.translate(960, cy0); g.scale(zz, zz); g.translate(-960, -520);
+  g.drawImage(topTroyLayer(t), 0, 0);
+  if (runners) {
+    const cx = 960, cy = 520, R = 400;
+    const ang = (t - EV.top0) * TAU / 1.15 - PI / 2;
+    // кольцо пыли за бегунами
+    for (let i = 0; i < 14; i++) { const a = ang - 0.12 - i * 0.07; g.globalAlpha = alpha * 0.5 * (1 - i / 14); circ(g, cx + Math.cos(a) * R, cy + Math.sin(a) * R * 0.62, 26 - i); g.fillStyle = "#fff4dc"; g.fill(); }
+    g.globalAlpha = alpha;
+    const fig = (a, C) => { const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R * 0.62; circ(g, x, y + 6, 28); ink(g, C.tunic, 4); circ(g, x, y - 18, 24); ink(g, C.helm, 4); g.beginPath(); g.moveTo(x - 18, y - 36); g.quadraticCurveTo(x - 4, y - 66, x + 22, y - 44); g.lineWidth = 9; g.strokeStyle = C.crest; g.stroke(); };
+    fig(ang - 0.5, HERO.ach); fig(ang, HERO.hec);
+  }
+  g.restore(); g.globalAlpha = 1;
+}
+
+// ---- облака и боги (строка 36)
+function godsShot(g, t) {
+  reset(g);
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#5aa0e6"); gr.addColorStop(1, "#cfe9ff"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  sunRays(g, 960, 120, 70, t, 0.6);
+  const order = ["hera", "athena", "zeus", "apollo", "hermes"];
+  order.forEach((kind, i) => {
+    const up = spr(t, EV.bogi - 0.55 + Math.abs(i - 2) * 0.12);
+    const x = 300 + i * 330, y = 700 - up * 220 + (i === 2 ? -40 : 0) + Math.sin(t * 2 + i) * 6;
+    godDraw(g, x, y, i === 2 ? 1.45 : 1.2, kind, t, i);
+    if (t > EV.smotreli) { const k = spr(t, EV.smotreli + i * 0.05); sparkle(g, x + 60, y - 200, 22 * k, k); }
+  });
+  // облачная гряда спереди
+  for (let i = 0; i < 9; i++) cloud(g, -120 + i * 250, 760 + (i % 2) * 30, 1.6, 1);
+  reset(g); g.fillStyle = "#fff4e6"; g.fillRect(0, 820, W, H - 820);
+}
+
+// ---- финал: мини-Троя и табличка
+function finalShot(g, t) {
+  topShot(g, t, 0.78, true, 1, 700);
+  reset(g); const vg = g.createLinearGradient(0, 0, 0, H); vg.addColorStop(0, "rgba(255,236,190,.55)"); vg.addColorStop(0.45, "rgba(255,236,190,0)"); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+}
+
+// ---- главный рендер
+function render(t) {
+  const g = cv.getContext("2d");
+  reset(g);
+  const E = EV;
+  if (t < E.panel0 || (t >= E.side0 && t < E.flash0) || (t >= E.flash1 && t < E.race0)) {
+    const warm = t < E.hector ? 0.25 + 0.75 * ease(inv(E.solnca - 1.2, E.solnca + 0.6, t)) * (t > E.glow ? 1 : 0) : 0.15;
+    const aura = win(t, E.enyal - 0.1, E.spear + 0.05, 0.25, 0.15) + win(t, E.glow, E.hector, 0.3, 0.3) * 0.6;
+    const fl = win(t, E.koster - 0.15, E.hector, 0.25, 0.3);
+    let sun = null, sunA = 0;
+    if (t > E.solnca - 1.0 && t < E.hector) { const u = easeOut(inv(E.solnca - 1.0, E.solnca + 0.4, t)); const p = [1240, lerp(860, 300, u)]; sun = p; sunA = u; }
+    const { ach, hec } = drawWorldShot(g, t, { warm, aura, flames: fl, sun, sunA });
+    sceneFX(g, t, ach, hec);
+  } else if (t < E.side0) {
+    drawWorldShot(g, t, {});
+    reset(g); g.fillStyle = "rgba(20,24,48,.45)"; g.fillRect(0, 0, W, H);
+    falconPanel(g, t, easeOut(inv(E.panel0, E.panel0 + 0.45, t)) * (1 - easeIn(inv(E.panel1 - 0.4, E.side0, t))));
+  } else if (t < E.flash1) {
+    flashback(g, t);
+  } else if (t < E.top0) {
+    racePanel(g, t, 1);
+  } else if (t < E.fin) {
+    const zz = lerp(1.0, 0.55, ease(inv(E.top0, E.bogi - 0.5, t)));
+    topShot(g, t, zz, true, 1);
+    // облака надвигаются — камера поднимается к богам
+    const cu = ease(inv(E.gorod + 0.6, E.bogi - 0.45, t));
+    if (cu > 0) { for (let i = 0; i < 10; i++) { const side = i % 2 ? 1 : -1; cloud(g, 960 + side * lerp(1500, 260 - (i >> 1) * 40, cu) - 110, 120 + (i >> 1) * 200, 2.4, 1); } }
+    if (t > E.bogi - 0.5) { const a = ease(inv(E.bogi - 0.5, E.bogi - 0.2, t)); g.save(); g.globalAlpha = a; godsShot(g, t); g.restore(); }
+  } else {
+    finalShot(g, t);
+  }
+  transitions(g, t);
+  drawUI(g, t);
+}
+
+// эффекты поверх мира по сценам
+function sceneFX(g, t, ach, hec) {
+  const E = EV;
+  // заставка: блики на доспехах, искры
+  if (t > E.med - 0.3 && t < E.hector) { const pa = toS(ach.x, ach.y - 150 * HS); for (let i = 0; i < 7; i++) { const ph = (t * 1.6 + i / 7) % 1; sparkle(g, pa[0] + (hash(i) - 0.5) * 260 * CAM.z, pa[1] + (hash(i + 3) - 0.5) * 300 * CAM.z, 26 * CAM.z * Math.sin(ph * PI), 1); } }
+  // вставка копья: фокус-линии и блик на наконечнике
+  if (t >= E.spear && t < E.glow) { speedLines(g, t, 0.8, 960, 540, true); const kb = spr(t, E.koleb - 0.05); if (kb > 0) sfxWord(g, "ВЖИК", 1450, 300, 90, "#ffe066", 0.12, kb * (1 - inv(E.glow - 0.5, E.glow, t))); }
+  // Гектор дрогнул
+  if (t >= E.hector && t < E.flee) { speedLines(g, t, 0.55 * win(t, E.trepet - 0.2, E.flee, 0.2, 0.2), 960, 460, false);
+    const sh = spr(t, E.trepet - 0.1) * (1 - inv(E.flee - 0.3, E.flee, t)); sfxWord(g, "!!", 1290, 230, 150, "#ff5a4a", 0.1, sh); }
+  if (t >= E.flee && t < E.dash) { motionStreaks(g, t, 0.6 * ease(inv(E.flee, E.flee + 0.5, t))); const sh = spr(t, E.flee) * (1 - inv(E.vorota, E.vorota + 0.3, t)); sfxWord(g, "ШУХ!", 560, 300, 110, "#7fd8ff", -0.1, sh); }
+  // рывок Ахилла
+  if (t >= E.dash && t < E.panel0) { speedLines(g, t, 0.85 * win(t, E.dash, E.panel0, 0.1, 0.5), 960, 560, true); motionStreaks(g, t, 0.7);
+    const d = spr(t, E.dash + 0.05) * (1 - inv(E.nogi8, E.nogi8 + 0.3, t)); sfxWord(g, "РЫВОК!", 1350, 260, 120, "#ffd23a", 0.08, d); }
+  // погоня: полосы движения всегда
+  if (t >= E.side0) motionStreaks(g, t, 0.35);
+  // пар у горячего ключа
+  if (t > E.parom - 0.6 && t < E.cold) { const a = win(t, E.parom - 0.6, E.cold, 0.6, 0.6); for (let i = 0; i < 9; i++) { const x = ((i * 260 - t * 120) % 2300 + 2300) % 2300 - 200, y = 560 + Math.sin(t * 1.5 + i) * 50 - (i % 3) * 110; steamCloud(g, x, y, 80 + (i % 3) * 26, a * 0.42); } }
+  // снег, лёд и град у холодного ключа
+  if (t > E.ldom - 0.4 && t < E.flash0 + 0.2) { const a = win(t, E.ldom - 0.4, E.flash0 + 0.2, 0.4, 0.3); g.globalAlpha = a;
+    for (let i = 0; i < 50; i++) { const x = (hash(i) * W + Math.sin(t + i) * 40) % W, y = ((hash(i + 9) * H + t * (120 + hash(i + 2) * 80)) % (H + 40)) - 20; snowflake(g, x, y, 8 + hash(i + 4) * 10, t + i); }
+    if (t > E.gradom - 0.2) for (let i = 0; i < 40; i++) { const x = hash(i + 50) * W, y = ((hash(i + 70) * H + t * 900) % (H + 40)) - 20; circ(g, x, y, 7); g.fillStyle = "#ffffff"; g.fill(); g.lineWidth = 2; g.strokeStyle = "#7aa0c0"; g.stroke(); }
+    g.globalAlpha = 1;
+    const pH = toS(hec.x, hec.y - 200 * HS); const ic = spr(t, E.ldom); if (ic > 0) { reset(g); g.translate(pH[0] + 60 * CAM.z, pH[1]); g.scale(ic, ic); g.beginPath(); g.moveTo(0, -20); g.lineTo(14, 0); g.lineTo(0, 20); g.lineTo(-14, 0); g.closePath(); ink(g, "#d8f4ff", 3); reset(g); } }
+  // шкалы силы
+  if (t >= E.bars0 - 0.3 && t < E.prize0 + 0.4) {
+    const k = spr(t, E.bars0) * (1 - inv(E.prize0, E.prize0 + 0.4, t));
+    powerBars(g, t, k, 0.78 * easeOut(inv(E.silny - 0.2, E.silny + 0.6, t)), 1.25 * easeOut(inv(E.silneyshy - 0.4, E.silneyshy + 0.7, t)));
+  }
+  // не бык и не шкура
+  if (t >= E.prize0 && t < E.race0) {
+    const out = 1 - inv(E.dushu - 0.5, E.dushu - 0.1, t);
+    prizeIcon(g, "bull", 700, 330, spr(t, E.byk - 0.2) * out, inv(E.nagrada30 - 0.9, E.nagrada30 - 0.5, t));
+    prizeIcon(g, "hide", 1220, 330, spr(t, E.shkura - 0.1) * out, inv(E.nagrada30 - 0.6, E.nagrada30 - 0.2, t));
+    if (t > E.dushu - 0.2) { const p = toS(hec.x, hec.y - 250 * HS); soulFlame(g, p[0], p[1] - 30, 2.2 * CAM.z * spr(t, E.dushu - 0.15), t, win(t, E.dushu - 0.2, E.race0, 0.3, 0.3)); }
+  }
+}
+
+// переходы между сценами: белая вспышка, трещина, шторки
+function transitions(g, t) {
+  const E = EV;
+  const flashAt = (t0, d = 0.22) => { const u = inv(t0 - 0.02, t0 + d, t); if (u > 0 && u < 1) { reset(g); g.globalAlpha = 1 - u; g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H); g.globalAlpha = 1; } };
+  flashAt(E.spear); flashAt(E.glow); flashAt(E.hector); flashAt(E.dash, 0.18); flashAt(E.koster, 0.18); flashAt(E.side0); flashAt(E.top0); flashAt(E.fin, 0.35);
+  crack(g, inv(E.flash0 - 0.1, E.flash0 + 0.5, t));
+  crack(g, inv(E.flash1 - 0.15, E.flash1 + 0.45, t));
+  flashAt(E.flash0, 0.4); flashAt(E.flash1, 0.3); flashAt(E.race0, 0.25);
+}
+
+// ---------- Интерфейс: караоке-субтитры, титр, счётчик кругов ----------
+const SUB_Y = 1000, SUB_MAXW = 1540;
+function subFont(px) { return `800 ${px}px MPR`; }
+// разбить строку на 1–2 ряда под ширину
+function layoutLine(g, L) {
+  for (let px = 54; px >= 44; px -= 2) { g.font = subFont(px); const w = g.measureText(L.text).width; if (w <= SUB_MAXW) return { px, rows: [L.words] }; }
+  const px = 50; g.font = subFont(px);
+  const ws = L.words, total = g.measureText(L.text).width; let acc = 0, cut = 1;
+  for (let i = 0; i < ws.length; i++) { acc += g.measureText(ws[i].w + " ").width; if (acc >= total / 2) { cut = i + 1; break; } }
+  return { px, rows: [ws.slice(0, cut), ws.slice(cut)] };
+}
+const LAYOUT = {};
+function drawSubs(g, t) {
+  const ls = CFG.lines;
+  let cur = null, a = 0;
+  for (let i = 0; i < ls.length; i++) {
+    const L = ls[i], next = ls[i + 1], e0 = next ? Math.min(next.s, L.e + 1.2) : L.e + 1.0;
+    if (t >= L.s && t < e0) {
+      const fade = Math.min(0.2, e0 - L.e);
+      cur = L; a = fade > 0 ? clamp((e0 - t) / fade) : 1;
+      break;
+    }
+  }
+  if (!cur || a <= 0) return;
+  reset(g);
+  const lay = LAYOUT[cur.n] || (LAYOUT[cur.n] = layoutLine(g, cur));
+  g.font = subFont(lay.px); g.textBaseline = "alphabetic"; g.lineJoin = "round";
+  const rowH = lay.px * 1.22, y0 = SUB_Y - (lay.rows.length - 1) * rowH;
+  g.globalAlpha = a;
+  lay.rows.forEach((row, r) => {
+    const txt = row.map((w) => w.w).join(" "), tw = g.measureText(txt).width;
+    let x = 960 - tw / 2; const y = y0 + r * rowH;
+    for (const w of row) {
+      const ww = g.measureText(w.w).width, sp = g.measureText(" ").width;
+      const on = clamp((t - w.s) / Math.max(0.12, Math.min(0.3, w.e - w.s)));
+      const pop = on > 0 && on < 1 ? 1 + 0.08 * Math.sin(on * PI) : 1;
+      g.save(); g.translate(x + ww / 2, y); g.scale(pop, pop);
+      g.textAlign = "center";
+      g.lineWidth = lay.px * 0.28; g.strokeStyle = INK; g.strokeText(w.w, 0, 0);
+      g.fillStyle = "#ffffff"; g.fillText(w.w, 0, 0);
+      if (on > 0) { g.save(); g.beginPath(); g.rect(-ww / 2 - 4, -lay.px, (ww + 8) * on, lay.px * 1.5); g.clip(); g.fillStyle = "#ffd84a"; g.fillText(w.w, 0, 0); g.restore(); }
+      g.restore();
+      x += ww + sp;
+    }
+  });
+  g.globalAlpha = 1;
+}
+// аниме-заголовок: золотой градиент, белая и тёмная обводка, кадр без масштабирования в покое
+function titlePlate(g, cx, cy, k, sub1, sub2, big = 210) {
+  if (k <= 0) return;
+  reset(g);
+  g.translate(Math.round(cx), Math.round(cy));
+  if (Math.abs(k - 1) > 0.002) g.scale(k, k);
+  g.rotate(-0.035 * (1 - clamp(k)));
+  // лента под подписью
+  g.font = "800 48px MPR"; g.textAlign = "center"; g.textBaseline = "middle";
+  const w1 = Math.max(g.measureText(sub1).width, sub2 ? g.measureText(sub2).width : 0) + 120;
+  g.fillStyle = INK; g.beginPath(); g.moveTo(-w1 / 2 - 30, 136); g.lineTo(w1 / 2 + 30, 136); g.lineTo(w1 / 2, 198 + (sub2 ? 58 : 0)); g.lineTo(-w1 / 2, 198 + (sub2 ? 58 : 0)); g.closePath(); g.fill();
+  g.fillStyle = "#c8323a"; g.beginPath(); g.moveTo(-w1 / 2 - 18, 144); g.lineTo(w1 / 2 + 18, 144); g.lineTo(w1 / 2 - 8, 190 + (sub2 ? 58 : 0)); g.lineTo(-w1 / 2 + 8, 190 + (sub2 ? 58 : 0)); g.closePath(); g.fill();
+  g.fillStyle = "#fff6dc"; g.fillText(sub1, 0, 168); if (sub2) g.fillText(sub2, 0, 226);
+  // главное слово
+  g.font = `${big}px IMP`; g.lineJoin = "round";
+  g.lineWidth = big * 0.2; g.strokeStyle = "#ffffff"; g.strokeText("ИЛИАДА", 0, 0);
+  g.lineWidth = big * 0.09; g.strokeStyle = INK; g.strokeText("ИЛИАДА", 0, 0);
+  const gr = g.createLinearGradient(0, -big * 0.45, 0, big * 0.45); gr.addColorStop(0, "#fff3a0"); gr.addColorStop(0.5, "#ffc23a"); gr.addColorStop(0.52, "#f08a1a"); gr.addColorStop(1, "#d0501a");
+  g.fillStyle = gr; g.fillText("ИЛИАДА", 0, 0);
+  reset(g);
+}
+// счётчик кругов
+function lapBadge(g, t) {
+  const E = EV;
+  let n = 0, t0 = 0;
+  if (t >= E.side0 && t < E.flash0) { n = 1; t0 = E.side0 + 0.3; }
+  else if (t >= E.flash1 && t < E.race0) { n = 2; t0 = E.flash1 + 0.2; }
+  if (!n) return;
+  const big = spr(t, t0) * (1 - inv(t0 + 1.8, t0 + 2.2, t)), small = inv(t0 + 1.9, t0 + 2.3, t);
+  if (big > 0.01) sfxWord(g, `КРУГ ${n}`, 960, 330, 170, "#ffd23a", -0.06, big);
+  if (small > 0) { reset(g); g.globalAlpha = small; g.translate(150, 96); g.rotate(-0.05); g.fillStyle = INK; g.fillRect(-110, -44, 220, 88); g.fillStyle = "#c8323a"; g.fillRect(-102, -36, 204, 72);
+    g.font = "64px IMP"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff6dc"; g.fillText(`КРУГ ${n}`, 0, 3); reset(g); }
+}
+// счётчик на виде сверху
+function lapCounter(g, t) {
+  const E = EV;
+  if (t < E.top0 + 0.2 || t > E.bogi - 0.3) return;
+  const n = t >= E.lap3 ? 3 : t >= E.lap2 ? 2 : t >= E.lap1 ? 1 : 0;
+  if (!n) return;
+  const tk = [E.lap1, E.lap2, E.lap3][n - 1], k = spr(t, tk) * (1 - inv(E.bogi - 0.7, E.bogi - 0.3, t));
+  sfxWord(g, `${n}`, 1640, 260, 220, "#ffd23a", 0.08, k);
+  sfxWord(g, "КРУГ", 1640, 110, 80, "#ffffff", 0.08, k);
+}
+function drawUI(g, t) {
+  const E = EV;
+  // стартовый титр
+  if (t < E.L1 + 0.6) {
+    const k = spr(t, E.title) * (1 - easeIn(inv(E.L1 - 0.35, E.L1 + 0.4, t)));
+    if (t > E.title && t < E.title + 0.6) speedLines(g, t, 1 - inv(E.title, E.title + 0.6, t), 960, 250, true);
+    titlePlate(g, 960, 240, k, "Гомер · песнь XXII · отрывок", "перевод В. Вересаева");
+  }
+  lapBadge(g, t); lapCounter(g, t);
+  if (t >= E.fin) {
+    const k = spr(t, E.fin + 0.1);
+    titlePlate(g, 960, 250, k, "Гомер · песнь XXII · отрывок", "перевод В. Вересаева", 230);
+  }
+  drawSubs(g, t);
+}
+
+// ---------- Проба: герои во всех позах подряд (PROBE=cast) ----------
+function probeCast(t) {
+  const g = cv.getContext("2d");
+  reset(g); g.fillStyle = "#f4ecd8"; g.fillRect(0, 0, W, H);
+  const page = CFG.probePage || 0;
+  g.strokeStyle = "#c9b48a"; g.lineWidth = 2;
+  for (let r = 0; r < 3; r++) { g.beginPath(); g.moveTo(0, 330 + r * 350); g.lineTo(W, 330 + r * 350); g.stroke(); }
+  const cells = [];
+  if (page === 0) {
+    for (let i = 0; i < 6; i++) cells.push({ hero: "ach", pose: "run", phase: i / 6, dir: 1, spear: true, expr: "determined" });
+    for (let i = 0; i < 6; i++) cells.push({ hero: "hec", pose: "run", phase: i / 6, dir: -1, spear: true, lookBack: true, expr: "scared", sweat: 1 });
+    cells.push({ hero: "ach", pose: "walk", phase: 0.1, dir: -1, spear: true, spearShoulder: 1, expr: "determined" });
+    cells.push({ hero: "ach", pose: "walk", phase: 0.6, dir: -1, spear: true, spearShoulder: 1, expr: "normal", glowEyes: 1 });
+    cells.push({ hero: "hec", pose: "stand", dir: 1, spear: true, expr: "normal" });
+    cells.push({ hero: "hec", pose: "tremble", dir: 1, expr: "shock", sweat: 1 });
+    cells.push({ hero: "hec", pose: "run", phase: 0.3, dir: -1, spear: true, expr: "scared", sweat: 1 });
+    cells.push({ hero: "ach", pose: "run", phase: 0.8, dir: -1, spear: true, expr: "yell" });
+  }
+  if (page === 1) {
+    for (let k = 0; k < 3; k++) { girlDraw(g, 200 + k * 300, 320, 1, 1, k, t + k, 0.2); girlDraw(g, 200 + k * 300 + 900, 320, 1, -1, k, t + k + 1.3, 1); }
+    ["zeus", "hera", "athena", "apollo", "hermes"].forEach((k, i) => godDraw(g, 200 + i * 360, 620, 1, k, t, i));
+    for (let i = 0; i < 4; i++) horseDraw(g, 250 + i * 460, 1020, 1, 1, i / 4, "#c98a4a", "#a86a32", "#4a2c18");
+    return;
+  }
+  cells.forEach((c, i) => {
+    const col = i % 6, row = Math.floor(i / 6);
+    chibiDraw(g, Object.assign({ x: 170 + col * 316, y: 320 + row * 350, s: 0.95, t }, c));
+  });
+}
+
+// ---------- Кадр ----------
+const cv = document.getElementById("scene");
+const PQ = new URLSearchParams(location.search);
+const T_Q = PQ.has("t") ? +PQ.get("t") : 0;
+let LAST_T = T_Q;
+const seek = (t) => (CFG.probe ? probeCast(t) : render(t));
+let READY = false;
+window.addEventListener("hf-seek", (e) => { LAST_T = e.detail.time; if (READY) seek(LAST_T); });
+function boot() { if (typeof initWorld === "function") initWorld(); READY = true; seek(LAST_T); }
+if (document.fonts && document.fonts.load) Promise.all([document.fonts.load("40px IMP"), document.fonts.load("800 40px MPR")]).then(() => document.fonts.ready).then(boot, boot); else boot();
+const tl = gsap.timeline({ paused: true });
+tl.to({ v: 0 }, { v: 1, duration: TOTAL, ease: "none", onUpdate() { const t = tl.time(); if (READY && Math.abs(t - LAST_T) > 1e-6) { LAST_T = t; seek(t); } } }, 0);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl;
+
+    </script>
+  </body>
+</html>
