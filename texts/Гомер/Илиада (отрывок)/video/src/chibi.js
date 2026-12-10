@@ -78,7 +78,10 @@ function chibiDraw(g, st) {
   let [eF, hF] = armFK(shF, P.aF, P.pose === "tremble" ? runBend : 0.4);
   let [eN, hN] = armFK(shN, P.aN, runBend);
   if (P.pose === "stand" && st.spear) { eN = rot(34, -92); hN = rot(40, -112); }
-  if (st.spearShoulder) { const k = st.spearShoulder; eN = rot(lerp(eN[0], 30, k), lerp(eN[1], -96 + P.bob, k)); hN = rot(lerp(hN[0], 22, k), lerp(hN[1], -128 + P.bob, k)); }
+  if (st.spearShoulder) {
+    eN = rot(27, -90 + P.bob); hN = rot(45, -111 + P.bob);
+    eF = rot(-32, -100 + P.bob); hF = rot(-45 + 3 * Math.cos((st.phase || 0) * TAU), -81 + P.bob);
+  }
   if (st.armsUp) { const k = st.armsUp; eN = [lerp(eN[0], 40, k), lerp(eN[1], -118, k)]; hN = [lerp(hN[0], 44, k), lerp(hN[1], -150, k)]; eF = [lerp(eF[0], 16, k), lerp(eF[1], -120, k)]; hF = [lerp(hF[0], 24, k), lerp(hF[1], -152, k)]; }
   P.elbows = [eN, eF];
   const wind = st.wind ?? (P.pose === "run" ? 1 : 0.25);
@@ -130,10 +133,10 @@ function chibiDraw(g, st) {
   g.restore();
   // ближняя нога
   const kN = leg(P.hipN, P.fN, C.skin, C.skinS);
-  // копьё в стойке — за головой (держит ближняя рука, древко уходит за шлем)
-  const spearBehind = st.spear && P.pose === "stand";
+  // В стойке и на плече древко рисуется до головы, чтобы не перекрывать лицо.
+  const spearBehind = st.spear && (P.pose === "stand" || st.spearShoulder);
   const drawSpear = () => {
-    let ang = st.spearShoulder ? -2.5 + Math.sin(t * 7) * 0.06 * (st.spearWob || 0) : (P.pose === "run" ? -0.25 : -1.45);
+    let ang = st.spearShoulder ? -2.94 + Math.sin(t * 7) * 0.045 * (st.spearWob || 0) : (P.pose === "run" ? -0.25 : -1.45);
     if (st.spearAng != null) ang = st.spearAng;
     const len = P.pose === "stand" ? 330 : 190, back = st.spearShoulder ? 30 : P.pose === "stand" ? 62 : 70;
     const ca = Math.cos(ang), sa = Math.sin(ang);
@@ -143,7 +146,10 @@ function chibiDraw(g, st) {
     g.beginPath(); g.moveTo(-4, -8); g.lineTo(30, 0); g.lineTo(-4, 8); g.closePath(); ink(g, C.tip, L * 0.8); g.restore();
     P.spearTip = p1;
   };
-  if (spearBehind) { hN = [hN[0] + 18, hN[1]]; drawSpear(); }
+  if (spearBehind) {
+    if (P.pose === "stand") hN = [hN[0] + 18, hN[1]];
+    drawSpear();
+  }
   P.knees = [kN, kF];
   // голова
   const neck = rot(6, -126 + P.bob);
@@ -155,6 +161,10 @@ function chibiDraw(g, st) {
   if (farFront) { sausage(g, [shF, eF, hF], 14, C.skinS, L); circ(g, hF[0], hF[1], 8.5); ink(g, C.skinS, L * 0.8); }
   if (st.spear && !spearBehind) drawSpear();
   circ(g, hN[0], hN[1], 9); ink(g, C.skin, L * 0.8);
+  if (st.spearShoulder) {
+    g.beginPath(); g.moveTo(hN[0] - 4, hN[1] - 2); g.quadraticCurveTo(hN[0] + 3, hN[1] - 2, hN[0] + 3, hN[1] + 4);
+    g.strokeStyle = C.skinS; g.lineWidth = 2; g.stroke();
+  }
   P.hands = [hN, hF];
   g.restore();
   return P;
