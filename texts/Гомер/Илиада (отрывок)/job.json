@@ -1,0 +1,15 @@
+{
+  "video": "Илиада (отрывок) - Гомер - v2.mp4",
+  "thumb": "cover.png",
+  "title": "Илиада (отрывок) - Гомер",
+  "descriptionFile": "desc.txt",
+  "category": "Культура",
+  "playlists": [
+    "класс 6"
+  ],
+  "platforms": [
+    "vk",
+    "rutube"
+  ],
+  "publish": true
+}
