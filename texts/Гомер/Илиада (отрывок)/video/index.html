@@ -934,7 +934,7 @@ function racePanel(g, t, k) {
   g.beginPath(); g.ellipse(cx, cy, R + 90, r + 60, 0, 0, TAU); ink(g, "#e8c88a", 5);
   g.beginPath(); g.ellipse(cx, cy, R - 120, r - 70, 0, 0, TAU); ink(g, "#9fcf6a", 4);
   // поворотный столб
-  const postX = cx + R + 40, postY = cy - 20;
+  const postX = cx + R + 32, postY = cy - 20;
   const items = [];
   const horses = [["#c98a4a", "#a86a32", "#4a2c18"], ["#f2f2f2", "#cfcfd8", "#9a9aa8"], ["#5a3a28", "#3a2418", "#1e120a"]];
   horses.forEach((c, i) => {
@@ -946,7 +946,7 @@ function racePanel(g, t, k) {
   items.push({ y: postY, draw: () => {
     g.beginPath(); g.rect(postX - 16, postY - 300, 32, 300); ink(g, "#f6efe0", 4);
     g.beginPath(); g.rect(postX - 30, postY - 20, 60, 24); ink(g, "#cfc6b4", 4);
-    g.beginPath(); g.moveTo(postX + 16, postY - 290); g.quadraticCurveTo(postX + 66, postY - 280 + Math.sin(t * 7) * 12, postX + 104, postY - 300 + Math.sin(t * 7 + 1) * 16); g.lineTo(postX + 16, postY - 250); g.closePath(); ink(g, "#e0303a", 3);
+    g.beginPath(); g.moveTo(postX - 16, postY - 290); g.quadraticCurveTo(postX - 66, postY - 280 + Math.sin(t * 7) * 12, postX - 104, postY - 300 + Math.sin(t * 7 + 1) * 16); g.lineTo(postX - 16, postY - 250); g.closePath(); ink(g, "#e0303a", 3);
     const sp = spr(t, EV.stolb - 0.1) * (1 - inv(EV.koni - 0.2, EV.koni + 0.2, t));
     sfxWord(g, "ПОВОРОТ!", postX - 40, postY - 360, 70, "#ffe066", -0.06, sp);
   } });
