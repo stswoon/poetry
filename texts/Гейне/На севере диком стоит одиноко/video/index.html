@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>На севере диком стоит одиноко… — Генрих Гейне</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101235}
+#dream{position:relative;width:1920px;height:1080px;overflow:hidden;color:#fff9eb;font:bold 78px/1 "Courier New",monospace;text-align:center}
+canvas{position:absolute;inset:0;width:1920px;height:1080px;image-rendering:pixelated}
+.verse,.title{position:absolute;left:0;width:100%;white-space:nowrap;z-index:2}
+.verse{top:832px;height:248px;line-height:220px;background:#101235;border:24px solid #101235;border-top-width:12px;box-shadow:inset 0 6px #ad94e8,inset 0 -6px #ad94e8;text-shadow:4px 4px #453778}
+.title{top:574px;height:506px;padding-top:42px;background:#101235;border-top:8px solid #ad94e8}
+.name{font-size:114px;letter-spacing:1px;color:#fff9e6;text-shadow:0 7px #684a99;margin:17px auto 28px}
+.author{font-size:58px;color:#ffd691}
+.credit{font-size:50px;color:#c5dfff}
+</style>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/motion.js"></script>
+</head>
+<body>
+<main data-hf-id="hf-q7v8" id="dream" data-composition-id="dream" data-width="1920" data-height="1080" data-start="0" data-duration="32.0">
+<canvas data-hf-id="hf-bcrf" id="world" class="clip" width="480" height="270" data-start="0" data-duration="32.0" data-track-index="0" data-track-kind="graphics" data-layout-allow-overlap></canvas>
+<div data-hf-id="hf-58zq" id="opening" class="clip title" data-track-index="1" data-track-kind="captions" data-start="0" data-duration="3.201" data-beat="opening"><div data-hf-id="hf-fogu" class="author">Генрих Гейне</div><div data-hf-id="hf-fixi" class="name">На севере диком<br data-hf-id="hf-x5px">стоит одиноко…</div><div data-hf-id="hf-07x8" class="credit">Перевод Михаила Лермонтова · 1841</div></div>
+<div data-hf-id="hf-lbj5" id="line-1" class="clip verse" data-track-index="1" data-track-kind="captions" data-start="3.201" data-duration="4.085" data-beat="line-1">На севере диком стоит одиноко</div>
+<div data-hf-id="hf-sn8m" id="line-2" class="clip verse" data-track-index="1" data-track-kind="captions" data-start="7.286" data-duration="2.637" data-beat="line-2">На голой вершине сосна</div>
+<div data-hf-id="hf-4vqc" id="line-3" class="clip verse" data-track-index="1" data-track-kind="captions" data-start="9.923" data-duration="3.806" data-beat="line-3">И дремлет качаясь, и снегом сыпучим</div>
+<div data-hf-id="hf-qmxa" id="line-4" class="clip verse" data-track-index="1" data-track-kind="captions" data-start="13.729" data-duration="3.501" data-beat="line-4">Одета, как ризой, она.</div>
+<div data-hf-id="hf-2zlc" id="line-5" class="clip verse" data-track-index="1" data-track-kind="captions" data-start="17.23" data-duration="3.562" data-beat="line-5">И снится ей всё, что в пустыне далёкой</div>
+<div data-hf-id="hf-okk1" id="line-6" class="clip verse" data-track-index="1" data-track-kind="captions" data-start="20.792" data-duration="2.783" data-beat="line-6">В том крае, где солнца восход,</div>
+<div data-hf-id="hf-k2k3" id="line-7" class="clip verse" data-track-index="1" data-track-kind="captions" data-start="23.575" data-duration="2.968" data-beat="line-7">Одна и грустна на утёсе горючем</div>
+<div data-hf-id="hf-dp06" id="line-8" class="clip verse" data-track-index="1" data-track-kind="captions" data-start="26.543" data-duration="1.977" data-beat="line-8">Прекрасная пальма растёт.</div>
+<div data-hf-id="hf-acby" id="closing" class="clip title" data-track-index="1" data-track-kind="captions" data-start="28.52" data-duration="3.480" data-beat="closing"><div data-hf-id="hf-wsci" class="author">Генрих Гейне</div><div data-hf-id="hf-ic1m" class="name">На севере диком<br data-hf-id="hf-rsrt">стоит одиноко…</div><div data-hf-id="hf-xl3o" class="credit">Перевод Михаила Лермонтова · 1841</div></div>
+<audio data-hf-id="hf-i0zt" id="voice" class="clip" src="assets/voice.mp3" data-start="3" data-duration="25.52" data-track-index="2"></audio>
+<audio data-hf-id="hf-i2my" id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="32.0" data-track-index="3"></audio>
+</main>
+<script>
+const cues=[3.201, 7.286, 9.923, 13.729, 17.23, 20.792, 23.575, 26.543, 28.52], duration=32.0;
+</script>
+<script src="src/pixels.js"></script>
+<script src="src/north.js"></script>
+<script src="src/desert.js"></script>
+<script src="src/film.js"></script>
+<script>
+frame(0)
+const clock={get seconds(){return 0},set seconds(t){frame(t)}}
+const tl=gsap.timeline({paused:true})
+tl.to(clock,{seconds:duration,duration,ease:'none'},0)
+window.__timelines=window.__timelines||{}
+window.__timelines["dream"]=tl
+</script>
+</body>
+</html>
