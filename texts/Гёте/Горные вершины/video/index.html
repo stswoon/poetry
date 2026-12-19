@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Сборка из template.tpl, src/*.js, ../poem.md и ../timings.json: python3 build.py -->
+<html lang="ru" data-resolution="landscape">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920, height=1080">
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/motion.js"></script>
+    <style>
+      @font-face { font-family: Summit; src: local('Georgia Italic'), local('Georgia-Italic'); font-style: italic }
+      @font-face { font-family: Summit; src: local('Georgia') }
+      * { margin: 0; box-sizing: border-box }
+      html, body, #main { width: 1920px; height: 1080px; overflow: hidden; background: #041429 }
+      #main { position: relative; color: #fff9de; text-align: center; font-family: Summit, serif }
+      #landscape { position: absolute; inset: 0; z-index: 0 }
+      .verse, .title { position: absolute; inset: 0; z-index: 1; pointer-events: none }
+      .type { position: absolute; left: 0; width: 100%; text-shadow: 0 3px 4px #041327, 0 2px 18px #011426 }
+      .verse .type { top: 827px; font: italic 106px/132px Summit, serif }
+      .title .type { top: 619px }
+      .type > span { display: block }
+      .credit { font-size: 53px; line-height: 72px; letter-spacing: 1px }
+      .name { font: italic 146px/175px Summit, serif }
+      .byline { font-size: 44px; line-height: 70px; color: #ffe6aa }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-width="1920" data-height="1080" data-start="0" data-duration="21.4" data-fps="30">
+      <canvas id="landscape" width="1920" height="1080" class="clip" data-start="0" data-duration="21.4" data-track-index="0" data-track-kind="graphics" data-layout-allow-overlap></canvas>
+      <div id="intro" class="clip title" data-start="0" data-duration="3.2210" data-track-index="1" data-track-kind="graphics"><span class="type"><span class="credit">Иоганн Вольфганг Гёте</span>
+        <span class="name">Горные вершины…</span>
+        <span class="byline">Перевод Михаила Лермонтова · 1840</span></span></div>
+      <div id="line-1" class="clip verse" data-start="3.341" data-duration="2.0790" data-track-index="2" data-track-kind="captions"><span class="type">Горные вершины</span></div>
+      <div id="line-2" class="clip verse" data-start="5.42" data-duration="2.3180" data-track-index="2" data-track-kind="captions"><span class="type">Спят во тьме ночной;</span></div>
+      <div id="line-3" class="clip verse" data-start="7.738" data-duration="1.6310" data-track-index="2" data-track-kind="captions"><span class="type">Тихие долины</span></div>
+      <div id="line-4" class="clip verse" data-start="9.369" data-duration="1.9510" data-track-index="2" data-track-kind="captions"><span class="type">Полны свежей мглой;</span></div>
+      <div id="line-5" class="clip verse" data-start="11.32" data-duration="1.5850" data-track-index="2" data-track-kind="captions"><span class="type">Не пылит дорога,</span></div>
+      <div id="line-6" class="clip verse" data-start="12.905" data-duration="1.7520" data-track-index="2" data-track-kind="captions"><span class="type">Не дрожат листы…</span></div>
+      <div id="line-7" class="clip verse" data-start="14.657" data-duration="1.4850" data-track-index="2" data-track-kind="captions"><span class="type">Подожди немного,</span></div>
+      <div id="line-8" class="clip verse" data-start="16.142" data-duration="2.0280" data-track-index="2" data-track-kind="captions"><span class="type">Отдохнёшь и ты.</span></div>
+      <div id="outro" class="clip title" data-start="18.3" data-duration="3.1000" data-track-index="1" data-track-kind="graphics"><span class="type"><span class="credit">Иоганн Вольфганг Гёте</span>
+        <span class="name">Горные вершины…</span>
+        <span class="byline">Перевод Михаила Лермонтова · 1840</span></span></div>
+      <audio id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="21.4" data-track-index="3" data-volume="1"></audio>
+      <audio id="voice" class="clip" src="assets/voice.mp3" data-start="3.2" data-duration="14.08" data-track-index="4" data-volume="1"></audio>
+    </div>
+    <script>const CFG = {"start": [3.341, 5.42, 7.738, 9.369, 11.32, 12.905, 14.657, 16.142], "total": 21.4, "finish": 18.3, "words": [[3.341, 4.0], [5.42, 5.91, 6.05, 6.34], [7.738, 8.165], [9.369, 9.76, 10.21], [11.32, 11.45, 11.78], [12.905, 13.025, 13.485], [14.657, 15.07], [16.142, 16.74, 16.905]]};</script>
+    <script src="src/paint.js"></script>
+    <script src="src/valley.js"></script>
+    <script src="src/road.js"></script>
+    <script src="src/dew.js"></script>
+    <script src="src/comet.js"></script>
+    <script>
+// Один непрерывный пролёт, в конце отражение в капле раскрывается на весь экран.
+function panorama(t,p,title){
+  mountainsAndLake(t,p)
+  const shade=title?1:1-smooth(t,S[0]-.39,S[0])
+  if(shade>0){
+    c.globalAlpha=shade
+    box(0,462,W,618,vert(462,1040,'#000d1e00','#001228d9','#020d1fee'))
+    c.globalAlpha=1
+  }
+  spark(p,t)
+}
+function render(t){
+  const p=pose(t), iris=smooth(t,endTitle-.64,endTitle+.04)
+  if(iris<1){
+    if(t<S[2])panorama(t,p,false)
+    else {
+      macro(t,p)
+      spark(p,t)
+    }
+  }
+  if(iris>0){
+    c.save()
+    c.beginPath();c.arc(dewX,dewY,radius+1280*iris,0,2*pi);c.clip()
+    const time=1.68+(t-endTitle)*.34
+    const center=pose(time), pull=1-iris
+    c.translate(mix(center.x,dewX,pull),mix(center.y,dewY,pull))
+    c.scale(1+pull,1+pull)
+    c.translate(-center.x,-center.y)
+    panorama(time,center,true)
+    c.restore()
+  }
+  box(0,750,W,330,vert(750,1065,'#010d1c00','#010d1cde','#010c1ef7'))
+  plane(paper)
+}
+
+const settle=Motion.spring({keyframes:[0,1],stiffness:440,damping:37,mass:1})
+const tl=gsap.timeline({paused:true})
+let last=-1
+function seek(t){
+  if(Math.abs(t-last)<.00001)return
+  last=t
+  render(t)
+}
+tl.to({time:0},{time:CFG.total,duration:CFG.total,ease:'none',onUpdate(){seek(tl.time())}},0)
+for(const text of document.querySelectorAll('.type')){
+  const {start,duration}=text.parentElement.dataset
+  const at=Number(start)
+  if(at>0)tl.fromTo(text,{y:17},{y:0,duration:.4,ease:u=>settle.next(600*u).value,immediateRender:false},at)
+  if(text.parentElement.id==='intro')tl.to(text,{opacity:0,duration:.14,ease:'power2.in'},+duration-.14)
+}
+window.addEventListener('hf-seek',e=>seek(e.detail.time))
+window.__timelines=window.__timelines||{}
+window.__timelines.main=tl
+seek(0)
+
+    </script>
+  </body>
+</html>
