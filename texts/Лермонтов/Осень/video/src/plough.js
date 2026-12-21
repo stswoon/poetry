@@ -10,23 +10,35 @@ function ploughman(t){
   path('M25-50L58-52L55-17Q84-15 80-1H27L31-18Z',boot,ink,2)
   path('M-55-53L-26-41L-47-17Q-24-11-25-1H-80L-77-15Z',boot,ink,2)
   stroke('M-62-44L-34-33M31-42L54-43',paper,4)
-  const tilt=-.17*push
-  const hx=(x,y)=>[210+(x-210)*cos(tilt)-y*sin(tilt),(x-210)*sin(tilt)+y*cos(tilt)]
-  const [a,b]=hx(111,-143),[d,e]=hx(77,-109)
+  const tilt=.05*push,lean=.19+.19*push
+  const far=[-80,-139],near=[-143,-99]
   at(210,0,tilt)
-  stroke('M-113-146L-92-140L12-15M-150-112L-126-106L12-15',wood,10)
-  stroke('M-113-146L-92-140L12-15M-150-112L-126-106L12-15',paper,2)
+  for(const [x,y] of [far,near]){
+    const handle=`M${x-16} ${y-3}l32 6L12 -15`
+    stroke(handle,wood,10);stroke(handle,paper,2)
+  }
   path('M-56-43Q-28-8 38-19L63-4Q-32 19-56-43Z',grey,ink,3)
   back()
-  const lean=.12+push*.34, shoulder=16+66*sin(lean),sy=-89-66*cos(lean)
-  function arm(x,y,elbow,ey,toX,toY,sleeve){
-    const d=`M${x} ${y}L${elbow} ${ey}L${toX} ${toY}`
-    stroke(d,ink,26);stroke(d,sleeve,22)
-    stroke(`M${toX-15} ${toY+5}L${toX-11} ${toY+4}`,paper,23)
-    dot(toX,toY,10,paper,ink,2.7)
-    stroke(`M${toX-1} ${toY-4}l5 4`,ink,2)
+  function arm(sx,sy,[hx,hy],sleeve){
+    const x=sx*cos(lean)-sy*sin(lean),y=-89+sx*sin(lean)+sy*cos(lean)
+    const handX=210+hx*cos(tilt)-hy*sin(tilt),handY=hx*sin(tilt)+hy*cos(tilt)
+    // Intersect fixed-length upper arm and forearm arcs, choosing the lower elbow.
+    const upper=54,fore=48,dx=handX-x,dy=handY-y,d=Math.hypot(dx,dy)
+    if(d>=upper+fore||d<=Math.abs(upper-fore))throw new RangeError('Plough grip out of reach')
+    const along=(upper*upper-fore*fore+d*d)/(2*d)
+    const down=Math.sqrt(upper*upper-along*along)
+    const ex=x+(dx*along-dy*down)/d,ey=y+(dy*along+dx*down)/d
+    const line=`M${x} ${y}L${ex} ${ey}L${handX} ${handY}`
+    stroke(line,ink,26);stroke(line,sleeve,22)
+    at(ex,ey,Math.atan2(handY-ey,handX-ex))
+    stroke('M-7 0L3 4L-2 8M33-10V10',ink,2)
+    back()
+    at(handX,handY,tilt)
+    dot(0,0,10,paper,ink,2.7)
+    stroke('M-7-3L-2 1M-3-6L2-2',ink,1.7)
+    back()
   }
-  arm(shoulder,sy,a-27,b+13,a,b,grey)
+  arm(21,-65,far,grey)
   at(0,-89,lean)
   path('M-32-66Q-16-93 22-82L36-49L33-14L46 10L-45 12L-33-15Z',shirt,ink,2)
   path('M-28-58L-2-71L-14-13L-33-16Z',light)
@@ -46,8 +58,7 @@ function ploughman(t){
   stroke('M-46-23L44-27',ink,10)
   stroke('M-9 13L4 25M8 16L13 28M18 18L17 24',paper,1.5)
   back();back()
-  arm(-15+55*sin(lean),sy+5,9+30*push,-86+7*push,d,e,paper)
-  stroke('M-9-112L-12-101L-4-109M19-88L36-85L30-80',ink,2)
+  arm(-13,-61,near,paper)
   for(let i=0;i<19;i++){
     const dust=(u*4+i*.31)%1
     dot(206-dust*(39+i*5),-Math.abs(sin(dust*Math.PI))*(10+i*2),3*(1-dust),ink)
