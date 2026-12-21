@@ -5,19 +5,19 @@
 <title>Осень — Михаил Юрьевич Лермонтов</title>
 <style>
 body{margin:0;background:#111119}
-#vinyl{position:relative;width:1920px;height:1080px;overflow:hidden}
+#manga{position:relative;width:1920px;height:1080px;overflow:hidden}
 canvas{position:absolute;inset:0}
 .verse{position:absolute;top:800px;left:160px;width:1600px;height:160px;z-index:2;
-  white-space:nowrap;text-align:center;color:#fff4d6;font:bold 78px/160px "Trebuchet MS",Arial,sans-serif;
-  text-shadow:0 4px 2px #090910;-webkit-text-stroke:10px #0a0a13;paint-order:stroke fill}
+  white-space:nowrap;text-align:center;color:#101017;font:italic 900 83px/160px "Arial",sans-serif;
+  letter-spacing:-2px;-webkit-text-stroke:1.4px #101017}
 .verse span{display:inline-block}
 </style>
 <script src="lib/gsap.min.js"></script>
 <script src="lib/motion.js"></script>
 </head>
 <body>
-<main data-hf-id="hf-36uj" id="vinyl" data-composition-id="vinyl" data-start="0" data-duration="33.0" data-width="1920" data-height="1080">
-<canvas data-hf-id="hf-2g05" id="disc" class="clip" width="1920" height="1080" data-start="0" data-duration="33.0" data-track-index="0" data-track-kind="graphics" data-layout-allow-overlap></canvas>
+<main data-hf-id="hf-ebhv" id="manga" data-composition-id="manga" data-start="0" data-duration="33.0" data-width="1920" data-height="1080">
+<canvas data-hf-id="hf-m7iv" id="page" class="clip" width="1920" height="1080" data-start="0" data-duration="33.0" data-track-index="0" data-track-kind="graphics" data-layout-allow-overlap></canvas>
 <div data-hf-id="hf-gk2b" id="line-1" class="clip verse" data-track-index="1" data-track-kind="captions" data-start="2.981" data-duration="2.745" data-beat="line-1"><span data-hf-id="hf-fle0">Листья в поле пожелтели,</span></div>
 <div data-hf-id="hf-9jpj" id="line-2" class="clip verse" data-track-index="1" data-track-kind="captions" data-start="5.726" data-duration="2.329" data-beat="line-2"><span data-hf-id="hf-p1d0">И кружатся и летят;</span></div>
 <div data-hf-id="hf-r0ji" id="line-3" class="clip verse" data-track-index="1" data-track-kind="captions" data-start="8.055" data-duration="2.236" data-beat="line-3"><span data-hf-id="hf-a2ss">Лишь в бору поникши ели</span></div>
@@ -34,9 +34,10 @@ canvas{position:absolute;inset:0}
 <audio data-hf-id="hf-t3db" id="music" class="clip" src="assets/music.wav" data-start="0" data-duration="33.0" data-track-index="3"></audio>
 </main>
 <script>const cues=[2.981, 5.726, 8.055, 10.291, 12.749, 14.467, 16.499, 18.182, 20.266, 22.557, 24.968, 27.849, 29.98], duration=33.0</script>
-<script src="src/record.js"></script>
+<script src="src/ink.js"></script>
 <script src="src/field.js"></script>
 <script src="src/plough.js"></script>
+<script src="src/eye.js"></script>
 <script src="src/fox.js"></script>
 <script src="src/film.js"></script>
 <script>
@@ -45,7 +46,7 @@ const clock={get seconds(){return 0},set seconds(t){frame(t)}}
 const tl=gsap.timeline({paused:true})
 tl.to(clock,{seconds:duration,duration,ease:'none'},0)
 window.__timelines=window.__timelines||{}
-window.__timelines["vinyl"]=tl
+window.__timelines["manga"]=tl
 </script>
 </body>
 </html>
