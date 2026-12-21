@@ -1,0 +1,17 @@
+{
+  "video": "Осень - Лермонтов - v4.mp4",
+  "thumb": "cover.png",
+  "title": "Осень - Лермонтов",
+  "descriptionFile": "desc.txt",
+  "category": "Культура",
+  "playlists": [
+    "класс 3",
+    "класс 8"
+  ],
+  "platforms": [
+    "vk",
+    "rutube",
+    "youtube"
+  ],
+  "publish": true
+}
